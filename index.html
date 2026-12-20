@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CS Tech | Soluções em TI</title>
-<meta name="description" content="CS Tech | Soluções em TI para prefeituras e empresas: gestão de impressoras, GLPI sob medida, automação com robôs e sistemas sob medida. Gaste menos, erre menos e meça tudo.">
+<meta name="description" content="CS Tech | Soluções em TI para prefeituras, empresas e escritórios: gestão de impressoras, GLPI sob medida, automação com robôs e sistemas sob medida. Gaste menos, erre menos e meça tudo.">
 <meta name="theme-color" content="#08172E">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -13,7 +13,7 @@
 <meta property="og:description" content="Sistemas, automação e suporte de TI para quem quer gastar menos, errar menos e medir tudo.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="CS Tech | Soluções em TI">
-<meta name="twitter:description" content="Sistemas, automação e suporte de TI para prefeituras e empresas.">
+<meta name="twitter:description" content="Sistemas, automação e suporte de TI para prefeituras, empresas e escritórios.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2308172E'/%3E%3Cg transform='translate(10 12) scale(.82)'%3E%3Cpath d='M38 12L24 12L12 24L12 76L24 88L76 88L88 76L88 62L76 50L67 50L55 38L55 24L67 12L88 12' fill='none' stroke='white' stroke-width='10'/%3E%3Ccircle cx='38' cy='12' r='7.5' fill='%232D8CFF'/%3E%3Ccircle cx='88' cy='12' r='7.5' fill='%232D8CFF'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,7 +58,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     CS TECH
   </a>
   <nav id="nav" aria-label="Seções da página">
-    <a href="#problema">O problema</a><a href="#solucoes">Soluções</a><a href="#indicadores">Indicadores</a><a href="#simulacoes">Simulações</a><a href="#cases">Cases</a>
+    <a href="#problema">O problema</a><a href="#dores">Sua dor</a><a href="#solucoes">Soluções</a><a href="#indicadores">Indicadores</a><a href="#simulacoes">Simulações</a><a href="#cases">Cases</a>
   </nav>
   <div style="display:flex;align-items:center;gap:8px">
     <a class="pill" href="https://wa.me/5512996693368" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8 10.5h8M8 13h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>WhatsApp</span></a>
@@ -105,7 +105,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     <svg class="trace" aria-hidden="true"></svg>
     <div class="hero-in">
       <div class="logo-box" id="heroLogo"><svg viewBox="7 4.5 88.5 88.5" role="img" aria-label="Logo CS Tech"><path d="M38 12L24 12L12 24L12 76L24 88L76 88L88 76L88 62L76 50L67 50L55 38L55 24L67 12L88 12" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="38" cy="12" r="7.5" fill="#2D8CFF"/><circle cx="38" cy="12" r="3.2" fill="#08172E"/><circle cx="88" cy="12" r="7.5" fill="#2D8CFF"/><circle cx="88" cy="12" r="3.2" fill="#08172E"/></svg></div>
-      <span class="epill f1">PARA PREFEITURAS E EMPRESAS</span>
+      <span class="epill f1">PREFEITURAS · EMPRESAS · ESCRITÓRIOS</span>
       <h1 id="heroH1">Tecnologia que se paga.</h1>
       <p class="hsub f1">Sistemas, automação e suporte de TI para quem quer gastar menos, errar menos e medir tudo.</p>
       <div class="ctas f1"><a class="pill" href="#simulacoes">Vamos fazer a conta</a><a class="ln" href="#solucoes">Ver soluções</a></div>
@@ -168,6 +168,41 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 </section>
 
 <style>
+#dores{position:relative;padding:120px 0 130px;overflow:hidden}
+#dores .sh{position:relative;z-index:2;max-width:620px}
+#dores .sh p{margin-top:16px;color:var(--sl);font-size:clamp(16px,1.3vw,18px);line-height:1.55}
+.dtabs{position:relative;z-index:2;display:inline-flex;gap:6px;margin-top:40px;padding:6px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 34px rgba(11,31,58,.07);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.dtabs::-webkit-scrollbar{display:none}
+.dtabs button{flex:none;border:0;background:none;padding:12px 22px;border-radius:999px;font:600 15px/1 Sora,Inter,sans-serif;color:var(--sl);cursor:pointer;transition:background .25s,color .25s}
+.dtabs button[aria-selected=true]{background:var(--royal);color:#fff;box-shadow:0 8px 20px rgba(30,91,255,.3)}
+.dtabs button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.dpanel{position:relative;z-index:2;margin-top:28px}
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.dcard{display:flex;flex-direction:column;padding:26px 26px 24px;border-radius:24px;background:#fff;border:1px solid var(--line);box-shadow:0 20px 44px rgba(11,31,58,.06)}
+.dpanel:not([hidden]) .dcard{animation:dIn .5s cubic-bezier(.2,.7,.2,1) both}
+.dpanel:not([hidden]) .dcard:nth-child(2){animation-delay:.07s}.dpanel:not([hidden]) .dcard:nth-child(3){animation-delay:.14s}
+@keyframes dIn{from{opacity:0;transform:translate3d(0,16px,0)}}
+.dl{font:600 11.5px/1 Sora,Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#94A3B8}.dl2{color:var(--royal)}
+.dq{margin-top:12px;font:600 clamp(17px,1.35vw,19px)/1.4 Sora,Inter,sans-serif;letter-spacing:-.015em;color:var(--navy2);text-wrap:pretty}
+.dar{display:grid;place-items:center;width:30px;height:30px;margin:20px 0 16px;border-radius:50%;background:rgba(30,91,255,.1);color:var(--royal)}
+.da{margin-top:10px;color:var(--sl);font-size:15.5px;line-height:1.55;flex:1}
+.dtag{align-self:flex-start;margin-top:18px;padding:7px 12px;border-radius:999px;background:var(--ice);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--navy2)}
+.dmore{position:relative;z-index:2;margin-top:34px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;font:600 clamp(17px,1.4vw,20px)/1.35 Sora,Inter,sans-serif;color:var(--navy2);letter-spacing:-.015em}
+.dmore a{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:999px;background:var(--navy);color:#fff;font:600 15px/1 Sora,Inter,sans-serif;text-decoration:none;transition:transform .25s,background .25s}.dmore a:hover{transform:translateY(-2px);background:var(--royal)}
+@media (max-width:900px){.dgrid{grid-template-columns:1fr}}
+@media (max-width:767px){#dores{padding:84px 0 90px}.dtabs{display:grid;grid-template-columns:1fr 1fr;margin-top:30px;border-radius:20px;width:100%}.dtabs button{padding:12px 10px;font-size:14px;border-radius:14px}.epill{font-size:10.5px;letter-spacing:.12em;padding:9px 14px}}
+</style>
+<section id="dores" class="light" aria-labelledby="t-dores">
+  <svg class="trace" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div class="sh"><span class="eyebrow">Para quem</span><h2 id="t-dores">Qual é a sua dor?</h2><p>Prefeitura, empresa, escritório ou unidade de saúde: escolha o seu caso e veja como a CS Tech resolve.</p></div>
+    <div class="dtabs" role="tablist" aria-label="Escolha o seu caso"><button type="button" role="tab" id="dt-pref" aria-controls="dp-pref" aria-selected="true" tabindex="0">Prefeituras</button><button type="button" role="tab" id="dt-emp" aria-controls="dp-emp" aria-selected="false" tabindex="-1">Empresas</button><button type="button" role="tab" id="dt-esc" aria-controls="dp-esc" aria-selected="false" tabindex="-1">Escritórios</button><button type="button" role="tab" id="dt-sau" aria-controls="dp-sau" aria-selected="false" tabindex="-1">Saúde</button></div>
+    <div class="dpanel" role="tabpanel" id="dp-pref" aria-labelledby="dt-pref"><div class="dgrid"><article class="dcard"><span class="dl">A dor</span><p class="dq">“Pago franquia de impressão e não sei quanto cada secretaria usa.”</p><span class="dar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dl dl2">Como a CS Tech ajuda</span><p class="da">Leitura automática das impressoras por setor e franquia ajustada ao uso real, com 10% de folga.</p><span class="dtag">Gestão de impressoras</span></article><article class="dcard"><span class="dl">A dor</span><p class="dq">“Chamado de TI some no WhatsApp e ninguém sabe quanto demorou.”</p><span class="dar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dl dl2">Como a CS Tech ajuda</span><p class="da">Fila única de chamados, com prazo combinado (SLA) e indicador por setor.</p><span class="dtag">GLPI sob medida</span></article><article class="dcard"><span class="dl">A dor</span><p class="dq">“O servidor perde horas lançando o mesmo documento em vários sistemas.”</p><span class="dar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dl dl2">Como a CS Tech ajuda</span><p class="da">Um robô lê os arquivos, lança no sistema e só pede ajuda no que não encontrar.</p><span class="dtag">Automação e robôs</span></article></div></div><div class="dpanel" role="tabpanel" id="dp-emp" aria-labelledby="dt-emp" hidden><div class="dgrid"><article class="dcard"><span class="dl">A dor</span><p class="dq">“A equipe passa o dia copiando dados de planilha para o sistema.”</p><span class="dar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dl dl2">Como a CS Tech ajuda</span><p class="da">Robôs fazem a parte repetitiva e a equipe só confere o resultado.</p><span class="dtag">Automação e robôs</span></article><article class="dcard"><span class="dl">A dor</span><p class="dq">“Cada setor tem uma planilha e nenhum número bate.”</p><span class="dar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dl dl2">Como a CS Tech ajuda</span><p class="da">Um sistema sob medida com os dados num lugar só e um painel com os números do mês.</p><span class="dtag">Sistema sob medida</span></article><article class="dcard"><span class="dl">A dor</span><p class="dq">“O suporte de TI só aparece quando tudo já parou.”</p><span class="dar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dl dl2">Como a CS Tech ajuda</span><p class="da">Suporte remoto e manutenção preventiva, para o problema ser resolvido antes de parar a operação.</p><span class="dtag">Suporte de TI</span></article></div></div><div class="dpanel" role="tabpanel" id="dp-esc" aria-labelledby="dt-esc" hidden><div class="dgrid"><article class="dcard"><span class="dl">A dor</span><p class="dq">“Contrato assinado e o trabalho demora a começar, porque tudo depende de uma pessoa lançar as tarefas.”</p><span class="dar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dl dl2">Como a CS Tech ajuda</span><p class="da">Conferiu contrato e procuração, as tarefas do caso nascem sozinhas, com responsável e prazo.</p><span class="dtag">Gestão de escritório</span></article><article class="dcard"><span class="dl">A dor</span><p class="dq">“O cliente cobra no WhatsApp porque não sabe como está o processo.”</p><span class="dar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dl dl2">Como a CS Tech ajuda</span><p class="da">O sistema escreve atualizações periódicas para o cliente e a equipe só aprova, em um clique.</p><span class="dtag">E-mails ao cliente</span></article><article class="dcard"><span class="dl">A dor</span><p class="dq">“Parcela atrasada só é cobrada se alguém lembrar.”</p><span class="dar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dl dl2">Como a CS Tech ajuda</span><p class="da">A parcela vira “vencida” sozinha e a cobrança vai para a fila de aprovação, no tom certo.</p><span class="dtag">Cobrança automática</span></article></div></div><div class="dpanel" role="tabpanel" id="dp-sau" aria-labelledby="dt-sau" hidden><div class="dgrid"><article class="dcard"><span class="dl">A dor</span><p class="dq">“O balanço hídrico ainda é feito no papel e somado à mão.”</p><span class="dar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dl dl2">Como a CS Tech ajuda</span><p class="da">Entradas e saídas registradas no sistema, com o balanço de 24h calculado por paciente.</p><span class="dtag">HidroCare</span></article><article class="dcard"><span class="dl">A dor</span><p class="dq">“Na troca de plantão, informação se perde.”</p><span class="dar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dl dl2">Como a CS Tech ajuda</span><p class="da">Painel por leito com alertas e histórico salvo para auditoria.</p><span class="dtag">HidroCare</span></article><article class="dcard"><span class="dl">A dor</span><p class="dq">“As impressoras da UBS e do hospital não têm controle de consumo.”</p><span class="dar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dl dl2">Como a CS Tech ajuda</span><p class="da">Consumo por unidade contra a franquia de cada contrato, fechado no fim do mês.</p><span class="dtag">Gestão de impressoras</span></article></div></div>
+    <div class="dmore"><span>A sua dor não está aqui? A gente faz sob medida.</span><a href="https://wa.me/5512996693368?text=Ol%C3%A1!%20Tenho%20uma%20dor%20na%20minha%20opera%C3%A7%C3%A3o%20e%20queria%20conversar%20com%20a%20CS%20Tech." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8 10.5h8M8 13h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Contar a minha dor</a></div>
+  </div>
+</section>
+
+<style>
 #solucoes .stage{background:radial-gradient(42% 56% at 78% 58%,rgba(30,91,255,.18),transparent 72%),var(--navy)}
 .s3{position:relative;z-index:2;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-top:96px;padding-bottom:26px;gap:18px}
 .s3h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px}.s3h h2{font-size:clamp(34px,4.2vw,66px);max-width:12ch}
@@ -209,7 +244,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
           <li><button class="mod on" type="button" data-i="0" aria-pressed="true"><span class="n">01</span><b>Gestão de impressoras</b><span class="d"><span>Telemetria dos contadores, franquia por contrato e o fechamento do mês pronto.</span></span></button></li>
           <li><button class="mod" type="button" data-i="1" aria-pressed="false"><span class="n">02</span><b>GLPI sob medida</b><span class="d"><span>Chamados de TI em fila única, com prazo combinado (SLA), regras de negócio automáticas e indicadores.</span></span></button></li>
           <li><button class="mod" type="button" data-i="2" aria-pressed="false"><span class="n">03</span><b>Automação e robôs</b><span class="d"><span>Robôs fazem o trabalho repetitivo e avisam só o que precisa de atenção.</span></span></button></li>
-          <li><button class="mod" type="button" data-i="3" aria-pressed="false"><span class="n">04</span><b>Sistemas sob medida</b><span class="d"><span>Do papel e do WhatsApp para o sistema, como o HidroCare, de balanço hídrico na UTI.</span></span></button></li>
+          <li><button class="mod" type="button" data-i="3" aria-pressed="false"><span class="n">04</span><b>Sistemas sob medida</b><span class="d"><span>Do papel e do WhatsApp para o sistema, como o HidroCare na UTI e a gestão de escritórios.</span></span></button></li>
         </ol>
         <div>
           <div class="screen" id="screen">
@@ -422,6 +457,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .knob::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;box-shadow:0 8px 24px rgba(11,31,58,.25);background-image:linear-gradient(90deg,transparent 14px,#1E5BFF 14px 16px,transparent 16px 30px,#1E5BFF 30px 32px,transparent 32px)}
 #baR{position:absolute;inset:0;z-index:4;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;font-size:16px}
 #baR:focus-visible~.knob::after{outline:3px solid var(--sky);outline-offset:3px}
+.case.wide{grid-column:1/-1;flex-direction:row}.case.wide .th{flex:1.15;height:auto;min-height:200px;justify-content:center;gap:16px}.case.wide .cb{flex:1;align-self:center}
+.cbadge{display:inline-block;margin-bottom:12px;padding:6px 11px;border-radius:999px;background:rgba(30,91,255,.1);color:var(--royal);font:600 12px/1 Sora,Inter,sans-serif;letter-spacing:.04em}
+@media (max-width:900px){.case.wide{flex-direction:column}.case.wide .th{min-height:190px}}
 @media (max-width:767px){.cgrid{grid-template-columns:1fr}.ba{height:430px}.bar2{justify-content:flex-end;gap:18px}.bal{justify-content:flex-start;gap:18px}.mess{height:120px}}
 </style>
 <section id="cases" class="light" aria-labelledby="t-cases">
@@ -456,6 +494,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
           <div class="phone"><span>Mamada <b>14:30</b></span><span>Fralda <b>15:10</b></span><span>Soneca <b>1h20</b></span><span>Remédio <b>18:00</b></span></div>
         </div>
         <div class="cb"><h3>App de rotina sob medida</h3><p class="tl">A rotina virou um app.</p><p>Anotações soltas de WhatsApp transformadas em uma ferramenta completa para o dia a dia.</p></div>
+      </article>
+      <article class="case wide">
+        <div class="th" aria-hidden="true">
+          <div class="mflow"><span class="b">Assinou</span><i></i><span>8 tarefas criadas</span><i></i><span>E-mail ao cliente</span><i></i><span>Parcela cobrada</span></div>
+          <div style="color:#CBD5E1">Contrato conferido · tarefas com responsável e prazo · <span style="color:#4ADE80">automático</span></div>
+        </div>
+        <div class="cb"><span class="cbadge">Em implantação</span><h3>Gestão de Escritório</h3><p class="tl">Assinou o contrato, o trabalho começa sozinho.</p><p>Tarefas criadas na hora, checagens de 30, 90 e 180 dias, atualizações ao cliente com aprovação em um clique, radar de publicações e cobrança de parcelas.</p></div>
       </article>
     </div>
     <div class="ba" id="ba" style="--x:50%">
@@ -894,6 +939,27 @@ const smTr = new Trace($('#simulacoes svg.trace'), () => {
   return {lines: [[[W / 2, 0], [W / 2, sec.offsetHeight]]], vias: [[W / 2, a.y - 22], [W / 2, b.y - 22]]};
 });
 add($('#simulacoes'), 'flow', p => smTr.draw(isStatic() ? 1 : p));
+
+/* ---------- Sua dor ---------- */
+const dr = $('#dores'), dtabs = $$('#dores [role=tab]');
+const drTr = new Trace($('#dores svg.trace'), () => {
+  if (mobQ.matches) return null;
+  const W = dr.offsetWidth, t = rel($('#dores .dtabs'), dr);
+  return {lines: [[[W / 2, 0], [W / 2, dr.offsetHeight]]], vias: [[W / 2, t.y - 22]]};
+});
+add(dr, 'flow', p => drTr.draw(isStatic() ? 1 : p));
+const pickTab = (b, focus) => {
+  dtabs.forEach(x => { const on = x === b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; q(x.getAttribute('aria-controls')).hidden = !on; });
+  if (focus) b.focus();
+  b.scrollIntoView({block: 'nearest', inline: 'nearest'});
+};
+dtabs.forEach((b, i) => {
+  b.addEventListener('click', () => pickTab(b));
+  b.addEventListener('keydown', e => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (d) { e.preventDefault(); pickTab(dtabs[(i + d + dtabs.length) % dtabs.length], true); }
+  });
+});
 
 /* ---------- Ato 6: cases ---------- */
 const cs = $('#cases'), cards = $$('#cgrid .case'), ba = $('#ba'), baR = $('#baR');
