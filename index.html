@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS Tech | Soluções em TI</title>
+<meta name="description" content="CS Tech | Soluções em TI para prefeituras e empresas: gestão de impressoras, GLPI sob medida, automação com robôs e sistemas sob medida. Gaste menos, erre menos e meça tudo.">
+<meta name="theme-color" content="#08172E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="CS Tech">
+<meta property="og:title" content="CS Tech | Soluções em TI">
+<meta property="og:description" content="Sistemas, automação e suporte de TI para quem quer gastar menos, errar menos e medir tudo.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CS Tech | Soluções em TI">
+<meta name="twitter:description" content="Sistemas, automação e suporte de TI para prefeituras e empresas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2308172E'/%3E%3Cg transform='translate(10 12) scale(.82)'%3E%3Cpath d='M38 12L24 12L12 24L12 76L24 88L76 88L88 76L88 62L76 50L67 50L55 38L55 24L67 12L88 12' fill='none' stroke='white' stroke-width='10'/%3E%3Ccircle cx='38' cy='12' r='7.5' fill='%232D8CFF'/%3E%3Ccircle cx='88' cy='12' r='7.5' fill='%232D8CFF'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#08172E;--navy2:#0B1F3A;--royal:#1E5BFF;--sky:#2D8CFF;--ice:#F4F7FB;--sl:#64748B;--sd:#94A3B8;--line:#DCE4EF;--hole:#08172E;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--navy);color:#fff;font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif;margin:0;letter-spacing:-.035em;font-weight:700}
+p{margin:0}a{color:inherit}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.eyebrow{display:inline-block;font:600 13px/1 Sora,Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--royal)}
+.dark{background:var(--navy);color:#fff}.dark .eyebrow{color:var(--sky)}.light{background:var(--ice);color:var(--navy2);--hole:#F4F7FB}
+.scrolly{position:relative;height:var(--h)}.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+svg.trace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
+svg.trace path{fill:none;stroke-linecap:round;stroke-linejoin:round}.trace .tk{stroke:var(--tk);stroke-width:2}.trace .gl{stroke:var(--tc);stroke-width:9;opacity:.18}.trace .co{stroke:var(--tc);stroke-width:2.5}
+.trace .hd{fill:var(--tc)}.trace .via{fill:var(--vbg);stroke:var(--tk);stroke-width:3;transition:stroke .3s,fill .3s}.trace .via.on{stroke:var(--tc);fill:var(--tc)}
+.dark,.stage.dark{--tc:#2D8CFF;--tk:rgba(45,140,255,.2);--vbg:#08172E}.light{--tc:#1E5BFF;--tk:#D3DDEB;--vbg:#F4F7FB}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border-radius:999px;background:var(--royal);color:#fff;font:600 15px/1 Sora,Inter,sans-serif;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}.pill:hover{background:#3a6dff;transform:translateY(-1px);box-shadow:0 10px 30px rgba(30,91,255,.35)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+@media (max-width:767px){.scrolly{height:auto}.stage{position:relative;height:auto;overflow:visible}}
+.rm .scrolly{height:auto}.rm .stage{position:relative;height:auto;min-height:100vh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#hd{position:fixed;inset:0 0 auto;z-index:50;height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-inline:max(5vw,16px);color:#fff;transition:background .35s,border-color .35s,color .35s;border-bottom:1px solid transparent}
+#hd.glass{background:rgba(8,23,46,.72);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border-color:rgba(255,255,255,.08)}
+#hd[data-tone=light]{color:var(--navy2);--hole:#F4F7FB}#hd[data-tone=light].glass{background:rgba(244,247,251,.82);border-color:rgba(11,31,58,.08)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 18px/1 Sora,Inter,sans-serif;letter-spacing:.04em}.brand svg{width:34px;height:34px;color:currentColor}
+#nav{display:flex;gap:4px}#nav a{padding:12px 14px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:500;opacity:.82;transition:opacity .2s,background .2s}#nav a:hover{opacity:1;background:rgba(127,150,190,.14)}
+#menu{display:none;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:inherit;cursor:pointer}
+@media (max-width:960px){#nav{display:none;position:absolute;top:72px;left:16px;right:16px;flex-direction:column;padding:10px;border-radius:18px;background:rgba(8,23,46,.96);color:#fff}#nav.open{display:flex}#nav a{padding:14px 16px}#menu{display:grid;place-items:center}#hd .pill{padding:0 16px}}
+@media (max-width:420px){#hd .pill span{display:none}}
+</style>
+<header id="hd" data-tone="dark">
+  <a class="brand" href="#topo" aria-label="CS Tech, voltar ao início">
+    <svg viewBox="7 4.5 88.5 88.5" aria-hidden="true"><path d="M38 12L24 12L12 24L12 76L24 88L76 88L88 76L88 62L76 50L67 50L55 38L55 24L67 12L88 12" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="38" cy="12" r="7.5" fill="#2D8CFF"/><circle cx="38" cy="12" r="3.2" fill="var(--hole)"/><circle cx="88" cy="12" r="7.5" fill="#2D8CFF"/><circle cx="88" cy="12" r="3.2" fill="var(--hole)"/></svg>
+    CS TECH
+  </a>
+  <nav id="nav" aria-label="Seções da página">
+    <a href="#problema">O problema</a><a href="#solucoes">Soluções</a><a href="#indicadores">Indicadores</a><a href="#simulacoes">Simulações</a><a href="#cases">Cases</a>
+  </nav>
+  <div style="display:flex;align-items:center;gap:8px">
+    <a class="pill" href="https://wa.me/5512996693368" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8 10.5h8M8 13h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>WhatsApp</span></a>
+    <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main>
+
+<style>
+#topo .stage{display:grid;place-items:center;background:radial-gradient(46% 42% at 50% 30%,rgba(45,140,255,.16),transparent 72%),linear-gradient(180deg,#08172E 0%,#0B1F3A 100%)}
+.pcb{position:absolute;left:0;top:-6%;width:100%;height:112%;z-index:0;will-change:transform}
+.hero-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:92px 16px 120px;width:100%}
+.logo-box{width:clamp(110px,22vh,250px);aspect-ratio:1;position:relative}.logo-box svg{width:100%;height:100%;display:block;color:#fff;overflow:visible}
+.logo-box::after{content:"";position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(closest-side,rgba(45,140,255,.18),transparent);z-index:-1}
+.epill{margin-top:clamp(18px,3vh,30px);padding:10px 18px;border:1px solid rgba(45,140,255,.55);border-radius:999px;color:var(--sky);font:600 12.5px/1 Sora,Inter,sans-serif;letter-spacing:.2em}
+#topo h1{margin-top:clamp(14px,2.4vh,26px);font-size:clamp(46px,min(8vw,13vh),128px);line-height:.98;letter-spacing:-.045em;max-width:11ch;text-wrap:balance;will-change:transform}
+.hsub{margin-top:clamp(14px,2.4vh,24px);max-width:38ch;font-size:clamp(17px,1.5vw,21px);color:#CBD5E1;text-wrap:pretty}
+.ctas{margin-top:clamp(18px,3.2vh,34px);display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:center}.ctas .pill{min-height:54px;padding:0 30px;font-size:16px}
+.ctas .ln{color:#fff;text-decoration:none;font-weight:600;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.35)}.ctas .ln:hover{border-color:#fff}
+.hfoot{position:absolute;z-index:2;left:max(5vw,16px);bottom:26px;font-size:13.5px;color:var(--sd)}
+.hint{position:absolute;z-index:2;right:max(5vw,16px);bottom:22px;display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--sd)}
+.hint i{width:22px;height:34px;border:1.5px solid rgba(148,163,184,.6);border-radius:12px;position:relative}.hint i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--sky);animation:hint 1.6s ease-in-out infinite}
+@keyframes hint{0%{transform:translateY(0);opacity:1}100%{transform:translateY(10px);opacity:0}}
+.caos{position:absolute;z-index:2;left:0;right:0;top:56%;text-align:center;font:600 clamp(22px,2.4vw,34px)/1.2 Sora,Inter,sans-serif;letter-spacing:-.02em;opacity:0}
+@media (max-height:820px) and (min-width:768px){.hero-in{padding:84px 16px 96px}.logo-box{width:clamp(100px,19vh,250px)}#topo h1{font-size:clamp(44px,min(7.4vw,11.5vh),128px)}.hsub{font-size:17px}}
+.caos small{display:block;margin-top:10px;font:500 14px/1.4 Inter,sans-serif;letter-spacing:0;color:var(--sd)}
+@media (max-width:767px){#topo .stage{min-height:100svh}.hero-in{padding:104px 16px 120px}.hfoot{left:16px;right:16px;bottom:22px;text-align:center}.hint,.caos{display:none}}
+</style>
+<section id="topo" class="scrolly dark" style="--h:175vh" aria-label="Início">
+  <div class="stage dark">
+    <svg class="pcb" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="rgba(45,140,255,.22)" stroke-width="1.5">
+        <path d="M0 170H210L250 210H420"/><path d="M0 250H120L150 280H300"/><path d="M0 640H150L190 600H360"/><path d="M0 720H260L300 760H430"/>
+        <path d="M1440 140H1250L1210 180H1040"/><path d="M1440 230H1330L1300 260H1150"/><path d="M1440 690H1290L1250 650H1090"/><path d="M1440 780H1180L1140 820H1010"/>
+        <path d="M520 0V80L560 120H640"/><path d="M930 0V64L890 104H800"/><path d="M330 900V800L370 760H470"/><path d="M1120 900V810L1080 770H970"/>
+      </g>
+      <g fill="#08172E" stroke="#2D8CFF" stroke-width="2" opacity=".55">
+        <circle cx="420" cy="210" r="4.5"/><circle cx="300" cy="280" r="4.5"/><circle cx="360" cy="600" r="4.5"/><circle cx="430" cy="760" r="4.5"/>
+        <circle cx="1040" cy="180" r="4.5"/><circle cx="1150" cy="260" r="4.5"/><circle cx="1090" cy="650" r="4.5"/><circle cx="1010" cy="820" r="4.5"/>
+        <circle cx="640" cy="120" r="4.5"/><circle cx="800" cy="104" r="4.5"/><circle cx="470" cy="760" r="4.5"/><circle cx="970" cy="770" r="4.5"/>
+      </g>
+    </svg>
+    <svg class="trace" aria-hidden="true"></svg>
+    <div class="hero-in">
+      <div class="logo-box" id="heroLogo"><svg viewBox="7 4.5 88.5 88.5" role="img" aria-label="Logo CS Tech"><path d="M38 12L24 12L12 24L12 76L24 88L76 88L88 76L88 62L76 50L67 50L55 38L55 24L67 12L88 12" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="38" cy="12" r="7.5" fill="#2D8CFF"/><circle cx="38" cy="12" r="3.2" fill="#08172E"/><circle cx="88" cy="12" r="7.5" fill="#2D8CFF"/><circle cx="88" cy="12" r="3.2" fill="#08172E"/></svg></div>
+      <span class="epill f1">PARA PREFEITURAS E EMPRESAS</span>
+      <h1 id="heroH1">Tecnologia que se paga.</h1>
+      <p class="hsub f1">Sistemas, automação e suporte de TI para quem quer gastar menos, errar menos e medir tudo.</p>
+      <div class="ctas f1"><a class="pill" href="#simulacoes">Vamos fazer a conta</a><a class="ln" href="#solucoes">Ver soluções</a></div>
+    </div>
+    <p class="caos" id="caos">Do caos ao controle.<small>Role e veja cada vazamento virar um sistema.</small></p>
+    <p class="hfoot" id="hfoot">Cruzeiro/SP e região • Atendimento remoto em todo o Brasil • Desde 2023</p>
+    <div class="hint" id="hint" aria-hidden="true"><i></i>Role para explorar</div>
+  </div>
+</section>
+
+<style>
+#problema .stage{display:flex;align-items:center}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px;align-items:center;padding-top:72px;position:relative;z-index:2}
+.two h2,.s3h h2,.sh h2{font-size:clamp(38px,5vw,78px);line-height:1;margin-top:18px;text-wrap:balance}
+.two h2{max-width:9ch}
+.lead{margin-top:22px;max-width:36ch;font-size:clamp(17px,1.35vw,20px);line-height:1.55;color:var(--sl);text-wrap:pretty}
+.colr{position:relative}
+.leaks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.leak{position:relative;display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:12px;padding:18px 22px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 32px rgba(11,31,58,.06)}
+.leak .n{grid-row:span 2;font:700 28px/1.05 Sora,Inter,sans-serif;color:var(--royal);letter-spacing:-.02em}
+.leak b{font:600 19px/1.3 Sora,Inter,sans-serif;letter-spacing:-.01em}
+.leak span{font-size:15.5px;line-height:1.5;color:var(--sl)}
+.leak::before{content:"";position:absolute;left:-48px;top:50%;width:48px;height:2.5px;margin-top:-1px;background:var(--royal);transform-origin:left;transform:scaleX(var(--stub,1))}
+.fecho{margin-top:22px;font:700 clamp(20px,1.8vw,26px)/1.2 Sora,Inter,sans-serif;color:var(--royal);letter-spacing:-.02em}
+.frags{position:absolute;inset:0;z-index:3;pointer-events:none}
+.frag{position:absolute;padding:12px 14px;border-radius:14px;font-size:13.5px;line-height:1.4;box-shadow:0 16px 34px rgba(11,31,58,.12);will-change:transform,opacity}
+.fa{top:1%;left:3%;width:200px;background:#FFF7D6;border:1px solid #EFDFA0;color:#6B5A26;font-style:italic;transform:rotate(-7deg)}
+.fb{top:21%;left:47%;width:215px;background:#fff;border:1px solid var(--line);border-radius:16px 16px 16px 4px;color:var(--navy2);transform:rotate(5deg)}.fb small{display:block;margin-top:4px;color:#B45309;font-style:normal;font-weight:600}
+.fc{top:47%;left:7%;padding:8px;background:#fff;border:1px solid var(--line);transform:rotate(3deg)}.fc div{display:grid;grid-template-columns:repeat(3,58px);gap:3px}.fc span{padding:4px 6px;border:1px solid #E2E8F0;font-size:12px;color:var(--sl)}.fc .er{background:#FEE2E2;color:#B91C1C;font-weight:600}.fc .wn{background:#FEF3C7;color:#92400E}
+.fd{top:70%;left:44%;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);color:var(--navy2);transform:rotate(-5deg)}.fd i{font:700 11px/1 Inter;font-style:normal;color:#fff;background:#DC2626;padding:8px 6px;border-radius:6px}
+@media (max-height:760px) and (min-width:768px){.leak{padding:12px 18px}.leak span{font-size:14.5px}.leaks{gap:10px}.two h2{font-size:clamp(34px,4.4vw,64px)}}
+@media (max-width:767px){#problema .stage{padding:96px 0 72px}.two{grid-template-columns:1fr;gap:34px;padding-top:0}.frags{position:static;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}.frag{position:static;width:auto;max-width:100%}.leak::before{display:none}}
+</style>
+<section id="problema" class="scrolly light" style="--h:250vh" aria-labelledby="t-problema">
+  <div class="stage">
+    <svg class="trace" aria-hidden="true"></svg>
+    <div class="wrap two">
+      <div>
+        <span class="eyebrow">O problema</span>
+        <h2 id="t-problema">Onde o dinheiro escapa</h2>
+        <p class="lead">Pequenos vazamentos do dia a dia que ninguém mede, mas que pesam na conta todo mês.</p>
+      </div>
+      <div class="colr">
+        <div class="frags" aria-hidden="true">
+          <div class="frag fa">contador do 3º andar: 48.212?<br>conferir com o de ontem…</div>
+          <div class="frag fb">Alguém viu meu chamado de ontem?<small>sem resposta · 2 dias</small></div>
+          <div class="frag fc"><div><span>12.430</span><span class="er">#REF!</span><span>12.430</span><span>8.115</span><span>8.115</span><span class="wn">??</span></div></div>
+          <div class="frag fd"><i>PDF</i>digitalizacao_final_v3 (2).pdf</div>
+        </div>
+        <ol class="leaks">
+          <li class="leak"><span class="n">01</span><b>Franquia paga e não usada</b><span>Impressão contratada por página, sem saber quanto cada setor realmente usa.</span></li>
+          <li class="leak"><span class="n">02</span><b>Chamados sem prazo</b><span>Pedido de TI por WhatsApp se perde, volta e ninguém sabe quanto demorou.</span></li>
+          <li class="leak"><span class="n">03</span><b>Horas em tarefa repetitiva</b><span>Gente qualificada copiando, colando e anexando arquivo o dia inteiro.</span></li>
+          <li class="leak"><span class="n">04</span><b>Controle feito à mão</b><span>Planilha e papel abrem espaço para erro de digitação e de conta.</span></li>
+        </ol>
+        <p class="fecho" id="fecho">Ninguém mede. Mas pesa todo mês.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#solucoes .stage{background:radial-gradient(42% 56% at 78% 58%,rgba(30,91,255,.18),transparent 72%),var(--navy)}
+.s3{position:relative;z-index:2;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-top:96px;padding-bottom:26px;gap:18px}
+.s3h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px}.s3h h2{font-size:clamp(34px,4.2vw,66px);max-width:12ch}
+.sol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px;align-items:center;min-height:0}
+.mods{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mod{all:unset;box-sizing:border-box;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:10px;width:100%;padding:15px 20px;border-radius:18px;border:1px solid rgba(148,163,184,.18);background:rgba(255,255,255,.025);cursor:pointer;opacity:.5;transition:opacity .35s,background .35s,border-color .35s}
+.mod:hover{opacity:.8}.mod.on{opacity:1;background:rgba(45,140,255,.1);border-color:rgba(45,140,255,.6)}
+.mod .n{font:600 15px/1.6 Sora,Inter,sans-serif;color:var(--sky)}.mod b{font:600 clamp(18px,1.45vw,22px)/1.35 Sora,Inter,sans-serif;letter-spacing:-.01em}
+.mod .d{grid-column:2;display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s}.mod.on .d{grid-template-rows:1fr}.mod .d>span{overflow:hidden;font-size:15.5px;line-height:1.5;color:#CBD5E1}
+.mod.on .d>span{padding-top:4px}
+.screen{position:relative;height:min(54vh,470px);border-radius:24px;background:rgba(15,33,66,.82);border:1px solid rgba(148,163,184,.22);box-shadow:0 40px 80px rgba(0,0,0,.35);overflow:hidden}
+.pv{position:absolute;inset:0;padding:clamp(16px,2vw,26px);display:flex;flex-direction:column;gap:14px;opacity:0;transform:translateY(18px) scale(.98);transition:opacity .45s,transform .45s;pointer-events:none}.pv.on{opacity:1;transform:none;pointer-events:auto}
+.pvt{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:#CBD5E1}.pvt b{font:600 16px/1.3 Sora,Inter,sans-serif;color:#fff}
+.chip{padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}.ok{background:rgba(34,197,94,.14);color:#4ADE80}.warn{background:rgba(250,204,21,.14);color:#FACC15}
+.trk{height:12px;border-radius:99px;background:rgba(148,163,184,.16);overflow:hidden}.trk i{display:block;height:100%;border-radius:99px;background:var(--sky);transform-origin:left;transform:scaleX(var(--v))}
+.p1r{display:grid;grid-template-columns:112px minmax(0,1fr) 48px;align-items:center;gap:12px;font-size:14px;color:#CBD5E1}.p1r em{font-style:normal;text-align:right;color:#fff;font-weight:600}
+.spark{width:100%;height:clamp(56px,10vh,100px);display:block}.spark path{fill:none;stroke:var(--sky);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.pvf{margin-top:auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--sd)}
+.tickets{list-style:none;margin:0;padding:0;display:grid;gap:8px}.tickets li{display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(148,163,184,.14);font-size:14px}
+.tickets .id{color:var(--sd);font-weight:600}.tickets small{display:block;color:var(--sd);font-size:12.5px}.sla{font-style:normal;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:99px}.sla.g{background:rgba(34,197,94,.14);color:#4ADE80}.sla.y{background:rgba(250,204,21,.14);color:#FACC15}
+.flow{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-top:6px}.node{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:13.5px;color:#CBD5E1}
+.node span.ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(148,163,184,.25)}.node.mid span.ic{background:rgba(45,140,255,.14);border-color:rgba(45,140,255,.6)}
+.track{position:relative;height:44px;margin:4px 6% 0;border-top:2px dashed rgba(45,140,255,.35)}.file{position:absolute;left:0;top:10px;padding:5px 9px;border-radius:8px;background:#fff;color:var(--navy2);font-size:12px;font-weight:600;font-style:normal;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.3);will-change:transform}
+.file.done{background:#DCFCE7;color:#166534}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13px;color:var(--sd)}.log li{opacity:.25;transition:opacity .3s}.log li.on{opacity:1;color:#E2E8F0}
+.p4big{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.p4big span{color:#CBD5E1;font-size:14px}.p4big strong{font:700 clamp(30px,3vw,44px)/1 Sora,Inter,sans-serif;letter-spacing:-.03em}
+.hb{flex:1;min-height:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:center;position:relative}.hb::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(148,163,184,.3)}
+.hb div{height:100%;display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}.hb i{display:block;height:100%;border-radius:4px;will-change:transform}.hb .up{align-self:end;background:var(--sky);transform-origin:bottom}.hb .dn{align-self:start;background:#93C5FD;opacity:.55;transform-origin:top}
+.mais{font-size:15px;color:var(--sd)}.mais b{color:#fff;font-weight:600}.ilu{font-size:13px;color:var(--sd);margin-top:10px}
+@media (max-width:767px){#solucoes .stage{padding:0}.s3{padding-top:96px;padding-bottom:72px;height:auto}.s3h,.sol{grid-template-columns:1fr;gap:20px}.mod{opacity:1}.mod .d{grid-template-rows:1fr}.screen{height:auto;display:grid;gap:12px;background:none;border:0;box-shadow:none}.pv{position:relative;opacity:1;transform:none;min-height:300px;border-radius:20px;background:rgba(15,33,66,.85);border:1px solid rgba(148,163,184,.22)}}
+</style>
+<section id="solucoes" class="scrolly dark" style="--h:300vh" aria-labelledby="t-solucoes">
+  <div class="stage dark">
+    <svg class="trace" aria-hidden="true"></svg>
+    <div class="wrap s3">
+      <div class="s3h"><div><span class="eyebrow">As soluções</span><h2 id="t-solucoes">Um sistema para cada vazamento</h2></div></div>
+      <div class="sol">
+        <ol class="mods" id="mods">
+          <li><button class="mod on" type="button" data-i="0" aria-pressed="true"><span class="n">01</span><b>Gestão de impressoras</b><span class="d"><span>Telemetria dos contadores, franquia por contrato e o fechamento do mês pronto.</span></span></button></li>
+          <li><button class="mod" type="button" data-i="1" aria-pressed="false"><span class="n">02</span><b>GLPI sob medida</b><span class="d"><span>Chamados de TI em fila única, com prazo combinado (SLA), regras de negócio automáticas e indicadores.</span></span></button></li>
+          <li><button class="mod" type="button" data-i="2" aria-pressed="false"><span class="n">03</span><b>Automação e robôs</b><span class="d"><span>Robôs fazem o trabalho repetitivo e avisam só o que precisa de atenção.</span></span></button></li>
+          <li><button class="mod" type="button" data-i="3" aria-pressed="false"><span class="n">04</span><b>Sistemas sob medida</b><span class="d"><span>Do papel e do WhatsApp para o sistema, como o HidroCare, de balanço hídrico na UTI.</span></span></button></li>
+        </ol>
+        <div>
+          <div class="screen" id="screen">
+            <div class="pv on" data-i="0">
+              <div class="pvt"><b>Leituras de impressoras · Dezembro</b><span class="chip ok">Telemetria ativa</span></div>
+              <div style="display:grid;gap:12px">
+                <div class="p1r"><span>UBS</span><div class="trk"><i data-v=".71"></i></div><em data-c="71">71%</em></div>
+                <div class="p1r"><span>Centro Clínico</span><div class="trk"><i data-v=".34"></i></div><em data-c="34">34%</em></div>
+                <div class="p1r"><span>Hospital</span><div class="trk"><i data-v=".79"></i></div><em data-c="79">79%</em></div>
+              </div>
+              <svg class="spark" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 72L33 64L66 67L100 52L133 56L166 42L200 46L233 32L266 37L300 25L333 29L366 18L400 21"/></svg>
+              <div class="pvf"><span>Consumo contra a franquia de cada contrato</span><span style="color:#4ADE80">Fechamento do mês: pronto</span></div>
+            </div>
+            <div class="pv" data-i="1">
+              <div class="pvt"><b>Fila única de chamados</b><span><em data-c="94" style="font-style:normal;color:#fff;font-weight:600">94</em>% no prazo</span></div>
+              <ul class="tickets">
+                <li><span class="id">#1284</span><span>Impressora não imprime<small>Financeiro</small></span><i class="sla g">No prazo · 3h</i></li>
+                <li><span class="id">#1285</span><span>Senha do sistema expirou<small>RH</small></span><i class="sla g">No prazo · 1h</i></li>
+                <li><span class="id">#1286</span><span>Computador lento<small>Recepção</small></span><i class="sla y">Atenção · 25 min</i></li>
+                <li><span class="id">#1287</span><span>Instalar leitor de PDF<small>Compras</small></span><i class="sla g">No prazo · 6h</i></li>
+                <li><span class="id">#1288</span><span>Sem acesso à rede<small>Almoxarifado</small></span><i class="sla y">Atenção · 10 min</i></li>
+              </ul>
+            </div>
+            <div class="pv" data-i="2">
+              <div class="pvt"><b>Pasta de PDFs → Robô CS → Sistema</b><span><em id="p3n" style="font-style:normal;color:#fff;font-weight:600">0</em> de 3 anexados</span></div>
+              <div class="flow">
+                <div class="node"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span>Pasta de PDFs</div>
+                <div class="node mid"><span class="ic"><svg width="32" height="32" viewBox="7 4.5 88.5 88.5" aria-hidden="true"><path d="M38 12L24 12L12 24L12 76L24 88L76 88L88 76L88 62L76 50L67 50L55 38L55 24L67 12L88 12" fill="none" stroke="#fff" stroke-width="10"/><circle cx="38" cy="12" r="7.5" fill="#2D8CFF"/><circle cx="88" cy="12" r="7.5" fill="#2D8CFF"/></svg></span>Robô CS</div>
+                <div class="node"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="2" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M3 8h18" stroke="#2D8CFF" stroke-width="1.6"/></svg></span>Sistema</div>
+              </div>
+              <div class="track" id="p3track"><i class="file">0001234-56.pdf</i><i class="file">0004567-89.pdf</i><i class="file">0007890-12.pdf</i></div>
+              <ol class="log"><li>0001234-56.pdf · processo encontrado · anexado</li><li>0004567-89.pdf · processo encontrado · anexado</li><li>0007890-12.pdf · processo encontrado · anexado</li></ol>
+              <div class="pvf"><span>O que não encontra, o robô sinaliza para conferência.</span></div>
+            </div>
+            <div class="pv" data-i="3">
+              <div class="pvt"><b>HidroCare · UTI 1 · Leito 06</b><span class="chip warn">Atenção</span></div>
+              <div class="p4big"><span>Balanço hídrico 24h</span><strong>+<em data-c="480" style="font-style:normal">480</em> ml</strong></div>
+              <div class="hb" id="hb"></div>
+              <div class="pvf"><span>Entradas 1.260 ml · Saídas 780 ml</span><span>Histórico salvo para auditoria</span></div>
+            </div>
+          </div>
+          <p class="ilu">Telas de exemplo, com dados ilustrativos.</p>
+        </div>
+      </div>
+      <p class="mais"><b>E mais:</b> suporte de TI remoto e manutenção preventiva e corretiva.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+#indicadores .stage{display:flex;flex-direction:column}
+.sh{position:relative;z-index:2}.sh .lead{max-width:44ch}
+.s4{position:relative;z-index:2;padding-top:100px;width:100%}
+.dwrap{perspective:1400px;margin-top:clamp(18px,3vh,32px)}
+.dash{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:clamp(16px,2vw,26px);background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 40px 90px rgba(11,31,58,.16);transform-origin:50% 0;will-change:transform}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--sl)}.dtop b{font:600 17px/1.3 Sora,Inter,sans-serif;color:var(--navy2)}
+.tag{padding:6px 11px;border-radius:999px;background:#EEF3FF;color:var(--royal);font-size:12.5px;font-weight:600}
+.kt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.kt div{padding:14px 16px;border-radius:16px;background:var(--ice);border:1px solid var(--line)}.kt span{display:block;font-size:13px;color:var(--sl)}.kt strong{display:block;margin-top:4px;font:700 clamp(22px,2.3vw,32px)/1.1 Sora,Inter,sans-serif;letter-spacing:-.02em;color:var(--navy2)}
+.rg{margin-top:18px}.rg h3{font:600 12.5px/1.4 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sl)}
+.rrow{display:grid;grid-template-columns:150px minmax(0,1fr) 210px;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid #EEF2F7;font-size:14.5px}.rrow:last-child{border:0}
+.rrow b{font:600 15px/1.3 Sora,Inter,sans-serif;color:var(--navy2)}.rrow small{display:block;color:var(--sl);font-size:12.5px}
+.rbar{position:relative;height:14px;border-radius:99px;background:#EAF0F8;overflow:hidden}.rbar i{position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,#1E5BFF,#2D8CFF);transform-origin:left;transform:scaleX(0);will-change:transform}
+.rnum{text-align:right;color:var(--sl);font-size:13.5px}.rnum strong{color:var(--navy2);font-weight:600}
+.kpis{position:relative;padding:28px 0 120px}.kgrid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.kb{padding:24px;background:#fff;border:1px solid var(--line);border-radius:22px;will-change:transform,opacity}.kb h3{font-size:20px;letter-spacing:-.02em;color:var(--royal)}
+.kb ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}.kb li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;font-size:15.5px;line-height:1.45}.kb li::before{content:"";width:14px;height:14px;margin-top:4px;border-radius:50%;border:3.5px solid var(--royal)}
+@media (max-width:1100px){.kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.rrow{grid-template-columns:120px minmax(0,1fr);}.rnum{grid-column:2;text-align:left}}
+@media (max-width:767px){.s4{padding-top:96px;padding-bottom:24px}.kt{grid-template-columns:1fr}.rrow{grid-template-columns:1fr;gap:8px}.rnum{grid-column:auto}.kgrid{grid-template-columns:1fr}}
+</style>
+<section id="indicadores" class="light" aria-labelledby="t-ind">
+  <div class="scrolly" style="--h:190vh">
+    <div class="stage">
+      <svg class="trace" aria-hidden="true"></svg>
+      <div class="wrap s4">
+        <div class="sh"><span class="eyebrow">Indicadores</span><h2 id="t-ind">Tudo vira indicador</h2><p class="lead">Cada sistema entrega um painel com o que importa para quem decide.</p></div>
+        <div class="dwrap">
+          <div class="dash" id="dash">
+            <div class="dtop"><b>Painel de impressão · Dezembro</b><span class="tag">Dados ilustrativos</span></div>
+            <div class="kt">
+              <div><span>Consumo do mês</span><strong><b id="k1" style="font:inherit">149.700</b> págs</strong></div>
+              <div><span>Da franquia contratada</span><strong id="k2">75%</strong></div>
+              <div><span>Leituras automáticas</span><strong id="k3">58 de 60</strong></div>
+            </div>
+            <div class="rg">
+              <h3>Régua de consumo contra franquia contratual</h3>
+              <div class="rrow" data-f="30000" data-c="21300"><div><b>UBS</b><small>Franquia 30.000 págs</small></div><div class="rbar"><i></i></div><div class="rnum"><strong>21.300</strong> págs · <span>71,0%</span> · saldo <span>8.700</span></div></div>
+              <div class="rrow" data-f="12000" data-c="4080"><div><b>Centro Clínico</b><small>Franquia 12.000 págs</small></div><div class="rbar"><i></i></div><div class="rnum"><strong>4.080</strong> págs · <span>34,0%</span> · saldo <span>7.920</span></div></div>
+              <div class="rrow" data-f="158000" data-c="124320"><div><b>Hospital</b><small>Franquia 158.000 págs</small></div><div class="rbar"><i></i></div><div class="rnum"><strong>124.320</strong> págs · <span>78,7%</span> · saldo <span>33.680</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="kpis" id="kpis">
+    <svg class="trace" aria-hidden="true"></svg>
+    <div class="wrap kgrid">
+      <article class="kb"><h3>Impressão</h3><ul><li>% da franquia usada por contrato</li><li>Páginas por setor e por mês</li><li>Leituras automáticas e conferidas</li></ul></article>
+      <article class="kb"><h3>Chamados de TI</h3><ul><li>SLA de 1ª resposta e de solução</li><li>Chamados atrasados por setor</li><li>Problemas que se repetem</li></ul></article>
+      <article class="kb"><h3>Automação</h3><ul><li>Horas devolvidas por mês</li><li>Tarefas feitas por dia</li><li>Pendências sinalizadas</li></ul></article>
+      <article class="kb"><h3>Saúde</h3><ul><li>Balanço de 24h por paciente</li><li>Alertas por leito</li><li>Histórico para auditoria</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<style>
+#simulacoes{position:relative;padding:120px 0 140px;background:linear-gradient(180deg,#08172E 0%,#0B1F3A 50%,#08172E 100%)}
+#simulacoes .sh{max-width:560px}#simulacoes .lead{color:#CBD5E1}
+.sim{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);margin-top:64px;padding:clamp(22px,3.4vw,48px);border-radius:28px;background:rgba(15,33,66,.88);border:1px solid rgba(148,163,184,.2);box-shadow:0 40px 90px rgba(0,0,0,.3)}
+.sim h3{margin-top:14px;font-size:clamp(26px,2.6vw,40px);line-height:1.08}
+.prem{margin-top:16px;color:#CBD5E1;font-size:16px;line-height:1.55}.prem b{color:#fff;font-weight:600}
+.tog{margin-top:22px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(45,140,255,.6);background:transparent;color:var(--sky);font:600 14.5px/1 Sora,Inter,sans-serif;cursor:pointer;transition:background .2s}.tog:hover,.tog[aria-expanded=true]{background:rgba(45,140,255,.12)}
+.ctl[hidden]{display:none}.ctl{margin-top:18px;display:grid;gap:14px;padding:18px;border-radius:18px;background:rgba(8,23,46,.7);border:1px solid rgba(148,163,184,.18)}
+.ctl label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:14.5px;color:#CBD5E1}.ctl output{font-weight:600;color:#fff}
+.ctl input{grid-column:1/-1;width:100%;height:32px;accent-color:var(--sky);font-size:16px;cursor:pointer}
+.rst{justify-self:start;min-height:44px;padding:0 4px;border:0;background:none;color:var(--sd);font:500 14px/1 Inter,sans-serif;text-decoration:underline;cursor:pointer}
+.blab{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px;color:#CBD5E1}.blab b{color:#fff;font-weight:600}
+.dbar{position:relative;height:64px;margin-top:12px;border-radius:18px;background:rgba(8,23,46,.8);border:1px solid rgba(148,163,184,.25);overflow:hidden}
+.dbar .fill{position:absolute;inset:0;background:linear-gradient(90deg,#1E5BFF,#2D8CFF);transform-origin:left;transform:scaleX(0);will-change:transform}
+.dbar .hatch{position:absolute;top:0;bottom:0;right:0;background:repeating-linear-gradient(135deg,rgba(148,163,184,.42) 0 10px,transparent 10px 20px);opacity:0}
+.dbar .pct{position:absolute;left:18px;top:50%;transform:translateY(-50%);font:700 22px/1 Sora,Inter,sans-serif;color:#fff}
+.mark{position:absolute;top:-1px;bottom:-1px;width:3px;margin-left:-1.5px;background:#fff;opacity:0}
+.mlab{margin-top:10px;min-height:22px;font-size:13.5px;color:var(--sd);opacity:0}.mlab b{color:#fff}
+.res3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.res{position:relative;container-type:inline-size;display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(148,163,184,.18)}
+.res strong{font:700 30px/1 Sora,Inter,sans-serif;font-size:min(clamp(28px,2.3vw,36px),20.5cqi);letter-spacing:-.03em;white-space:nowrap}.res strong span{font:inherit;color:inherit;letter-spacing:inherit}.res strong .cur{font-size:.56em;font-weight:600;letter-spacing:0;margin-right:.22em}.res>span{font-size:14.5px;line-height:1.45;color:#CBD5E1}.res>small{font-size:13px;color:var(--sd)}
+.res.hl{background:var(--royal);border-color:var(--royal);box-shadow:0 20px 50px rgba(30,91,255,.35)}.res.hl>span,.res.hl>small{color:#E3EBFF}
+.res:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:10px;height:10px;border-top:2px solid var(--sky);border-right:2px solid var(--sky);transform:translate(-2px,-50%) rotate(45deg)}
+.hbar{margin-top:14px}.hbar:first-child{margin-top:0}.hbar .trk{height:44px;border-radius:14px;margin-top:10px;background:rgba(8,23,46,.8);border:1px solid rgba(148,163,184,.25)}.hbar .trk i{border-radius:12px;transform:scaleX(0)}
+.hbar .trk i.gray{background:#3B5F96}
+.note{margin-top:20px;font-size:13px;line-height:1.55;color:var(--sd);max-width:72ch}
+@media (max-width:900px){.sim{grid-template-columns:1fr}.res3{grid-template-columns:1fr}.res:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-12px;transform:translate(-50%,-4px) rotate(135deg)}}
+</style>
+<section id="simulacoes" class="dark" aria-labelledby="t-sim">
+  <svg class="trace" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div class="sh"><span class="eyebrow">Simulações de economia</span><h2 id="t-sim">A conta, feita na sua frente</h2><p class="lead">Duas simulações ilustrativas, com as premissas à mostra. Personalize com os seus números e veja o resultado mudar.</p></div>
+
+    <article class="sim" id="sim1">
+      <div>
+        <span class="eyebrow">Simulação · Impressão</span>
+        <h3>Prefeitura com 60 impressoras locadas</h3>
+        <p class="prem" id="s1prem">Franquia de <b>200 mil págs/mês</b> a <b>R$ 0,10</b> cada: <b>R$ 20.000/mês</b>.</p>
+        <button class="tog" type="button" aria-expanded="false" aria-controls="s1ctl">Personalizar com meus números</button>
+        <div class="ctl" id="s1ctl" hidden>
+          <label>Franquia contratada <output id="s1Fo">200.000 págs</output><input type="range" id="s1F" min="20000" max="1000000" step="10000" value="200000"></label>
+          <label>Uso real medido <output id="s1Uo">75%</output><input type="range" id="s1U" min="30" max="100" step="1" value="75"></label>
+          <label>Valor por página <output id="s1Po">R$ 0,10</output><input type="range" id="s1P" min="0.04" max="0.2" step="0.01" value="0.1"></label>
+          <button class="rst" type="button" data-sim="1">Voltar ao exemplo</button>
+        </div>
+      </div>
+      <div>
+        <div class="blab"><span>Uso real medido: <b id="s1uso">150 mil págs (75%)</b></span><span>Pago sem uso: <b id="s1sem">50 mil págs</b></span></div>
+        <div class="dbar"><i class="fill" id="s1fill"></i><i class="hatch" id="s1hatch"></i><span class="pct" id="s1pct">75%</span><i class="mark" id="s1mark"></i></div>
+        <p class="mlab" id="s1mlab">Franquia ajustada: <b id="s1aj">165 mil págs</b> (uso real + 10% de folga)</p>
+        <div class="res3">
+          <div class="res"><strong><span class="cur">R$</span><span id="s1a">5.000</span></strong><span>por mês pagos por páginas que ninguém imprimiu</span><small id="s1a2">R$ 60 mil por ano</small></div>
+          <div class="res"><strong id="s1b">165 mil</strong><span>págs: franquia ajustada ao uso real, com 10% de folga</span></div>
+          <div class="res hl"><strong><span class="cur">R$</span><span id="s1c">42.000</span></strong><span>por ano de economia</span><small id="s1c2">17,5% da conta de impressão</small></div>
+        </div>
+        <p class="note">Simulação ilustrativa. Em pregões públicos de 2025 e 2026, o valor estimado da página monocromática A4 dentro da franquia ficou entre R$ 0,08 e R$ 0,15. O valor real sai das leituras do próprio sistema.</p>
+      </div>
+    </article>
+
+    <article class="sim" id="sim2">
+      <div>
+        <span class="eyebrow">Simulação · Automação</span>
+        <h3>150 documentos por dia, anexados à mão</h3>
+        <p class="prem" id="s2prem"><b>150 documentos</b> por dia, <b>3 min</b> cada, 20 dias úteis e hora a <b>R$ 30</b> com encargos.</p>
+        <button class="tog" type="button" aria-expanded="false" aria-controls="s2ctl">Personalizar com meus números</button>
+        <div class="ctl" id="s2ctl" hidden>
+          <label>Documentos por dia <output id="s2Do">150</output><input type="range" id="s2D" min="20" max="600" step="10" value="150"></label>
+          <label>Minutos por documento <output id="s2Mo">3 min</output><input type="range" id="s2M" min="1" max="10" step="0.5" value="3"></label>
+          <label>Custo da hora com encargos <output id="s2Ho">R$ 30</output><input type="range" id="s2H" min="15" max="80" step="1" value="30"></label>
+          <button class="rst" type="button" data-sim="2">Voltar ao exemplo</button>
+        </div>
+      </div>
+      <div>
+        <div class="hbar"><div class="blab"><span>Hoje, à mão</span><b id="s2h">150 h/mês</b></div><div class="trk"><i class="gray" id="s2b1"></i></div></div>
+        <div class="hbar"><div class="blab"><span>Com o robô, só conferindo</span><b id="s2r">15 h/mês</b></div><div class="trk"><i id="s2b2"></i></div></div>
+        <div class="res3">
+          <div class="res"><strong id="s2a">135 h/mês</strong><span>devolvidas para a equipe</span><small id="s2a2">cerca de 3/4 de uma pessoa em tempo integral</small></div>
+          <div class="res"><strong><span id="s2e0">60</span> → <span id="s2e1">0</span></strong><span>erros de digitação por mês</span><small>o número vem direto do arquivo</small></div>
+          <div class="res hl"><strong><span class="cur">R$</span><span id="s2c">48.600</span></strong><span>por ano em horas de trabalho</span></div>
+        </div>
+        <p class="note">Simulação ilustrativa no modelo do robô de anexos da CS Tech. Premissas do exemplo: 150 docs/dia, 3 min cada, 20 dias úteis, conferência de 10%, R$ 30/h com encargos e 2 erros a cada 100 lançamentos manuais.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+#cases{position:relative;padding:130px 0 140px}
+#cases .sh{max-width:560px}
+.cgrid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:56px}
+.case{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:transform .3s,box-shadow .3s;will-change:transform,opacity}.case:hover{transform:translateY(-4px);box-shadow:0 30px 60px rgba(11,31,58,.12)}
+.th{height:190px;padding:20px;background:radial-gradient(70% 90% at 80% 0%,rgba(45,140,255,.25),transparent 70%),var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;font-size:13px}
+.cb{padding:24px 26px 28px}.cb h3{font-size:24px;letter-spacing:-.025em}.cb .tl{margin-top:6px;font:600 16px/1.4 Sora,Inter,sans-serif;color:var(--royal);letter-spacing:-.01em}.cb p{margin-top:10px;color:var(--sl);font-size:15.5px;line-height:1.55}
+.mrow{display:grid;grid-template-columns:96px minmax(0,1fr) 36px;gap:10px;align-items:center;color:#CBD5E1}.mrow .trk{height:9px}.mrow em{font-style:normal;text-align:right;color:#fff}
+.mini-hb{display:flex;align-items:flex-end;gap:6px;height:84px}.mini-hb i{flex:1;border-radius:4px 4px 0 0;background:var(--sky)}.mini-hb i:nth-child(even){background:#93C5FD;opacity:.6}
+.mflow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mflow span{padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(148,163,184,.25)}.mflow span.b{background:rgba(45,140,255,.2);border-color:rgba(45,140,255,.6)}.mflow i{width:22px;height:2px;background:var(--sky)}
+.phone{align-self:center;width:150px;height:170px;margin-bottom:-40px;padding:12px;border-radius:24px 24px 0 0;border:2px solid rgba(148,163,184,.45);border-bottom:0;display:grid;gap:7px;align-content:start}.phone span{display:flex;justify-content:space-between;padding:7px 9px;border-radius:9px;background:rgba(255,255,255,.07);font-size:11.5px}
+.ba{position:relative;z-index:2;margin-top:44px;height:clamp(300px,34vw,380px);border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(11,31,58,.12);user-select:none}
+.bal,.bar2{position:absolute;inset:0;padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between}
+.bal{background:#E9EEF5;color:var(--navy2)}.bar2{background:var(--royal);color:#fff;clip-path:inset(0 0 0 var(--x,50%));align-items:flex-end;text-align:right}
+.bal h3,.bar2 h3{font-size:clamp(26px,3vw,44px)}.bal p,.bar2 p{max-width:30ch;font-size:clamp(15.5px,1.3vw,18px);line-height:1.5}.bal p{color:#475569}.bar2 p{color:#E3EBFF}
+.mess{position:relative;height:110px}.mess span{position:absolute;padding:8px 12px;border-radius:10px;background:#fff;border:1px solid #CBD5E1;font-size:13px;color:#475569;white-space:nowrap}
+.order{display:grid;gap:8px;justify-items:end}.order span{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.14);font-size:14px}.order span::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff}
+.knob{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(11,31,58,.15);pointer-events:none;z-index:3}
+.knob::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;box-shadow:0 8px 24px rgba(11,31,58,.25);background-image:linear-gradient(90deg,transparent 14px,#1E5BFF 14px 16px,transparent 16px 30px,#1E5BFF 30px 32px,transparent 32px)}
+#baR{position:absolute;inset:0;z-index:4;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;font-size:16px}
+#baR:focus-visible~.knob::after{outline:3px solid var(--sky);outline-offset:3px}
+@media (max-width:767px){.cgrid{grid-template-columns:1fr}.ba{height:430px}.bar2{justify-content:flex-end;gap:18px}.bal{justify-content:flex-start;gap:18px}.mess{height:120px}}
+</style>
+<section id="cases" class="light" aria-labelledby="t-cases">
+  <svg class="trace" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div class="sh"><span class="eyebrow">Cases</span><h2 id="t-cases">Sistemas rodando no mundo real.</h2></div>
+    <div class="cgrid" id="cgrid">
+      <article class="case">
+        <div class="th" aria-hidden="true">
+          <div class="mrow"><span>UBS</span><div class="trk"><i style="--v:.71"></i></div><em>71%</em></div>
+          <div class="mrow"><span>C. Clínico</span><div class="trk"><i style="--v:.34"></i></div><em>34%</em></div>
+          <div class="mrow"><span>Hospital</span><div class="trk"><i style="--v:.79"></i></div><em>79%</em></div>
+        </div>
+        <div class="cb"><h3>Gestão de Impressoras</h3><p class="tl">Impressoras sob controle, página por página.</p><p>Telemetria, franquia por contrato e fechamento do mês em um painel.</p></div>
+      </article>
+      <article class="case">
+        <div class="th" aria-hidden="true">
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="color:#CBD5E1">Balanço 24h · Leito 06</span><strong style="font:700 26px/1 Sora,Inter,sans-serif">+480 ml</strong></div>
+          <div class="mini-hb"><i style="height:55%"></i><i style="height:30%"></i><i style="height:70%"></i><i style="height:40%"></i><i style="height:45%"></i><i style="height:35%"></i><i style="height:85%"></i><i style="height:50%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:65%"></i><i style="height:40%"></i></div>
+        </div>
+        <div class="cb"><h3>HidroCare</h3><p class="tl">Todo o balanço hídrico da UTI num só lugar.</p><p>Gestão, monitoramento e auditoria em sistema web completo, testado de ponta a ponta.</p></div>
+      </article>
+      <article class="case">
+        <div class="th" aria-hidden="true">
+          <div class="mflow"><span>Pasta de PDFs</span><i></i><span class="b">Robô CS</span><i></i><span>Sistema</span></div>
+          <div style="color:#CBD5E1">0001234-56.pdf · processo encontrado · <span style="color:#4ADE80">anexado</span></div>
+        </div>
+        <div class="cb"><h3>Automação DeskGio</h3><p class="tl">O robô que anexa os documentos por você.</p><p>Lê os PDFs da pasta, localiza cada processo no sistema e anexa no lugar certo.</p></div>
+      </article>
+      <article class="case">
+        <div class="th" aria-hidden="true">
+          <div class="phone"><span>Mamada <b>14:30</b></span><span>Fralda <b>15:10</b></span><span>Soneca <b>1h20</b></span><span>Remédio <b>18:00</b></span></div>
+        </div>
+        <div class="cb"><h3>App de rotina sob medida</h3><p class="tl">A rotina virou um app.</p><p>Anotações soltas de WhatsApp transformadas em uma ferramenta completa para o dia a dia.</p></div>
+      </article>
+    </div>
+    <div class="ba" id="ba" style="--x:50%">
+      <div class="bal">
+        <div><span class="eyebrow" style="color:#475569">Antes</span><h3 style="margin-top:10px">Cada coisa num canto</h3></div>
+        <div class="mess" aria-hidden="true"><span style="left:0;top:6px;transform:rotate(-6deg)">Planilha_v3_final.xlsx</span><span style="left:120px;top:52px;transform:rotate(4deg)">Mensagem sem resposta</span><span style="left:12px;top:84px;transform:rotate(-2deg)">Mesmo dado em 3 lugares</span></div>
+        <p>Planilhas soltas, informação repetida em vários lugares e retrabalho toda semana.</p>
+      </div>
+      <div class="bar2" id="baAfter">
+        <div><span class="eyebrow" style="color:#E3EBFF">Depois</span><h3 style="margin-top:10px">Um sistema único</h3></div>
+        <div class="order" aria-hidden="true"><span>Automatizado</span><span>Tudo no lugar certo</span><span>Indicadores na hora</span></div>
+        <p>Um sistema único, automatizado, com tudo no lugar certo.</p>
+      </div>
+      <input type="range" id="baR" min="0" max="100" value="50" aria-label="Arraste para comparar o antes e o depois">
+      <div class="knob" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#contato{position:relative;overflow:hidden;padding:130px 0 0;background:var(--royal);color:#fff;--tc:#FFFFFF;--tk:rgba(255,255,255,.28);--vbg:#1E5BFF;--hole:#1E5BFF}
+#contato .eyebrow{color:#E3EBFF}
+.wm{position:absolute;right:-12vw;bottom:-14vw;width:min(70vw,900px);height:auto;z-index:0;opacity:.12;color:#fff;will-change:transform}
+.cta{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px;align-items:center}
+.cta h2{margin-top:18px;font-size:clamp(40px,5.4vw,86px);line-height:1;letter-spacing:-.045em;max-width:12ch;text-wrap:balance}
+.cta .lead{color:#E3EBFF;max-width:34ch}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:22px}.steps li{display:flex;align-items:center;gap:18px;font:600 clamp(18px,1.6vw,22px)/1.3 Sora,Inter,sans-serif;letter-spacing:-.01em}
+.steps i{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.7);background:var(--royal);font-style:normal;font-size:17px;transition:background .3s,color .3s}.steps li.on i{background:#fff;color:var(--royal);border-color:#fff}
+.wa{margin-top:36px;display:inline-flex;align-items:center;gap:12px;min-height:62px;padding:0 30px;border-radius:999px;background:#fff;color:var(--royal);font:700 18px/1 Sora,Inter,sans-serif;text-decoration:none;transition:transform .2s,box-shadow .3s}
+.wa:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(8,23,46,.3)}.wa.live{box-shadow:0 0 0 8px rgba(255,255,255,.18);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(255,255,255,.08)}}
+.tel{margin-top:16px;font:700 clamp(26px,2.6vw,38px)/1 Sora,Inter,sans-serif;letter-spacing:-.02em}.tel small{display:block;margin-top:8px;font:500 14px/1.4 Inter,sans-serif;letter-spacing:0;color:#E3EBFF}
+.ft{position:relative;z-index:2;margin-top:110px;padding-top:26px;padding-bottom:34px;border-top:1px solid rgba(255,255,255,.22);display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;font-size:14.5px;color:#E3EBFF}
+.ft a{text-decoration:none;font-weight:600;color:#fff}.ft a:hover{text-decoration:underline}.ft .brand{font-size:16px}.ft .brand svg{width:28px;height:28px}
+@media (max-width:900px){.cta{grid-template-columns:1fr;gap:44px}}
+</style>
+<section id="contato" aria-labelledby="t-cta">
+  <svg class="wm" id="wm" viewBox="7 4.5 88.5 88.5" aria-hidden="true"><path d="M38 12L24 12L12 24L12 76L24 88L76 88L88 76L88 62L76 50L67 50L55 38L55 24L67 12L88 12" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="38" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="88" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+  <svg class="trace" aria-hidden="true"></svg>
+  <div class="wrap cta">
+    <div>
+      <span class="eyebrow">Próximo passo</span>
+      <h2 id="t-cta">Vamos fazer essa conta com os seus números?</h2>
+      <p class="lead">Numa conversa rápida a gente entende a sua operação e mostra onde dá para economizar.</p>
+    </div>
+    <div>
+      <ol class="steps" id="steps"><li><i>1</i>Conversa e diagnóstico</li><li><i>2</i>Sistema sob medida</li><li><i>3</i>Resultado acompanhado em indicadores</li></ol>
+      <a class="wa" id="wa" href="https://wa.me/5512996693368" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10.5h8M8 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Chamar no WhatsApp</a>
+      <p class="tel">(12) 99669-3368<small>WhatsApp da CS Tech</small></p>
+    </div>
+  </div>
+  <footer class="wrap ft">
+    <span>Cruzeiro/SP • Atendimento remoto em todo o Brasil</span>
+    <span>Instagram <a href="https://www.instagram.com/cstech.br/" target="_blank" rel="noopener">@cstech.br</a> · LinkedIn <a href="https://www.linkedin.com/company/cs-techbr/" target="_blank" rel="noopener">/company/cs-techbr</a></span>
+    <a class="brand" href="#topo" aria-label="CS Tech, voltar ao início"><svg viewBox="7 4.5 88.5 88.5" aria-hidden="true"><path d="M38 12L24 12L12 24L12 76L24 88L76 88L88 76L88 62L76 50L67 50L55 38L55 24L67 12L88 12" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="38" cy="12" r="7.5" fill="#08172E"/><circle cx="88" cy="12" r="7.5" fill="#08172E"/></svg>CS TECH</a>
+  </footer>
+</section>
+
+</main>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+const eo = t => 1 - (1 - t) ** 3;
+const eio = t => t < .5 ? 4 * t ** 3 : 1 - ((-2 * t + 2) ** 3) / 2;
+const nf = (n, d = 0) => n.toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d});
+const brl = n => 'R$ ' + nf(Math.round(n));
+const cn = v => { const n = Math.round(v); return n >= 1e6 ? nf(n / 1e6, n >= 1e7 ? 1 : 2).replace(/,?0+$/, '') + ' mi' : n >= 1e5 ? nf(Math.round(n / 1e3)) + ' mil' : nf(n); };
+const mil = n => n >= 1000 ? nf(n / 1000, n % 1000 ? 1 : 0) + ' mil' : nf(n);
+const rmQ = matchMedia('(prefers-reduced-motion: reduce)');
+const mobQ = matchMedia('(max-width: 767px)');
+const html = document.documentElement;
+let vh = innerHeight;
+const isStatic = () => rmQ.matches || mobQ.matches;
+const NS = 'http://www.w3.org/2000/svg';
+
+function rel(el, anc) {
+  let x = 0, y = 0, e = el;
+  while (e && e !== anc) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+  return {x, y, w: el.offsetWidth, h: el.offsetHeight};
+}
+
+function route(pts) {
+  const out = [pts[0]];
+  for (let i = 1; i < pts.length; i++) {
+    const [x1, y1] = out[out.length - 1], [x2, y2] = pts[i];
+    const dx = x2 - x1, dy = y2 - y1;
+    if (Math.abs(dx) < .5 || Math.abs(dy) < .5) { out.push([x2, y2]); continue; }
+    const d = Math.min(Math.abs(dx), Math.abs(dy)), sx = Math.sign(dx), sy = Math.sign(dy);
+    const y0 = Math.abs(dy) > d ? y1 + (dy - sy * d) / 2 : y1;
+    if (y0 !== y1) out.push([x1, y0]);
+    out.push([x1 + sx * d, y0 + sy * d]);
+    if (Math.abs(dx) > d) out.push([x2, y0 + sy * d]);
+    out.push([x2, y2]);
+  }
+  return out;
+}
+
+class Trace {
+  constructor(svg, fn) { this.svg = svg; this.fn = fn; this.lines = []; this.vias = []; this.t = 0; }
+  layout() {
+    this.svg.innerHTML = '';
+    this.lines = []; this.vias = [];
+    const r = this.fn();
+    if (!r) return;
+    for (const raw of r.lines) {
+      const pts = route(raw), cum = [0];
+      for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+      const L = cum[cum.length - 1], d = 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
+      const mk = (c) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('class', c); this.svg.append(p); return p; };
+      const tk = mk('tk'), gl = mk('gl'), co = mk('co');
+      gl.style.strokeDasharray = co.style.strokeDasharray = L + ' ' + (L + 1);
+      const hd = document.createElementNS(NS, 'circle'); hd.setAttribute('r', 4.5); hd.setAttribute('class', 'hd'); this.svg.append(hd);
+      this.lines.push({pts, cum, L, gl, co, hd});
+    }
+    for (const [x, y] of (r.vias || [])) {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 7); c.setAttribute('class', 'via');
+      this.svg.append(c);
+      this.vias.push({el: c, at: this.at(this.lines[0], x, y)});
+    }
+    this.draw(this.t);
+  }
+  at(ln, x, y) {
+    let best = 0, bd = Infinity;
+    for (let i = 1; i < ln.pts.length; i++) {
+      const [ax, ay] = ln.pts[i - 1], [bx, by] = ln.pts[i], vx = bx - ax, vy = by - ay, l2 = vx * vx + vy * vy || 1;
+      const k = clamp(((x - ax) * vx + (y - ay) * vy) / l2), px = ax + vx * k, py = ay + vy * k, dd = Math.hypot(x - px, y - py);
+      if (dd < bd) { bd = dd; best = ln.cum[i - 1] + Math.sqrt(l2) * k; }
+    }
+    return best;
+  }
+  point(ln, l) {
+    for (let i = 1; i < ln.pts.length; i++) if (ln.cum[i] >= l) {
+      const k = (l - ln.cum[i - 1]) / ((ln.cum[i] - ln.cum[i - 1]) || 1), a = ln.pts[i - 1], b = ln.pts[i];
+      return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+    }
+    return ln.pts[ln.pts.length - 1];
+  }
+  draw(t) {
+    this.t = t;
+    for (const ln of this.lines) {
+      const l = ln.L * t;
+      ln.gl.style.strokeDashoffset = ln.co.style.strokeDashoffset = ln.L - l;
+      const [x, y] = this.point(ln, l);
+      ln.hd.setAttribute('cx', x.toFixed(1)); ln.hd.setAttribute('cy', y.toFixed(1));
+      ln.hd.style.opacity = t > .003 && t < .997 ? 1 : 0;
+    }
+    const l0 = this.lines[0] ? this.lines[0].L * t : 0;
+    for (const v of this.vias) v.el.classList.toggle('on', l0 >= v.at - 1);
+  }
+  keyed(p, keys) {
+    if (!this.lines[0]) return;
+    const L = this.lines[0].L;
+    let l = 0;
+    for (let i = 1; i < keys.length; i++) {
+      const [p0, l0] = keys[i - 1], [p1, l1] = keys[i];
+      if (p <= p1) { l = l0 + (l1 - l0) * seg(p, p0, p1); break; }
+      l = l1;
+    }
+    this.draw(clamp(l / L));
+  }
+}
+
+const scenes = [];
+const add = (el, mode, update, layout) => scenes.push({el, mode, update, layout, p: -1});
+function prog(s) {
+  const r = s.el.getBoundingClientRect();
+  if (s.mode === 'sticky') { const range = r.height - vh; return range > 1 ? clamp(-r.top / range) : clamp((vh - r.top) / vh); }
+  if (s.mode === 'block') return clamp((vh * .88 - r.top) / (Math.min(r.height, vh) * .8));
+  return clamp((vh * .62 - r.top) / Math.max(1, r.height));
+}
+
+/* ---------- Ato 1: hero ---------- */
+const hero = $('#topo'), hStage = $('#topo .stage'), hLogo = $('#heroLogo'), hH1 = $('#heroH1'), hF1 = $$('#topo .f1');
+const hFoot = $('#hfoot'), hHint = $('#hint'), hCaos = $('#caos'), pcb = $('#topo .pcb');
+const heroTr = new Trace($('#topo svg.trace'), () => {
+  if (mobQ.matches) return null;
+  const W = hStage.offsetWidth, H = hStage.offsetHeight, lg = rel(hLogo, hStage), s = lg.w / 88.5;
+  const nL = [lg.x + 31 * s, lg.y + 7.5 * s], nR = [lg.x + 81 * s, lg.y + 7.5 * s];
+  const side = Math.max(26, (W - 1240) / 2 + 22), top = Math.max(80, nL[1] - 30), yb = H - 92;
+  return {lines: [
+    [nL, [nL[0], top], [side, top], [side, yb], [W / 2, yb + 48], [W / 2, H]],
+    [nR, [nR[0], top], [W - side, top], [W - side, yb], [W / 2, yb + 48], [W / 2, H]]
+  ]};
+});
+add(hero, 'sticky', p => {
+  if (isStatic()) {
+    hH1.style.transform = ''; hH1.style.opacity = 1;
+    hF1.forEach(e => { e.style.opacity = 1; e.style.transform = ''; });
+    hFoot.style.opacity = 1; hCaos.style.opacity = 0; pcb.style.transform = '';
+    heroTr.draw(1); return;
+  }
+  hH1.style.transform = `translate3d(0,${(-p * 14).toFixed(2)}vh,0) scale(${(1 - .08 * eo(p)).toFixed(4)})`;
+  hH1.style.opacity = 1 - seg(p, .42, .82);
+  const f = seg(p, .1, .42);
+  hF1.forEach(e => { e.style.opacity = 1 - f; e.style.transform = `translate3d(0,${(-f * 40).toFixed(1)}px,0)`; });
+  hFoot.style.opacity = 1 - seg(p, .04, .25);
+  hHint.style.opacity = 1 - seg(p, 0, .06);
+  pcb.style.transform = `translate3d(0,${(-p * 70).toFixed(1)}px,0)`;
+  const c = eo(seg(p, .62, .84));
+  hCaos.style.opacity = c * (1 - seg(p, .96, 1));
+  hCaos.style.transform = `translate3d(0,${((1 - c) * 24).toFixed(1)}px,0)`;
+  heroTr.draw(eio(seg(p, .08, .97)));
+});
+
+/* ---------- Ato 2: o problema ---------- */
+const pr = $('#problema'), pStage = $('#problema .stage'), frags = $$('#problema .frag'), leaks = $$('#problema .leak'), fecho = $('#fecho');
+const fragRot = [-7, 5, 3, -5];
+let fragVec = [];
+const A2 = i => .1 + .19 * i;
+const prTr = new Trace($('#problema svg.trace'), () => {
+  if (mobQ.matches) return null;
+  const W = pStage.offsetWidth, H = pStage.offsetHeight;
+  return {lines: [[[W / 2, 0], [W / 2, H]]], vias: leaks.map(l => { const r = rel(l, pStage); return [W / 2, r.y + r.h / 2]; })};
+});
+add(pr, 'sticky', p => {
+  const mob = mobQ.matches;
+  if (isStatic()) {
+    frags.forEach((f, i) => { f.style.opacity = mob ? 1 : 0; f.style.transform = mob ? `rotate(${fragRot[i]}deg)` : ''; });
+    leaks.forEach(l => { l.style.opacity = 1; l.style.transform = ''; l.style.setProperty('--stub', 1); });
+    fecho.style.opacity = 1; fecho.style.transform = ''; prTr.draw(1); return;
+  }
+  frags.forEach((f, i) => {
+    const a = A2(i), k = eio(seg(p, a, a + .12)), v = fragVec[i] || [0, 0];
+    const fl = Math.sin(p * 9 + i * 1.7) * 7 * (1 - k);
+    f.style.transform = `translate3d(${(v[0] * k).toFixed(1)}px,${(v[1] * k + fl).toFixed(1)}px,0) rotate(${(fragRot[i] * (1 - k)).toFixed(2)}deg) scale(${(1 - .82 * k).toFixed(3)})`;
+    f.style.opacity = 1 - seg(p, a + .07, a + .12);
+  });
+  leaks.forEach((l, i) => {
+    const a = A2(i), c = eo(seg(p, a + .04, a + .16));
+    l.style.opacity = c;
+    l.style.transform = `translate3d(${((1 - c) * 60).toFixed(1)}px,0,0) rotate(${((1 - c) * 1.8).toFixed(2)}deg)`;
+    l.style.setProperty('--stub', seg(p, a + .13, a + .18).toFixed(3));
+  });
+  const fc = eo(seg(p, .85, .95));
+  fecho.style.opacity = fc; fecho.style.transform = `translate3d(0,${((1 - fc) * 18).toFixed(1)}px,0)`;
+  const keys = [[0, 0]];
+  prTr.vias.forEach((v, i) => keys.push([A2(i) + .17, v.at]));
+  keys.push([.95, prTr.lines[0] ? prTr.lines[0].L : 0]);
+  prTr.keyed(p, keys);
+}, () => {
+  fragVec = frags.map((f, i) => {
+    const fr = rel(f, pStage), lr = rel(leaks[i], pStage);
+    return [pStage.offsetWidth / 2 - (fr.x + fr.w / 2), lr.y + lr.h / 2 - (fr.y + fr.h / 2)];
+  });
+});
+
+/* ---------- Ato 3: as soluções ---------- */
+const so = $('#solucoes'), sStage = $('#solucoes .stage'), mods = $$('#mods .mod'), pvs = $$('#screen .pv');
+const STEP = [.04, .27, .5, .73];
+let cur = -1, rmPick = 0;
+const p1bars = $$('.pv[data-i="0"] .trk i'), p1nums = $$('.pv[data-i="0"] em[data-c]'), spark = $('.pv[data-i="0"] .spark path');
+const tks = $$('.pv[data-i="1"] .tickets li'), p2num = $('.pv[data-i="1"] em[data-c]');
+const files = $$('#p3track .file'), p3n = $('#p3n'), logs = $$('.pv[data-i="2"] .log li'), track = $('#p3track');
+const hbEl = $('#hb'), ENT = [120, 0, 150, 90, 0, 180, 110, 0, 140, 200, 130, 140], SAI = [0, 90, 0, 100, 80, 0, 120, 90, 0, 110, 100, 90];
+hbEl.innerHTML = ENT.map(() => '<div><i class="up"></i><i class="dn"></i></div>').join('');
+const ups = $$('#hb .up'), dns = $$('#hb .dn'), p4num = $('.pv[data-i="3"] em[data-c]');
+let sparkL = 0, trackW = 0;
+const pvUpd = [
+  q => {
+    p1bars.forEach((b, i) => { b.style.transform = `scaleX(${(+b.dataset.v * eo(seg(q, .05 + .1 * i, .45 + .1 * i))).toFixed(4)})`; });
+    p1nums.forEach((n, i) => { n.textContent = Math.round(+n.dataset.c * eo(seg(q, .05 + .1 * i, .45 + .1 * i))) + '%'; });
+    if (sparkL) spark.style.strokeDashoffset = (sparkL * (1 - eo(seg(q, .2, .85)))).toFixed(1);
+  },
+  q => {
+    tks.forEach((t, i) => { const c = eo(seg(q, .04 + .13 * i, .2 + .13 * i)); t.style.opacity = c; t.style.transform = `translate3d(${((1 - c) * 40).toFixed(1)}px,0,0)`; });
+    p2num.textContent = Math.round(94 * eo(seg(q, .1, .8)));
+  },
+  q => {
+    let done = 0;
+    files.forEach((f, i) => {
+      const k = eio(seg(q, .04 + .2 * i, .5 + .2 * i));
+      f.style.transform = `translate3d(${(k * Math.max(0, trackW - f.offsetWidth)).toFixed(1)}px,0,0)`;
+      f.style.opacity = k > 0 ? 1 : .85;
+      const ok = k >= 1; f.classList.toggle('done', ok); logs[i].classList.toggle('on', ok); if (ok) done++;
+    });
+    p3n.textContent = done;
+  },
+  q => {
+    ups.forEach((u, i) => { u.style.transform = `scaleY(${(ENT[i] / 200 * eo(seg(q, .04 + .05 * i, .26 + .05 * i))).toFixed(4)})`; });
+    dns.forEach((d, i) => { d.style.transform = `scaleY(${(SAI[i] / 200 * eo(seg(q, .06 + .05 * i, .28 + .05 * i))).toFixed(4)})`; });
+    p4num.textContent = Math.round(480 * eo(seg(q, .3, .9)));
+  }
+];
+function setStep(k) {
+  if (k === cur) return;
+  cur = k;
+  mods.forEach((m, i) => { m.classList.toggle('on', i === k); m.setAttribute('aria-pressed', i === k); });
+  pvs.forEach((v, i) => v.classList.toggle('on', i === k));
+}
+const soTr = new Trace($('#solucoes svg.trace'), () => {
+  if (mobQ.matches) return null;
+  const W = sStage.offsetWidth, H = sStage.offsetHeight, list = rel($('#mods'), sStage);
+  const rail = Math.max(14, list.x - 30), m = mods.map(b => rel(b, sStage)), hd = rel($('#solucoes .s3h'), sStage);
+  const hb = hd.y + hd.h + 4, y1 = m[3].y + m[3].h + 30;
+  return {lines: [[[W / 2, 0], [W / 2, hb], [rail, m[0].y - 12], [rail, y1], [W / 2, y1 + 36], [W / 2, H]]], vias: m.map(r => [rail, r.y + 27])};
+});
+add(so, 'sticky', p => {
+  if (mobQ.matches) {
+    mods.forEach(m => m.classList.add('on')); pvs.forEach(v => v.classList.add('on')); pvUpd.forEach(f => f(1)); soTr.draw(1); cur = -1; return;
+  }
+  if (rmQ.matches) { pvUpd.forEach(f => f(1)); soTr.draw(1); cur = -1; setStep(rmPick); return; }
+  let k = 0;
+  STEP.forEach((s, i) => { if (p >= s) k = i; });
+  setStep(k);
+  pvUpd[k](seg(p, STEP[k], k < 3 ? STEP[k + 1] - .02 : .97));
+  const keys = [[0, 0]];
+  soTr.vias.forEach((v, i) => keys.push([STEP[i] + .02, v.at]));
+  keys.push([.98, soTr.lines[0] ? soTr.lines[0].L : 0]);
+  soTr.keyed(p, keys);
+}, () => {
+  sparkL = spark.getTotalLength();
+  spark.style.strokeDasharray = sparkL + ' ' + (sparkL + 1);
+  trackW = track.offsetWidth;
+});
+mods.forEach((m, i) => m.addEventListener('click', () => {
+  if (mobQ.matches) return;
+  if (rmQ.matches) { rmPick = i; cur = -1; setStep(i); return; }
+  const r = so.getBoundingClientRect(), range = so.offsetHeight - vh;
+  const target = scrollY + r.top + range * (STEP[i] + .12);
+  scrollTo({top: target, behavior: rmQ.matches ? 'auto' : 'smooth'});
+}));
+
+/* ---------- Ato 4: indicadores ---------- */
+const ind = $('#indicadores .scrolly'), iStage = $('#indicadores .stage'), dash = $('#dash');
+const rows = $$('#dash .rrow').map(r => ({f: +r.dataset.f, c: +r.dataset.c, bar: $('i', r), num: $('strong', r), sp: $$('.rnum span', r)}));
+const k1 = $('#k1'), k2 = $('#k2'), k3 = $('#k3');
+const indTr = new Trace($('#indicadores .stage svg.trace'), () => {
+  if (mobQ.matches) return null;
+  const W = iStage.offsetWidth, d = rel(dash, iStage);
+  return {lines: [[[W / 2, 0], [W / 2, d.y - 18]]], vias: [[W / 2, d.y - 18]]};
+});
+add(ind, 'sticky', p => {
+  const st = isStatic(), t = st ? 1 : eo(seg(p, 0, .5)), e = st ? 1 : eio(seg(p, .32, .82));
+  dash.style.transform = st ? '' : `rotateX(${((1 - t) * 26).toFixed(2)}deg) translate3d(0,${((1 - t) * 60).toFixed(1)}px,0) scale(${(.92 + .08 * t).toFixed(4)})`;
+  dash.style.opacity = st ? 1 : (.35 + .65 * t).toFixed(3);
+  let tot = 0;
+  rows.forEach(r => {
+    const c = r.c * e; tot += c;
+    r.bar.style.transform = `scaleX(${(r.c / r.f * e).toFixed(4)})`;
+    r.num.textContent = nf(Math.round(c));
+    r.sp[0].textContent = nf(c / r.f * 100, 1) + '%';
+    r.sp[1].textContent = nf(Math.round(r.f - c));
+  });
+  k1.textContent = nf(Math.round(tot));
+  k2.textContent = Math.round(tot / 200000 * 100) + '%';
+  k3.textContent = Math.round(58 * e) + ' de 60';
+  indTr.draw(st ? 1 : seg(p, 0, .42));
+});
+const kp = $('#kpis'), kbs = $$('#kpis .kb');
+const kpTr = new Trace($('#kpis svg.trace'), () => {
+  if (mobQ.matches) return null;
+  return {lines: [[[kp.offsetWidth / 2, 0], [kp.offsetWidth / 2, kp.offsetHeight]]]};
+});
+add(kp, 'flow', p => {
+  const st = isStatic();
+  kbs.forEach((b, i) => {
+    const c = st ? 1 : eo(seg(p, .0 + .06 * i, .28 + .06 * i));
+    b.style.opacity = c; b.style.transform = st ? '' : `translate3d(0,${((1 - c) * 50).toFixed(1)}px,0)`;
+  });
+  kpTr.draw(st ? 1 : p);
+});
+
+/* ---------- Ato 5: simulações ---------- */
+const S = {F: 200000, U: .75, P: .10, D: 150, M: 3, H: 30};
+const DEF = {...S};
+const ids = {s1F: 'F', s1U: 'U', s1P: 'P', s2D: 'D', s2M: 'M', s2H: 'H'};
+function calc1() {
+  const custo = S.F * S.P, uso = S.F * S.U, sem = S.F - uso, aj = Math.min(S.F, uso * 1.1), eco = (S.F - aj) * S.P;
+  return {custo, uso, sem, semR: sem * S.P, aj, eco, ecoAno: eco * 12, pct: custo ? eco / custo : 0};
+}
+function calc2() {
+  const hMes = S.D * S.M * 20 / 60, hRobo = hMes * .1, dev = hMes - hRobo;
+  return {hMes, hRobo, dev, ano: dev * S.H * 12, err: S.D * 20 * .02, fte: dev / 176};
+}
+const q = id => document.getElementById(id);
+const sim1 = q('sim1'), sim2 = q('sim2');
+function texts() {
+  const a = calc1(), b = calc2();
+  q('s1Fo').textContent = nf(S.F) + ' págs'; q('s1Uo').textContent = Math.round(S.U * 100) + '%'; q('s1Po').textContent = 'R$ ' + nf(S.P, 2);
+  q('s1prem').innerHTML = `Franquia de <b>${mil(S.F)} págs/mês</b> a <b>R$ ${nf(S.P, 2)}</b> cada: <b>${brl(a.custo)}/mês</b>.`;
+  q('s1uso').textContent = `${mil(Math.round(a.uso))} págs (${Math.round(S.U * 100)}%)`;
+  q('s1sem').textContent = `${mil(Math.round(a.sem))} págs`;
+  q('s1hatch').style.left = (S.U * 100).toFixed(2) + '%';
+  q('s1mark').style.left = (a.aj / S.F * 100).toFixed(2) + '%';
+  q('s1aj').textContent = `${mil(Math.round(a.aj))} págs`;
+  q('s1b').textContent = mil(Math.round(a.aj));
+  q('s1a2').textContent = `${brl(a.semR * 12)} por ano`;
+  q('s1c2').textContent = `${nf(a.pct * 100, 1)}% da conta de impressão`;
+  q('s2Do').textContent = nf(S.D); q('s2Mo').textContent = nf(S.M, S.M % 1 ? 1 : 0) + ' min'; q('s2Ho').textContent = 'R$ ' + nf(S.H);
+  q('s2prem').innerHTML = `<b>${nf(S.D)} documentos</b> por dia, <b>${nf(S.M, S.M % 1 ? 1 : 0)} min</b> cada, 20 dias úteis e hora a <b>R$ ${nf(S.H)}</b> com encargos.`;
+  q('s2a2').textContent = Math.abs(b.fte - .75) < .05 ? 'cerca de 3/4 de uma pessoa em tempo integral' : `cerca de ${nf(b.fte, 1)} ${b.fte >= 1.95 ? 'pessoas' : 'pessoa'} em tempo integral`;
+  q('s2e0').textContent = nf(Math.round(b.err));
+}
+add(sim1, 'block', p => {
+  const st = isStatic(), a = calc1(), g = (x, y) => st ? 1 : seg(p, x, y);
+  q('s1fill').style.transform = `scaleX(${(S.U * eio(g(.04, .32))).toFixed(4)})`;
+  q('s1pct').textContent = Math.round(S.U * 100 * eio(g(.04, .32))) + '%';
+  q('s1hatch').style.opacity = g(.3, .42);
+  q('s1mark').style.opacity = q('s1mlab').style.opacity = g(.52, .64);
+  q('s1a').textContent = cn(a.semR * eo(g(.36, .55)));
+  q('s1c').textContent = cn(a.ecoAno * eo(g(.62, .9)));
+});
+add(sim2, 'block', p => {
+  const st = isStatic(), b = calc2(), g = (x, y) => st ? 1 : seg(p, x, y);
+  q('s2b1').style.transform = `scaleX(${eio(g(.04, .26)).toFixed(4)})`;
+  const sh = eio(g(.28, .56)), r2 = b.hMes ? b.hRobo / b.hMes : .1;
+  q('s2b2').style.transform = `scaleX(${(eio(g(.04, .26)) * (1 - (1 - r2) * sh)).toFixed(4)})`;
+  q('s2h').textContent = nf(Math.round(b.hMes)) + ' h/mês';
+  q('s2r').textContent = nf(Math.round(b.hMes - (b.hMes - b.hRobo) * sh)) + ' h/mês';
+  q('s2a').textContent = nf(Math.round(b.dev * eo(g(.5, .72)))) + ' h/mês';
+  q('s2e1').textContent = nf(Math.round(b.err * (1 - eo(g(.56, .78)))));
+  q('s2c').textContent = cn(b.ano * eo(g(.64, .92)));
+});
+Object.keys(ids).forEach(id => q(id).addEventListener('input', e => {
+  const k = ids[id]; S[k] = k === 'U' ? +e.target.value / 100 : +e.target.value;
+  texts(); refresh([sim1, sim2]);
+}));
+$$('.tog').forEach(b => b.addEventListener('click', () => {
+  const open = b.getAttribute('aria-expanded') !== 'true', panel = q(b.getAttribute('aria-controls'));
+  b.setAttribute('aria-expanded', open); panel.hidden = !open;
+}));
+$$('.rst').forEach(b => b.addEventListener('click', () => {
+  const keys = b.dataset.sim === '1' ? ['F', 'U', 'P'] : ['D', 'M', 'H'];
+  keys.forEach(k => { S[k] = DEF[k]; });
+  Object.entries(ids).forEach(([id, k]) => { if (keys.includes(k)) q(id).value = k === 'U' ? DEF[k] * 100 : DEF[k]; });
+  texts(); refresh([sim1, sim2]);
+}));
+const smTr = new Trace($('#simulacoes svg.trace'), () => {
+  if (mobQ.matches) return null;
+  const sec = $('#simulacoes'), W = sec.offsetWidth, a = rel(sim1, sec), b = rel(sim2, sec);
+  return {lines: [[[W / 2, 0], [W / 2, sec.offsetHeight]]], vias: [[W / 2, a.y - 22], [W / 2, b.y - 22]]};
+});
+add($('#simulacoes'), 'flow', p => smTr.draw(isStatic() ? 1 : p));
+
+/* ---------- Ato 6: cases ---------- */
+const cs = $('#cases'), cards = $$('#cgrid .case'), ba = $('#ba'), baR = $('#baR');
+let baTouched = false;
+const setBA = v => { ba.style.setProperty('--x', v.toFixed(2) + '%'); };
+baR.addEventListener('input', () => { baTouched = true; setBA(+baR.value); });
+const csTr = new Trace($('#cases svg.trace'), () => {
+  if (mobQ.matches) return null;
+  const W = cs.offsetWidth, g = rel($('#cgrid'), cs);
+  return {lines: [[[W / 2, 0], [W / 2, cs.offsetHeight]]], vias: [[W / 2, g.y - 24]]};
+});
+add(cs, 'flow', p => {
+  const st = isStatic();
+  cards.forEach((c, i) => {
+    const k = st ? 1 : eo(seg(p, .02 + .05 * i, .2 + .05 * i));
+    c.style.opacity = k; c.style.transform = st ? '' : `translate3d(0,${((1 - k) * 60).toFixed(1)}px,0) scale(${(.96 + .04 * k).toFixed(4)})`;
+  });
+  csTr.draw(st ? 1 : p);
+});
+add(ba, 'block', p => { if (baTouched) return; const v = isStatic() ? 50 : 88 - 76 * eio(seg(p, .1, .8)); setBA(v); baR.value = Math.round(v); });
+
+/* ---------- Ato 7: contato ---------- */
+const ct = $('#contato'), steps = $$('#steps li'), wa = $('#wa'), wm = $('#wm');
+const ctTr = new Trace($('#contato svg.trace'), () => {
+  if (window.matchMedia('(max-width: 900px)').matches) return null;
+  const W = ct.offsetWidth, sr = steps.map(s => rel($('i', s), ct)), w = rel(wa, ct);
+  const rail = sr[0].x + sr[0].w / 2;
+  return {lines: [[[W / 2, 0], [W / 2, sr[0].y - 60], [rail, sr[0].y - 30], [rail, w.y - 34], [w.x + 30, w.y - 4]]], vias: sr.map(r => [rail, r.y + r.h / 2])};
+});
+add(ct, 'flow', p => {
+  const st = isStatic(), t = st ? 1 : clamp(p / .78);
+  wm.style.transform = st ? '' : `translate3d(0,${((1 - p) * 90).toFixed(1)}px,0) rotate(${((1 - p) * -4).toFixed(2)}deg)`;
+  ctTr.draw(t);
+  const L = ctTr.lines[0] ? ctTr.lines[0].L * t : 0;
+  steps.forEach((s, i) => s.classList.toggle('on', st || (ctTr.vias[i] ? L >= ctTr.vias[i].at - 1 : p > .3 + .15 * i)));
+  wa.classList.toggle('live', st || t >= .995);
+});
+
+/* ---------- header, menu, ciclo ---------- */
+const hd = $('#hd'), nav = $('#nav'), menu = $('#menu');
+menu.addEventListener('click', () => { const o = !nav.classList.contains('open'); nav.classList.toggle('open', o); menu.setAttribute('aria-expanded', o); });
+nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); } });
+const tones = $$('main > section');
+function header() {
+  hd.classList.toggle('glass', scrollY > 24 || nav.classList.contains('open'));
+  let tone = 'dark';
+  for (const s of tones) { const r = s.getBoundingClientRect(); if (r.top <= 36 && r.bottom > 36) { tone = s.classList.contains('light') ? 'light' : 'dark'; break; } }
+  if (hd.dataset.tone !== tone) hd.dataset.tone = tone;
+}
+function refresh(list) {
+  for (const s of scenes) {
+    if (list && !list.includes(s.el)) continue;
+    s.p = isStatic() ? 1 : prog(s);
+    s.update(s.p);
+  }
+}
+let raf = 0;
+function frame() {
+  raf = 0;
+  for (const s of scenes) {
+    const r = s.el.getBoundingClientRect();
+    if (r.bottom < -40 || r.top > vh + 40) continue;
+    const p = isStatic() ? 1 : prog(s);
+    if (Math.abs(p - s.p) > 1e-4) { s.p = p; s.update(p); }
+  }
+  header();
+}
+const traces = [heroTr, prTr, soTr, indTr, kpTr, smTr, csTr, ctTr];
+function layout() {
+  vh = innerHeight;
+  html.classList.toggle('rm', rmQ.matches);
+  scenes.forEach(s => s.layout && s.layout());
+  traces.forEach(t => t.layout());
+  refresh();
+  header();
+}
+addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(frame); }, {passive: true});
+let rz = 0;
+addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(layout, 120); });
+rmQ.addEventListener('change', layout); mobQ.addEventListener('change', layout);
+texts();
+layout();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+addEventListener('load', layout);
+}
+</script>
+</body>
+</html>
