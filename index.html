@@ -267,7 +267,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .file.done{background:#DCFCE7;color:#166534}
 .log{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13px;color:var(--sd)}.log li{opacity:.25;transition:opacity .3s}.log li.on{opacity:1;color:#E2E8F0}
 .ilu{font-size:13px;color:var(--sd);margin-top:10px}
-@media (max-width:1100px) and (min-width:768px){.s3h{grid-template-columns:1fr;gap:12px}}
+@media (max-width:900px) and (min-width:768px){.s3h{grid-template-columns:1fr;gap:12px}}
 @media (max-height:760px) and (min-width:768px){.tickets li:nth-child(4){display:none}.screen{height:min(56vh,440px)}}
 @media (max-width:767px),(max-aspect-ratio:4/5){#solucoes .stage{padding:0}.s3{padding-top:88px;padding-bottom:64px;height:auto;gap:22px}.s3h,.sol{grid-template-columns:1fr;gap:16px}#mods,.scol,.screen{display:contents}.mods li.m1{order:1}.pv.p1{order:2}.mods li.m2{order:3}.pv.p2{order:4}.mods li.m3{order:5}.pv.p3{order:6}.ilu{order:7;margin-top:0}.mod{opacity:1;cursor:default}.mod .d{grid-template-rows:1fr}.pv{position:relative;inset:auto;opacity:1;transform:none;pointer-events:auto;border-radius:20px;background:rgba(15,33,66,.85);border:1px solid rgba(148,163,184,.22);margin:-4px 0 12px}}
 @media (max-width:767px){.mod{padding:16px 16px;grid-template-columns:34px minmax(0,1fr)}.p1r{grid-template-columns:92px minmax(0,1fr) 40px}.tickets li{grid-template-columns:minmax(0,1fr) auto}.tickets .id{display:none}.node span.ic{width:54px;height:54px}}
@@ -948,7 +948,14 @@ const soTr = new Trace($('#solucoes svg.trace'), () => {
   const W = sStage.offsetWidth, H = sStage.offsetHeight, list = rel($('#mods'), sStage);
   const rail = Math.max(14, list.x - 30), m = mods.map(b => rel(b, sStage)), hd = rel($('#solucoes .s3h'), sStage);
   const last = m[m.length - 1], hb = hd.y + hd.h + 4, y1 = last.y + last.h + 30;
-  return {lines: [[[W / 2, 0], [W / 2, hb], [rail, m[0].y - 12], [rail, y1], [W / 2, y1 + 36], [W / 2, H]]], vias: m.map(r => [rail, r.y + 27])};
+  const tr = textRects([$('#solucoes .s3h > div')], sStage), lg = textRects([$('#solucoes .s3k')], sStage);
+  const tR = Math.max(0, ...tr.map(r => r.x + r.w)), tB = Math.max(0, ...tr.map(r => r.y + r.h));
+  const beside = lg.filter(r => r.y < tB), lL = beside.length ? Math.min(...beside.map(r => r.x)) : W;
+  let x = W / 2;
+  if (tR > x - 14 || lL < x + 14) x = lL - tR >= 40 ? (tR + lL) / 2 : Math.min(W - 16, Math.max(tR, ...lg.map(r => r.x + r.w)) + 28);
+  const top = Math.max(0, hd.y - 14), d = Math.abs(x - W / 2);
+  const head = d < 1 ? [[W / 2, 0], [W / 2, hb]] : [[W / 2, 0], [W / 2, Math.max(0, top - d)], [x, top], [x, hb]];
+  return {lines: [[...head, [rail, m[0].y - 12], [rail, y1], [W / 2, y1 + 36], [W / 2, H]]], vias: m.map(r => [rail, r.y + 27])};
 });
 const soClear = () => [...mods, ...pvs].forEach(e => { e.style.opacity = ''; e.style.transform = ''; });
 add(so, 'sticky', p => {
