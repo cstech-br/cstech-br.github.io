@@ -36,6 +36,21 @@ svg.trace path{fill:none;stroke-linecap:round;stroke-linejoin:round}.trace .tk{s
 .pill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border-radius:999px;background:var(--royal);color:#fff;font:600 15px/1 Sora,Inter,sans-serif;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}.pill:hover{background:#3a6dff;transform:translateY(-1px);box-shadow:0 10px 30px rgba(30,91,255,.35)}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
 @media (max-width:767px),(max-aspect-ratio:4/5){.scrolly{height:auto}.stage{position:relative;height:auto;overflow:visible}}
+.lite .pv,.lite .mod,.lite .case{transition:none}.lite .dcard{animation:none}.lite main>section{overflow-x:clip}
+@media (prefers-reduced-motion:no-preference) and (max-width:767px),(prefers-reduced-motion:no-preference) and (max-aspect-ratio:4/5){
+#heroLogo path{stroke-dasharray:100;animation:csDraw 1.2s cubic-bezier(.65,0,.35,1) .2s backwards}
+#heroLogo circle{transform-box:fill-box;transform-origin:center;animation:csPop .55s cubic-bezier(.34,1.56,.64,1) .1s backwards}
+#heroLogo circle:nth-of-type(n+3){animation-delay:1.3s}
+#topo .epill{animation:csRise .7s cubic-bezier(.2,.7,.2,1) .6s backwards}
+#heroH1{animation:csRise .8s cubic-bezier(.2,.7,.2,1) .75s backwards}
+#topo .hsub{animation:csRise .8s cubic-bezier(.2,.7,.2,1) .9s backwards}
+#topo .ctas{animation:csRise .8s cubic-bezier(.2,.7,.2,1) 1.05s backwards}
+#hfoot{animation:csFade .9s ease 1.3s backwards}
+}
+@keyframes csDraw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes csPop{from{opacity:0;transform:scale(0)}}
+@keyframes csRise{from{opacity:0;transform:translate3d(0,22px,0)}}
+@keyframes csFade{from{opacity:0}}
 .rm .scrolly{height:auto}.rm .stage{position:relative;height:auto;min-height:0}.rm #topo .stage{min-height:min(100svh,900px)}.rm #problema .stage{padding:96px 0 72px}.rm .s3{padding-bottom:72px}.rm .s4{padding-bottom:24px}
 .ilus{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;background:rgba(148,163,184,.14);color:#CBD5E1;font:600 11.5px/1.25 Inter,sans-serif;letter-spacing:.02em;white-space:nowrap}.ilus::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.75}.light .ilus{background:#EEF3FF;color:#1E4FD8}
 .kind{display:inline-flex;align-items:center;margin:10px 8px 0 0;padding:5px 10px;border-radius:999px;font:600 12px/1 Sora,Inter,sans-serif;font-style:normal;letter-spacing:.02em;white-space:nowrap}.k-ready{background:rgba(34,197,94,.14);color:#4ADE80}.k-custom{background:rgba(45,140,255,.18);color:#93C5FD}.light .k-ready{background:#DCFCE7;color:#166534}.light .k-custom{background:#E0EAFF;color:#1E4FD8}
@@ -122,7 +137,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     </svg>
     <svg class="trace" aria-hidden="true"></svg>
     <div class="hero-in">
-      <div class="logo-box" id="heroLogo"><svg viewBox="7 4.5 88.5 88.5" role="img" aria-label="Logo CS Tech"><path d="M38 12L24 12L12 24L12 76L24 88L76 88L88 76L88 62L76 50L67 50L55 38L55 24L67 12L88 12" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="38" cy="12" r="7.5" fill="#2D8CFF"/><circle cx="38" cy="12" r="3.2" fill="#08172E"/><circle cx="88" cy="12" r="7.5" fill="#2D8CFF"/><circle cx="88" cy="12" r="3.2" fill="#08172E"/></svg></div>
+      <div class="logo-box" id="heroLogo"><svg viewBox="7 4.5 88.5 88.5" role="img" aria-label="Logo CS Tech"><path pathLength="100" d="M38 12L24 12L12 24L12 76L24 88L76 88L88 76L88 62L76 50L67 50L55 38L55 24L67 12L88 12" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="38" cy="12" r="7.5" fill="#2D8CFF"/><circle cx="38" cy="12" r="3.2" fill="#08172E"/><circle cx="88" cy="12" r="7.5" fill="#2D8CFF"/><circle cx="88" cy="12" r="3.2" fill="#08172E"/></svg></div>
       <span class="epill f1">PREFEITURAS · EMPRESAS · ESCRITÓRIOS</span>
       <h1 id="heroH1">Tecnologia que se paga.</h1>
       <p class="hsub f1">Cortamos o desperdício nos contratos, damos prazo aos chamados e tiramos o copiar e colar da rotina, com o resultado medido todo mês.</p>
@@ -252,7 +267,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .file.done{background:#DCFCE7;color:#166534}
 .log{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13px;color:var(--sd)}.log li{opacity:.25;transition:opacity .3s}.log li.on{opacity:1;color:#E2E8F0}
 .ilu{font-size:13px;color:var(--sd);margin-top:10px}
-@media (max-width:1100px) and (min-width:768px){.s3h{grid-template-columns:1fr;gap:12px}}
+@media (max-width:900px) and (min-width:768px){.s3h{grid-template-columns:1fr;gap:12px}}
 @media (max-height:760px) and (min-width:768px){.tickets li:nth-child(4){display:none}.screen{height:min(56vh,440px)}}
 @media (max-width:767px),(max-aspect-ratio:4/5){#solucoes .stage{padding:0}.s3{padding-top:88px;padding-bottom:64px;height:auto;gap:22px}.s3h,.sol{grid-template-columns:1fr;gap:16px}#mods,.scol,.screen{display:contents}.mods li.m1{order:1}.pv.p1{order:2}.mods li.m2{order:3}.pv.p2{order:4}.mods li.m3{order:5}.pv.p3{order:6}.ilu{order:7;margin-top:0}.mod{opacity:1;cursor:default}.mod .d{grid-template-rows:1fr}.pv{position:relative;inset:auto;opacity:1;transform:none;pointer-events:auto;border-radius:20px;background:rgba(15,33,66,.85);border:1px solid rgba(148,163,184,.22);margin:-4px 0 12px}}
 @media (max-width:767px){.mod{padding:16px 16px;grid-template-columns:34px minmax(0,1fr)}.p1r{grid-template-columns:92px minmax(0,1fr) 40px}.tickets li{grid-template-columns:minmax(0,1fr) auto}.tickets .id{display:none}.node span.ic{width:54px;height:54px}}
@@ -592,6 +607,26 @@ const mobQ = matchMedia('(max-width: 767px), (max-aspect-ratio: 4/5)');
 const html = document.documentElement;
 let vh = innerHeight;
 const isStatic = () => rmQ.matches || mobQ.matches;
+// Celular e tela em pé: nada fica preso na tela, mas cada bloco anima quando aparece.
+const lite = () => mobQ.matches && !rmQ.matches;
+const now = () => performance.now();
+const LT = new Map(), seen = new Set();
+let busy = false;
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+  let hit = false;
+  for (const e of es) if (e.isIntersecting && !LT.has(e.target)) { LT.set(e.target, now()); hit = true; }
+  if (hit && lite()) kick();
+}, {rootMargin: '0px 0px -8% 0px'}) : null;
+function liteT(el, dur, delay = 0) {
+  if (!el || !io) return 1;
+  if (!seen.has(el)) { seen.add(el); io.observe(el); }
+  const t0 = LT.get(el);
+  if (t0 === undefined) return 0;
+  const k = clamp((now() - t0 - delay) / dur);
+  if (k < 1) busy = true;
+  return k;
+}
+const fp = el => { const r = el.getBoundingClientRect(); return clamp((vh * .62 - r.top) / Math.max(1, r.height)); };
 const NS = 'http://www.w3.org/2000/svg';
 
 function rel(el, anc) {
@@ -779,7 +814,13 @@ add(hero, 'sticky', p => {
   if (isStatic()) {
     hH1.style.transform = ''; hH1.style.opacity = 1;
     hF1.forEach(e => { e.style.opacity = 1; e.style.transform = ''; });
-    hFoot.style.opacity = 1; hCaos.style.opacity = 0; pcb.style.transform = '';
+    hFoot.style.opacity = 1; hCaos.style.opacity = 0;
+    if (lite()) {
+      pcb.style.transform = `translate3d(0,${(-clamp(scrollY / Math.max(1, hero.offsetHeight)) * 80).toFixed(1)}px,0)`;
+      heroTr.draw(eio(liteT(hStage, 1500, 1100)));
+      return;
+    }
+    pcb.style.transform = '';
     heroTr.draw(1); return;
   }
   /* o título nunca sobe em direção ao logo: some no lugar, descendo de leve, antes do "Do caos ao controle" entrar */
@@ -808,6 +849,35 @@ const prTr = new Trace($('#problema svg.trace'), () => {
 });
 add(pr, 'sticky', p => {
   const mob = narQ.matches;
+  if (lite()) {
+    const qs = leaks.map((l, i) => liteT(l, mob ? 700 : 1150, mob ? 0 : 170 * i));
+    leaks.forEach((l, i) => {
+      const c = eo(mob ? qs[i] : seg(qs[i], .32, 1));
+      l.style.opacity = c;
+      l.style.transform = `translate3d(${((1 - c) * (mob ? 14 : 28)).toFixed(1)}px,${((1 - c) * 10).toFixed(1)}px,0) rotate(${((1 - c) * 1.2).toFixed(2)}deg)`;
+      l.style.setProperty('--stub', seg(qs[i], .8, 1).toFixed(3));
+    });
+    frags.forEach((f, i) => {
+      if (mob) {
+        const k = eo(liteT(f.parentNode, 650, 110 * i));
+        f.style.opacity = k;
+        f.style.transform = `translate3d(0,${((1 - k) * 20).toFixed(1)}px,0) rotate(${(fragRot[i] * (2 - k)).toFixed(2)}deg) scale(${(.85 + .15 * k).toFixed(3)})`;
+      } else {
+        const k = eio(seg(qs[i], 0, .5)), v = fragVec[i] || [0, 0];
+        f.style.transform = `translate3d(${(v[0] * k).toFixed(1)}px,${(v[1] * k).toFixed(1)}px,0) rotate(${(fragRot[i] * (1 - k)).toFixed(2)}deg) scale(${(1 - .82 * k).toFixed(3)})`;
+        f.style.opacity = 1 - seg(qs[i], .32, .5);
+      }
+    });
+    const fc = eo(liteT(fecho, 650, 120));
+    fecho.style.opacity = fc; fecho.style.transform = `translate3d(0,${((1 - fc) * 18).toFixed(1)}px,0)`;
+    if (prTr.lines[0]) {
+      let l = 0, prev = 0;
+      prTr.vias.forEach((v, i) => { if (qs[i] > 0) l = Math.max(l, prev + (v.at - prev) * eio(seg(qs[i], 0, .55))); prev = v.at; });
+      if (fc > 0) l = Math.max(l, prev + (prTr.lines[0].L - prev) * fc);
+      prTr.draw(clamp(l / prTr.lines[0].L));
+    }
+    return;
+  }
   if (isStatic()) {
     frags.forEach((f, i) => { f.style.opacity = mob ? 1 : 0; f.style.transform = mob ? `rotate(${fragRot[i]}deg)` : ''; });
     leaks.forEach(l => { l.style.opacity = 1; l.style.transform = ''; l.style.setProperty('--stub', 1); });
@@ -878,12 +948,26 @@ const soTr = new Trace($('#solucoes svg.trace'), () => {
   const W = sStage.offsetWidth, H = sStage.offsetHeight, list = rel($('#mods'), sStage);
   const rail = Math.max(14, list.x - 30), m = mods.map(b => rel(b, sStage)), hd = rel($('#solucoes .s3h'), sStage);
   const last = m[m.length - 1], hb = hd.y + hd.h + 4, y1 = last.y + last.h + 30;
-  return {lines: [[[W / 2, 0], [W / 2, hb], [rail, m[0].y - 12], [rail, y1], [W / 2, y1 + 36], [W / 2, H]]], vias: m.map(r => [rail, r.y + 27])};
+  const tr = textRects([$('#solucoes .s3h > div')], sStage), lg = textRects([$('#solucoes .s3k')], sStage);
+  const tR = Math.max(0, ...tr.map(r => r.x + r.w)), tB = Math.max(0, ...tr.map(r => r.y + r.h));
+  const beside = lg.filter(r => r.y < tB), lL = beside.length ? Math.min(...beside.map(r => r.x)) : W;
+  let x = W / 2;
+  if (tR > x - 14 || lL < x + 14) x = lL - tR >= 40 ? (tR + lL) / 2 : Math.min(W - 16, Math.max(tR, ...lg.map(r => r.x + r.w)) + 28);
+  const top = Math.max(0, hd.y - 14), d = Math.abs(x - W / 2);
+  const head = d < 1 ? [[W / 2, 0], [W / 2, hb]] : [[W / 2, 0], [W / 2, Math.max(0, top - d)], [x, top], [x, hb]];
+  return {lines: [[...head, [rail, m[0].y - 12], [rail, y1], [W / 2, y1 + 36], [W / 2, H]]], vias: m.map(r => [rail, r.y + 27])};
 });
+const soClear = () => [...mods, ...pvs].forEach(e => { e.style.opacity = ''; e.style.transform = ''; });
 add(so, 'sticky', p => {
   if (mobQ.matches) {
-    mods.forEach(m => m.classList.add('on')); pvs.forEach(v => v.classList.add('on')); pvUpd.forEach(f => f(1)); soTr.draw(1); cur = -1; return;
+    mods.forEach(m => m.classList.add('on')); pvs.forEach(v => v.classList.add('on')); cur = -1;
+    if (lite()) {
+      mods.forEach(m => { const k = eo(liteT(m, 600)); m.style.opacity = k; m.style.transform = `translate3d(0,${((1 - k) * 24).toFixed(1)}px,0)`; });
+      pvs.forEach((v, i) => { const t = liteT(v, 2400, 120), k = eo(seg(t, 0, .22)); v.style.opacity = k; v.style.transform = `translate3d(0,${((1 - k) * 24).toFixed(1)}px,0)`; pvUpd[i](seg(t, .12, 1)); });
+    } else { soClear(); pvUpd.forEach(f => f(1)); }
+    soTr.draw(1); return;
   }
+  soClear();
   if (rmQ.matches) { pvUpd.forEach(f => f(1)); soTr.draw(1); cur = -1; setStep(rmPick); return; }
   let k = 0;
   STEP.forEach((s, i) => { if (p >= s) k = i; });
@@ -917,8 +1001,9 @@ const indTr = new Trace($('#indicadores .stage svg.trace'), () => {
   return {lines: [r.pts], vias: r.vias};
 });
 add(ind, 'sticky', p => {
-  const st = isStatic(), t = st ? 1 : eo(seg(p, 0, .5)), e = st ? 1 : eio(seg(p, .32, .82));
-  dash.style.transform = st ? '' : `rotateX(${((1 - t) * 26).toFixed(2)}deg) translate3d(0,${((1 - t) * 60).toFixed(1)}px,0) scale(${(.92 + .08 * t).toFixed(4)})`;
+  const L = lite(), lq = L ? liteT(dash, 2600, 200) : 0;
+  const st = isStatic() && !L, t = L ? eo(seg(lq, 0, .42)) : st ? 1 : eo(seg(p, 0, .5)), e = L ? eio(seg(lq, .3, 1)) : st ? 1 : eio(seg(p, .32, .82));
+  dash.style.transform = st || (L && t >= 1) ? '' : `rotateX(${((1 - t) * 26).toFixed(2)}deg) translate3d(0,${((1 - t) * 60).toFixed(1)}px,0) scale(${(.92 + .08 * t).toFixed(4)})`;
   dash.style.opacity = st ? 1 : (.35 + .65 * t).toFixed(3);
   let tot = 0;
   rows.forEach(r => {
@@ -931,7 +1016,7 @@ add(ind, 'sticky', p => {
   k1.textContent = nf(Math.round(tot));
   k2.textContent = Math.round(tot / 200000 * 100) + '%';
   k3.textContent = Math.round(58 * e) + ' de 60';
-  indTr.draw(st ? 1 : seg(p, 0, .42));
+  indTr.draw(L ? eio(liteT(iStage, 1000)) : st ? 1 : seg(p, 0, .42));
 });
 const kp = $('#kpis'), kbs = $$('#kpis .kb');
 const kpTr = new Trace($('#kpis svg.trace'), () => {
@@ -939,12 +1024,12 @@ const kpTr = new Trace($('#kpis svg.trace'), () => {
   return {lines: [[[kp.offsetWidth / 2, 0], [kp.offsetWidth / 2, kp.offsetHeight]]]};
 });
 add(kp, 'flow', p => {
-  const st = isStatic();
+  const L = lite(), st = isStatic() && !L;
   kbs.forEach((b, i) => {
-    const c = st ? 1 : eo(seg(p, .0 + .06 * i, .28 + .06 * i));
-    b.style.opacity = c; b.style.transform = st ? '' : `translate3d(0,${((1 - c) * 50).toFixed(1)}px,0)`;
+    const c = L ? eo(liteT(b, 650, narQ.matches ? 0 : 110 * i)) : st ? 1 : eo(seg(p, .0 + .06 * i, .28 + .06 * i));
+    b.style.opacity = c; b.style.transform = st ? '' : `translate3d(0,${((1 - c) * (L ? 30 : 50)).toFixed(1)}px,0)`;
   });
-  kpTr.draw(st ? 1 : p);
+  kpTr.draw(L ? fp(kp) : st ? 1 : p);
 });
 
 /* ---------- Ato 5: simulações ---------- */
@@ -978,25 +1063,28 @@ function texts() {
   q('s2a2').textContent = Math.abs(b.fte - .75) < .05 ? 'cerca de 3/4 de uma pessoa em tempo integral' : `cerca de ${nf(b.fte, 1)} ${b.fte >= 1.95 ? 'pessoas' : 'pessoa'} em tempo integral`;
   q('s2e0').textContent = nf(Math.round(b.err));
 }
+const s1bar = $('#sim1 .dbar'), s1res = $('#sim1 .res3'), s2bar = $('#sim2 .hbar'), s2res = $('#sim2 .res3');
 add(sim1, 'block', p => {
-  const st = isStatic(), a = calc1(), g = (x, y) => st ? 1 : seg(p, x, y);
-  q('s1fill').style.transform = `scaleX(${(S.U * eio(g(.04, .32))).toFixed(4)})`;
-  q('s1pct').textContent = Math.round(S.U * 100 * eio(g(.04, .32))) + '%';
-  q('s1hatch').style.opacity = g(.3, .42);
-  q('s1mark').style.opacity = q('s1mlab').style.opacity = g(.52, .64);
-  q('s1a').textContent = cn(a.semR * eo(g(.36, .55)));
-  q('s1c').textContent = cn(a.ecoAno * eo(g(.62, .9)));
+  const L = lite(), st = isStatic() && !L, a = calc1(), qb = L ? liteT(s1bar, 1500, 100) : 0, qr = L ? liteT(s1res, 1700, 150) : 0;
+  const g = (x, y, lq, la, lb) => L ? seg(lq, la, lb) : st ? 1 : seg(p, x, y);
+  q('s1fill').style.transform = `scaleX(${(S.U * eio(g(.04, .32, qb, 0, .5))).toFixed(4)})`;
+  q('s1pct').textContent = Math.round(S.U * 100 * eio(g(.04, .32, qb, 0, .5))) + '%';
+  q('s1hatch').style.opacity = g(.3, .42, qb, .45, .7);
+  q('s1mark').style.opacity = q('s1mlab').style.opacity = g(.52, .64, qb, .7, 1);
+  q('s1a').textContent = cn(a.semR * eo(g(.36, .55, qr, 0, .45)));
+  q('s1c').textContent = cn(a.ecoAno * eo(g(.62, .9, qr, .35, 1)));
 });
 add(sim2, 'block', p => {
-  const st = isStatic(), b = calc2(), g = (x, y) => st ? 1 : seg(p, x, y);
-  q('s2b1').style.transform = `scaleX(${eio(g(.04, .26)).toFixed(4)})`;
-  const sh = eio(g(.28, .56)), r2 = b.hMes ? b.hRobo / b.hMes : .1;
-  q('s2b2').style.transform = `scaleX(${(eio(g(.04, .26)) * (1 - (1 - r2) * sh)).toFixed(4)})`;
+  const L = lite(), st = isStatic() && !L, b = calc2(), qb = L ? liteT(s2bar, 1600, 100) : 0, qr = L ? liteT(s2res, 1800, 150) : 0;
+  const g = (x, y, lq, la, lb) => L ? seg(lq, la, lb) : st ? 1 : seg(p, x, y);
+  q('s2b1').style.transform = `scaleX(${eio(g(.04, .26, qb, 0, .4)).toFixed(4)})`;
+  const sh = eio(g(.28, .56, qb, .45, 1)), r2 = b.hMes ? b.hRobo / b.hMes : .1;
+  q('s2b2').style.transform = `scaleX(${(eio(g(.04, .26, qb, 0, .4)) * (1 - (1 - r2) * sh)).toFixed(4)})`;
   q('s2h').textContent = nf(Math.round(b.hMes)) + ' h/mês';
   q('s2r').textContent = nf(Math.round(b.hMes - (b.hMes - b.hRobo) * sh)) + ' h/mês';
-  q('s2a').textContent = nf(Math.round(b.dev * eo(g(.5, .72)))) + ' h/mês';
-  q('s2e1').textContent = nf(Math.round(b.err * (1 - eo(g(.56, .78)))));
-  q('s2c').textContent = cn(b.ano * eo(g(.64, .92)));
+  q('s2a').textContent = nf(Math.round(b.dev * eo(g(.5, .72, qr, 0, .45)))) + ' h/mês';
+  q('s2e1').textContent = nf(Math.round(b.err * (1 - eo(g(.56, .78, qr, .15, .6)))));
+  q('s2c').textContent = cn(b.ano * eo(g(.64, .92, qr, .35, 1)));
 });
 Object.keys(ids).forEach(id => q(id).addEventListener('input', e => {
   const k = ids[id]; S[k] = k === 'U' ? +e.target.value / 100 : +e.target.value;
@@ -1018,7 +1106,7 @@ const smTr = new Trace($('#simulacoes svg.trace'), () => {
   const r = dodge(W, 0, sec.offsetHeight, textRects([$('#simulacoes .sh')], sec), [a.y - 22, b.y - 22]);
   return {lines: [r.pts], vias: r.vias};
 });
-add($('#simulacoes'), 'flow', p => smTr.draw(isStatic() ? 1 : p));
+add($('#simulacoes'), 'flow', p => smTr.draw(lite() ? fp($('#simulacoes')) : isStatic() ? 1 : p));
 
 /* ---------- Sua dor ---------- */
 const dr = $('#dores'), dtabs = $$('#dores [role=tab]');
@@ -1028,7 +1116,16 @@ const drTr = new Trace($('#dores svg.trace'), () => {
   const r = dodge(W, 0, dr.offsetHeight, textRects([$('#dores .sh'), $('#dores .dtabs'), $('#dores .dmore')], dr), [g.y - 22]);
   return {lines: [r.pts], vias: r.vias};
 });
-add(dr, 'flow', p => drTr.draw(isStatic() ? 1 : p));
+const dcards = $$('#dores .dcard');
+add(dr, 'flow', p => {
+  if (lite()) {
+    dcards.forEach((c, i) => { const k = eo(liteT(c, 600, narQ.matches ? 0 : (i % 3) * 90)); c.style.opacity = k; c.style.transform = `translate3d(0,${((1 - k) * 28).toFixed(1)}px,0)`; });
+    drTr.draw(eio(liteT(dr, 1700, 100)));
+    return;
+  }
+  dcards.forEach(c => { c.style.opacity = ''; c.style.transform = ''; });
+  drTr.draw(isStatic() ? 1 : p);
+});
 const pickTab = (b, focus) => {
   dtabs.forEach(x => { const on = x === b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; q(x.getAttribute('aria-controls')).hidden = !on; });
   if (focus) b.focus();
@@ -1055,14 +1152,14 @@ const csTr = new Trace($('#cases svg.trace'), () => {
   return {lines: [r.pts], vias: r.vias};
 });
 add(cs, 'flow', p => {
-  const st = isStatic();
+  const L = lite(), st = isStatic() && !L;
   cards.forEach((c, i) => {
-    const k = st ? 1 : eo(seg(p, .02 + .05 * i, .2 + .05 * i));
-    c.style.opacity = k; c.style.transform = st ? '' : `translate3d(0,${((1 - k) * 60).toFixed(1)}px,0) scale(${(.96 + .04 * k).toFixed(4)})`;
+    const k = L ? eo(liteT(c, 700)) : st ? 1 : eo(seg(p, .02 + .05 * i, .2 + .05 * i));
+    c.style.opacity = k; c.style.transform = st || (L && k >= 1) ? '' : `translate3d(0,${((1 - k) * 60).toFixed(1)}px,0) scale(${(.96 + .04 * k).toFixed(4)})`;
   });
-  csTr.draw(st ? 1 : p);
+  csTr.draw(L ? fp(cs) : st ? 1 : p);
 });
-add(ba, 'block', p => { if (baTouched) return; const v = isStatic() ? 50 : 88 - 76 * eio(seg(p, .1, .8)); setBA(v); baR.value = Math.round(v); });
+add(ba, 'block', p => { if (baTouched) return; const v = lite() ? 88 - 76 * eio(liteT(ba, 1900, 250)) : isStatic() ? 50 : 88 - 76 * eio(seg(p, .1, .8)); setBA(v); baR.value = Math.round(v); });
 
 /* ---------- Ato 7: contato ---------- */
 const ct = $('#contato'), steps = $$('#steps li'), wa = $('#wa'), wm = $('#wm');
@@ -1073,12 +1170,12 @@ const ctTr = new Trace($('#contato svg.trace'), () => {
   return {lines: [[[W / 2, 0], [W / 2, sr[0].y - 60], [rail, sr[0].y - 30], [rail, w.y - 34], [w.x + 30, w.y - 4]]], vias: sr.map(r => [rail, r.y + r.h / 2])};
 });
 add(ct, 'flow', p => {
-  const st = isStatic(), t = st ? 1 : clamp(p / .78);
-  wm.style.transform = st ? '' : `translate3d(0,${((1 - p) * 90).toFixed(1)}px,0) rotate(${((1 - p) * -4).toFixed(2)}deg)`;
+  const lt = lite(), st = isStatic() && !lt, pp = lt ? fp(ct) : p, t = st ? 1 : lt ? eio(liteT(ct, 2200, 150)) : clamp(pp / .78);
+  wm.style.transform = st ? '' : `translate3d(0,${((1 - pp) * 90).toFixed(1)}px,0) rotate(${((1 - pp) * -4).toFixed(2)}deg)`;
   ctTr.draw(t);
   const L = ctTr.lines[0] ? ctTr.lines[0].L * t : 0;
-  steps.forEach((s, i) => s.classList.toggle('on', st || (ctTr.vias[i] ? L >= ctTr.vias[i].at - 1 : p > .3 + .15 * i)));
-  wa.classList.toggle('live', st || t >= .995);
+  steps.forEach((s, i) => s.classList.toggle('on', st || (ctTr.vias[i] ? L >= ctTr.vias[i].at - 1 : lt ? liteT(s, 1, 260 * i) >= 1 : pp > .3 + .15 * i)));
+  wa.classList.toggle('live', st || (lt && !ctTr.lines[0] ? liteT(wa, 1, 300) >= 1 : t >= .995));
 });
 
 /* ---------- header, menu, ciclo ---------- */
@@ -1101,22 +1198,27 @@ function refresh(list) {
     s.p = isStatic() ? 1 : prog(s);
     s.update(s.p);
   }
+  if (lite()) kick();
 }
 let raf = 0;
+function kick() { if (!raf) raf = requestAnimationFrame(frame); }
 function frame() {
-  raf = 0;
+  raf = 0; busy = false;
+  const lt = lite();
   for (const s of scenes) {
     const r = s.el.getBoundingClientRect();
     if (r.bottom < -40 || r.top > vh + 40) continue;
     const p = isStatic() ? 1 : prog(s);
-    if (Math.abs(p - s.p) > 1e-4) { s.p = p; s.update(p); }
+    if (lt || Math.abs(p - s.p) > 1e-4) { s.p = p; s.update(p); }
   }
   header();
+  if (lt && busy) kick();
 }
 const traces = [heroTr, prTr, drTr, soTr, indTr, kpTr, smTr, csTr, ctTr];
 function layout() {
   vh = innerHeight;
   html.classList.toggle('rm', rmQ.matches);
+  html.classList.toggle('lite', lite());
   scenes.forEach(s => s.layout && s.layout());
   traces.forEach(t => t.layout());
   refresh();
