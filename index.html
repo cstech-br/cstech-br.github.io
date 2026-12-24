@@ -56,6 +56,88 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .kind{display:inline-flex;align-items:center;margin:10px 8px 0 0;padding:5px 10px;border-radius:999px;font:600 12px/1 Sora,Inter,sans-serif;font-style:normal;letter-spacing:.02em;white-space:nowrap}.k-ready{background:rgba(34,197,94,.14);color:#4ADE80}.k-custom{background:rgba(45,140,255,.18);color:#93C5FD}.light .k-ready{background:#DCFCE7;color:#166534}.light .k-custom{background:#E0EAFF;color:#1E4FD8}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style>
+/* aviso de cookies */
+.ck{position:fixed;z-index:45;left:24px;bottom:24px;width:min(440px,calc(100vw - 48px));display:grid;gap:16px;padding:20px 20px 18px;border-radius:20px;background:#0B1F3A;color:#E2E8F0;border:1px solid rgba(148,163,184,.3);box-shadow:0 24px 60px rgba(4,12,26,.45);font:400 15px/1.55 Inter,system-ui,sans-serif;animation:ckIn .4s cubic-bezier(.2,.7,.2,1)}
+.ck[hidden]{display:none}.ck b{font-weight:600;color:#fff}
+.ck-b{display:flex;gap:10px}
+.ck-b button{flex:1 1 0;min-height:46px;padding:0 18px;border-radius:999px;font:600 15px/1 Sora,Inter,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.ck-b [data-v=n]{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}.ck-b [data-v=n]:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.ck-b [data-v=y]{background:#1E5BFF;color:#fff;border:1px solid #1E5BFF}.ck-b [data-v=y]:hover{background:#3a6dff;border-color:#3a6dff}
+@keyframes ckIn{from{opacity:0;transform:translate3d(0,16px,0)}}
+@media (max-width:767px){.ck{left:12px;right:12px;bottom:12px;width:auto;padding:18px 16px 16px;border-radius:18px;font-size:14.5px}}
+.ft-b{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}
+.ckl{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:0 2px;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-decoration-color:rgba(241,245,255,.55);text-underline-offset:3px;cursor:pointer}.ckl:hover{text-decoration-color:currentColor}.ckl[hidden]{display:none}
+</style>
+<script>
+/* MÉTRICA DE VISITAS (Google Analytics 4)
+   O Analytics só carrega depois que o visitante clica em Aceitar no aviso de cookies (LGPD).
+   O ID fica no Analytics, em Administrador > Streams de dados > ID de medição. */
+(function(){
+var ID='G-4R4CFCG7DJ',K='cookies',w=window,d=document,on=false,carregou=false,barra=null,volta=null,usar={'#simulacoes':'usar_simulacao'};
+w.dataLayer=w.dataLayer||[];
+function gtag(){w.dataLayer.push(arguments)}
+w.gtag=gtag;
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+function ler(){try{return localStorage.getItem(K)}catch(e){return null}}
+function guardar(v){try{localStorage.setItem(K,v)}catch(e){}}
+function ligar(){
+  on=true;w['ga-disable-'+ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(carregou)return;carregou=true;
+  var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;d.head.appendChild(s);
+  gtag('js',new Date());
+  gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+}
+function desligar(){
+  on=false;
+  if(carregou){gtag('consent','update',{analytics_storage:'denied'});w['ga-disable-'+ID]=true}
+  var h=location.hostname.split('.');
+  d.cookie.split(';').forEach(function(c){
+    var n=c.split('=')[0].trim();if(n.indexOf('_ga')!==0)return;
+    d.cookie=n+'=;max-age=0;path=/';
+    for(var i=0;i<h.length-1;i++)d.cookie=n+'=;max-age=0;path=/;domain=.'+h.slice(i).join('.');
+  });
+}
+w.medir=function(nome,p){if(on)gtag('event',nome,p||{})};
+function decidir(v){
+  guardar(v);barra.hidden=true;
+  if(v==='y')ligar();else desligar();
+  if(volta){volta.focus();volta=null}
+}
+function aviso(de){
+  if(!barra){
+    barra=d.createElement('div');barra.className='ck';barra.setAttribute('role','region');barra.setAttribute('aria-label','Aviso de cookies');
+    barra.innerHTML='<p>Usamos cookies do Google Analytics só para contar as visitas e melhorar o site, nunca para anúncios. Dá para mudar depois em <b>Preferências de cookies</b>, no rodapé.</p><div class="ck-b"><button type="button" data-v="n">Recusar</button><button type="button" data-v="y">Aceitar</button></div>';
+    barra.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(b)decidir(b.getAttribute('data-v'))});
+    d.body.insertBefore(barra,d.body.firstChild);
+  }
+  barra.hidden=false;
+  if(de){volta=de;barra.querySelector('button').focus()}
+}
+var escolha=ler();if(escolha==='y')ligar();
+function iniciar(){
+  [].forEach.call(d.querySelectorAll('[data-ck]'),function(el){
+    el.hidden=false;var b=el.matches('button')?el:el.querySelector('button');
+    if(b)b.addEventListener('click',function(){aviso(b)});
+  });
+  if(escolha!=='y'&&escolha!=='n')aviso();
+}
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',iniciar);else iniciar();
+d.addEventListener('click',function(e){
+  if(!on||!e.target.closest)return;
+  var a=e.target.closest('a[href]');if(!a)return;
+  var h=a.getAttribute('href'),c=/wa\.me|whatsapp\.com/i.test(h)?'whatsapp':/^mailto:/i.test(h)?'email':/instagram\.com/i.test(h)?'instagram':/linkedin\.com/i.test(h)?'linkedin':'';
+  var s=a.closest('section[id],dialog[id]'),l=a.closest('footer')?'rodape':a.closest('header')?'menu':s?s.id:'pagina';
+  if(c)w.medir('contato_'+c,{local:l});
+  else if(/calendar\.google\.com|calendar\.app\.google/i.test(h))w.medir('agendar_reuniao',{local:l});
+},true);
+d.addEventListener('input',function(e){
+  if(!on||!e.target.closest)return;
+  for(var q in usar)if(usar[q]&&e.target.closest(q)){w.medir(usar[q]);usar[q]=''}
+},true);
+})();
+</script>
 </head>
 <body>
 
@@ -583,7 +665,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   <footer class="wrap ft">
     <div class="ft-a"><a class="brand" href="#topo" aria-label="CS Tech, voltar ao início"><svg viewBox="3 0 95 95" aria-hidden="true"><path d="M38 12L24 12L12 24L12 76L24 88L76 88L88 76L88 62L76 50L67 50L55 38L55 24L67 12L88 12" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="38" cy="12" r="7.5" fill="#08172E"/><circle cx="88" cy="12" r="7.5" fill="#08172E"/></svg>CS TECH</a><p>Tecnologia que se paga.<br>Cruzeiro/SP • Atendimento remoto em todo o Brasil</p></div>
     <nav class="ft-c" aria-label="Canais de contato"><a href="https://wa.me/5512996693368" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:contato@cstech.dev.br">E-mail</a><a href="https://www.instagram.com/cstech.br/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/cs-techbr/" target="_blank" rel="noopener">LinkedIn</a></nav>
-    <p class="ft-b">© 2026 CS Tech · Soluções em TI</p>
+    <p class="ft-b">© 2026 CS Tech · Soluções em TI<button type="button" class="ckl" data-ck hidden>Preferências de cookies</button></p>
   </footer>
 </section>
 
