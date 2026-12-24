@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- Site de treino da Miautomação. Desenvolvido por Giovanna Pellegrini Penteado Braga -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Loja da Leia: clientes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<style>body{margin:0;background:#FBFEFF}main{max-width:640px;margin:auto}
+.loja{font:15px/1.45 "Zen Maru Gothic",Nunito,system-ui,sans-serif;color:#24404A;background:#FBFEFF;min-height:100%;padding:0 16px 18px}
+.loja *{box-sizing:border-box}
+.loja [hidden]{display:none}
+.lj-topo{display:flex;align-items:center;gap:8px;margin:0 -16px 14px;padding:8px 16px;background:#CDE7EF;font-size:14.5px}
+.lj-topo svg{width:24px;height:24px;flex:none}
+.loja h1{font-size:20px;line-height:1.15;margin:0 0 10px;font-weight:900}
+.loja h2{font-size:14.5px;margin:14px 0 7px;font-weight:700}
+.loja form,.loja fieldset{border:0;margin:0;padding:0;min-width:0}
+.lj-linha{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 12px}
+.loja label{display:block;font-weight:700;font-size:14px;margin-bottom:3px}
+.loja input{display:block;width:100%;min-height:40px;font:inherit;padding:6px 10px;border:1.5px solid #9CC5D2;border-radius:9px;background:#fff;color:inherit}
+.loja button{min-height:40px;margin-top:10px;padding:6px 20px;border:0;border-radius:999px;background:#2A6B80;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.loja button.aperta{transform:scale(.94);background:#184C5D}
+.loja :disabled{opacity:.55;cursor:default}
+.loja #aviso{margin:10px 0 0;font-weight:700;color:#1F6A4B}.loja #aviso.ruim{color:#A8322F}
+.loja ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.loja li{background:#E6F3F7;border-radius:9px;padding:4px 10px;font-size:14px;line-height:1.3}.loja li small{display:block;font-size:13px;color:#4C6B76}
+.lj-pe{margin-top:16px;font-size:13px;color:#4C6B76}
+.lj-cartao{margin-top:12px;padding:10px 14px;border-radius:12px;background:#E6F3F7}.lj-cartao strong{display:block;font-size:17px}</style>
+</head>
+<body>
+<main class="loja"></main>
+<script>
+function montaLoja(raiz,op){
+ const $=s=>raiz.querySelector(s),depois=op.depois||((f,ms)=>setTimeout(f,ms)),estado={clientes:[],buscas:[],recusas:[]};
+ const topo='<header class="lj-topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l2-5h14l2 5v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z" fill="#2A6B80"/><path d="M5 13.5V20h14v-6.5" fill="none" stroke="#2A6B80" stroke-width="2"/></svg><strong>Loja da Leia</strong></header>';
+ const aviso=(t,ruim)=>{const a=$('#aviso');a.textContent=t;a.className=ruim?'ruim':'';a.hidden=!t};
+ if(op.pagina==='pedidos'){
+  raiz.innerHTML=topo+'<h1>Onde está o pedido?</h1><form id="consulta" novalidate><label for="numero">Número do pedido</label><input id="numero" name="numero" type="text" autocomplete="off"><button id="buscar" type="submit">Buscar</button></form><p id="aviso" role="status" hidden></p><div id="resultado" class="lj-cartao" hidden><span id="achado"></span><strong id="situacao"></strong></div>';
+  $('#consulta').onsubmit=e=>{
+   e.preventDefault();const n=$('#numero').value.trim();
+   estado.buscas.push(n);$('#resultado').hidden=true;aviso('Buscando...');
+   depois(()=>{
+    const s=op.pedidos[n];
+    if(!s){aviso('Nenhum pedido com esse número.',true);return}
+    aviso('');$('#achado').textContent='Pedido '+n;$('#situacao').textContent=s;$('#resultado').hidden=false;
+   },op.demora);
+  };
+ }else{
+  raiz.innerHTML=topo+'<h1>Novo cliente</h1><form id="cadastro" novalidate><fieldset id="campos"><div class="lj-linha"><div><label for="nome">Nome</label><input id="nome" name="nome" type="text" autocomplete="off"></div><div><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="off"></div></div><button id="salvar" type="submit">Salvar</button></fieldset></form><p id="aviso" role="status" hidden></p><h2>Clientes salvos: <span id="total">0</span></h2><ul id="lista"></ul>';
+  $('#cadastro').onsubmit=e=>{
+   e.preventDefault();const nome=$('#nome').value.trim(),email=$('#email').value.trim();
+   const recusa=t=>{estado.recusas.push(t);aviso(t,true)};
+   if(!nome||!email)return recusa('Preencha o nome e o e-mail.');
+   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return recusa('Confira o e-mail.');
+   const pronto=()=>{
+    $('#campos').disabled=false;$('#salvar').textContent='Salvar';$('#cadastro').reset();
+    estado.clientes.push({nome,email});$('#total').textContent=estado.clientes.length;
+    const li=raiz.ownerDocument.createElement('li'),p=raiz.ownerDocument.createElement('small');li.textContent=nome;p.textContent=email;li.append(p);$('#lista').append(li);
+    aviso('Salvo!');
+   };
+   if(!op.demora)return pronto();
+   aviso('');$('#campos').disabled=true;$('#salvar').textContent='Salvando...';depois(pronto,op.demora);
+  };
+ }
+ const pe=raiz.ownerDocument.createElement('footer');pe.className='lj-pe';pe.textContent='Site de treino da Miautomação. Nada do que se digita aqui é enviado.';raiz.append(pe);
+ return estado
+}
+montaLoja(document.querySelector('main'),{"pagina":"clientes","titulo":"Loja da Leia: clientes","demora":0});
+</script>
+</body>
+</html>
