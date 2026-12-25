@@ -1,0 +1,10 @@
+{
+  "scripts": ["www.googletagmanager.com"],
+  "estilos": [],
+  "fontes": [],
+  "imagens": [],
+  "conexoes": ["*.google-analytics.com", "*.analytics.google.com", "*.googletagmanager.com", "*.supabase.co", "viacep.com.br", "brasilapi.com.br", "servicodados.ibge.gov.br"],
+  "quadros": ["calendar.google.com", "www.youtube-nocookie.com", "www.youtube.com"],
+  "downloads": {},
+  "revisado": { "assets/site.js": 2, "miau/miau.js": 2 }
+}
