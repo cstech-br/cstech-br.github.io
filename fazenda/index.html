@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<!-- Desenvolvido por Giovanna Pellegrini Penteado Braga -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script defer src="../assets/moldura.js"></script>
+<title>Pé de Python: aprenda Python do zero numa fazendinha</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Aprenda Python do zero cuidando de uma fazenda. São 12 missões curtas, do primeiro print até o arraial de junho, sem instalar nada.">
+<meta name="author" content="Giovanna Pellegrini Penteado Braga">
+<meta property="og:title" content="Pé de Python">
+<meta property="og:description" content="Aprenda Python do zero cuidando de uma fazendinha: 12 missões curtas, sem instalar nada.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Pé de Python">
+<meta property="og:url" content="https://cstech.dev.br/fazenda/">
+<meta property="og:image" content="https://cstech.dev.br/fazenda/capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A gata Leia, de chapéu de palha e coroa, na frente de uma casinha de sítio com uma horta. Ao lado, o nome do jogo: Pé de Python.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3B3F7A">
+<link rel="canonical" href="https://cstech.dev.br/fazenda/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D92B66'/%3E%3Cpath d='M32 54C32 40 31 32 32 22' stroke='%23FFF6DC' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M32 30C18 32 11 24 10 12C24 11 32 18 32 30Z' fill='%23A9DB74'/%3E%3Cpath d='M32 36C34 24 42 18 55 20C54 32 46 38 32 36Z' fill='%23FFC62B'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="preload" href="letras/cartaz-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="letras/texto-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Roca Cartaz';font-weight:400;font-display:swap;src:url(letras/cartaz-400.woff2) format('woff2')}
+@font-face{font-family:'Roca Cartaz';font-weight:900;font-display:swap;src:url(letras/cartaz-900.woff2) format('woff2')}
+@font-face{font-family:'Roca Texto';font-weight:400;font-display:swap;src:url(letras/texto-400.woff2) format('woff2')}
+@font-face{font-family:'Roca Texto';font-weight:700;font-display:swap;src:url(letras/texto-700.woff2) format('woff2')}
+@font-face{font-family:'Roca Codigo';font-weight:400 700;font-display:swap;src:url(letras/codigo.woff2) format('woff2')}
+</style>
+<style>
+/* Pé de Python. Desenvolvido por Giovanna Pellegrini Penteado Braga.
+   A ideia: um caderno pautado encapado com chita, aberto na janela de um sítio.
+   Cores da chita: rosa, girassol, anil e folha. Letras: versões reduzidas da Londrina Solid (cartaz), da Andika (texto) e da Sono (código); licença em letras/LICENCA.txt. */
+:root{color-scheme:light dark;
+ --rosa:light-dark(#CF2560,#FF7FA8);--rosa-b:#CF2560;--rosa-c:light-dark(#FFE1EA,#4A2438);--sol:#FFC62B;--sol-c:light-dark(#FFF0BF,#4B3A1E);--anil:light-dark(#2B5F9E,#9CC6F2);--folha:light-dark(#2C6A43,#9ADBA9);--folha-c:light-dark(#DDF1D5,#22402F);
+ --papel:light-dark(#FFFDFA,#2B1F33);--papel2:light-dark(#FFF6F0,#35273E);--pauta:light-dark(#D3E3F0,#40344C);--margem:light-dark(#F4A6B9,#7A3E57);--tinta:light-dark(#3B2436,#FBEFF5);--suave:light-dark(#6B5266,#CDB6C8);--linha:light-dark(#E6D3DC,#4C3B55);--madeira:light-dark(#EBCB9E,#4A3440);--madeira2:light-dark(#C9945F,#2F2029);
+ --cafe:light-dark(#6F431D,#F0D6BC);--vidro-b:light-dark(#A9CBDD,#836E90);--peca-b:light-dark(#D9B483,#6C5262);--vidro:light-dark(#F4FBFF,#54435F);--etiq:light-dark(#FFF1C9,#F3D89B);--caixote:light-dark(#FBE7C8,#5C4636);--mel:light-dark(#8A4B12,#FFD79A);--etiq2:light-dark(#DDF1D5,#A9DDB4);--kw:light-dark(#A01B7E,#F59BE0);--st:light-dark(#2F6B2A,#A9DF9B);--nu:light-dark(#B0480A,#FFB878);--fn:light-dark(#1E5A9C,#9CC9FA);
+ --chita:#D92B66;--titulo:"Roca Cartaz","Arial Narrow","Trebuchet MS",sans-serif;--texto:"Roca Texto","Trebuchet MS",system-ui,sans-serif;--codigo:"Roca Codigo",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+@supports not (color:light-dark(red,blue)){:root{--rosa:#CF2560;--rosa-c:#FFE1EA;--sol-c:#FFF0BF;--anil:#2B5F9E;--folha:#2C6A43;--folha-c:#DDF1D5;--papel:#FFFDFA;--papel2:#FFF6F0;--pauta:#D3E3F0;--margem:#F4A6B9;--tinta:#3B2436;--suave:#6B5266;--linha:#E6D3DC;--madeira:#EBCB9E;--madeira2:#C9945F;--cafe:#6F431D;--vidro-b:#A9CBDD;--peca-b:#D9B483;--vidro:#F4FBFF;--etiq:#FFF1C9;--caixote:#FBE7C8;--mel:#8A4B12;--etiq2:#DDF1D5;--kw:#A01B7E;--st:#2F6B2A;--nu:#B0480A;--fn:#1E5A9C;}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16.5px/1.45 var(--texto);overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--titulo);font-weight:900;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:.2px}p,ul,ol,pre{margin:0;padding:0}ul,ol{list-style:none}code,pre,textarea{font-family:var(--codigo);font-variation-settings:"MONO" 1}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}button:disabled{cursor:default;opacity:.45}:focus-visible{outline:3px solid var(--anil);outline-offset:2px}[hidden]{display:none!important}
+a{color:var(--rosa);font-weight:700;text-underline-offset:3px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:6px 20px 8px;border-radius:14px;font:900 20px/1.05 var(--titulo);letter-spacing:.3px;background:var(--papel);color:var(--tinta);border:2px solid var(--linha);box-shadow:0 3px 0 var(--linha);transition:transform .1s,box-shadow .1s}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 0 0 var(--linha)}.btn.p{background:var(--rosa-b);color:#fff;border-color:var(--rosa-b);box-shadow:0 4px 0 #8E1240}.btn.p:active:not(:disabled){transform:translateY(4px);box-shadow:none}.btn.s{background:var(--sol);color:#4A2A12;border-color:var(--sol);box-shadow:0 4px 0 #C98A0E}
+.liga{min-height:44px;padding:0 4px;color:var(--rosa);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>@property --ceu1{syntax:'<color>';inherits:true;initial-value:#7FB2DC}@property --ceu2{syntax:'<color>';inherits:true;initial-value:#C4DDEA}@property --ceu3{syntax:'<color>';inherits:true;initial-value:#FCE0D3}
+@property --serra1{syntax:'<color>';inherits:true;initial-value:#A9B9D6}@property --serra2{syntax:'<color>';inherits:true;initial-value:#8FA9C4}@property --serra3{syntax:'<color>';inherits:true;initial-value:#8DAF9A}
+@property --grama1{syntax:'<color>';inherits:true;initial-value:#B9C77E}@property --grama2{syntax:'<color>';inherits:true;initial-value:#9DB168}@property --grama3{syntax:'<color>';inherits:true;initial-value:#7E9653}@property --nevoa{syntax:'<color>';inherits:true;initial-value:#E4E8E6}
+.cena{position:relative;overflow:hidden;isolation:isolate;background:var(--ceu2);--mata:#5B8A70;transition:--ceu1 1.2s,--ceu2 1.2s,--ceu3 1.2s,--serra1 1.2s,--serra2 1.2s,--serra3 1.2s,--grama1 1.2s,--grama2 1.2s,--grama3 1.2s,--nevoa 1.2s}
+.cena>svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.cena>svg .toca{pointer-events:all;cursor:pointer;outline:0}
+/* sol, lua e noite */
+.estrelas{opacity:0;transition:opacity 1s}.pisca{animation:pisca 3.4s infinite}@keyframes pisca{50%{opacity:.2}}
+.lua,.sol{transition:transform 1.1s cubic-bezier(.3,.7,.3,1),opacity .8s}.sol{transform:translate(var(--solx),var(--soly))}.lua{transform:translate(var(--luax),calc(var(--soly) + 46px));opacity:0}
+.escuro{position:absolute;inset:0;background:linear-gradient(rgba(44,34,104,0) 20%,rgba(34,22,92,.42) 62%,rgba(30,18,80,.46));opacity:0;transition:opacity .8s;pointer-events:none}
+.noite .escuro,.noite .estrelas{opacity:1}.noite .lua{transform:translate(var(--luax),var(--soly));opacity:1}.noite .sol{transform:translate(var(--solx),0);opacity:0}.noite .nuvens{opacity:.16}.nuvens{transition:opacity .8s}
+.aurora .escuro{opacity:.7}.aurora .estrelas{opacity:.7}.aurora .sol{transform:translate(var(--solx),-40px);opacity:.2}.aurora .nuvens{opacity:.3}
+.nublado .sol{opacity:0}.vidro{transition:fill .6s}.noite .vidro{fill:#FFE08A}.luz-j{opacity:0;transition:opacity .8s}.noite .luz-j{opacity:1}
+.chuva{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .5s;background:linear-gradient(rgba(70,84,120,.42),rgba(70,84,120,.16));pointer-events:none}.chuva i{position:absolute;left:-20%;right:-20%;top:-50%;height:200%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='120'%3E%3Cg stroke='%23E8F3FF' stroke-width='1.8' stroke-linecap='round' opacity='.75'%3E%3Cpath d='M12 8l-4 18M46 44l-4 18M78 14l-4 18M28 78l-4 18M66 92l-4 18'/%3E%3C/g%3E%3C/svg%3E")}
+.nublado .chuva{opacity:1}.nublado .chuva i{animation:chove .55s linear infinite}@keyframes chove{from{transform:translate(18px,-120px)}to{transform:translate(0,0)}}
+/* letras dentro do desenho */
+.placaT{font-family:var(--titulo);font-weight:900;fill:#6B3B2A;letter-spacing:.3px}.num{font:700 19px/1 var(--texto);fill:#6B3B2A;text-anchor:middle}
+/* a Leia */
+.leia-c{transform-box:view-box;transform-origin:0 0}.leia-c .rabo,.leia-c .perna,.leia-c .o-abre,.pl,.pulo,.placa,.ch,.item{transform-box:fill-box;transform-origin:50% 100%}
+.o-feliz,.o-fecha{display:none}.feliz .o-feliz,.dorme .o-fecha{display:inline}.feliz .o-abre,.dorme .o-abre{display:none}
+#leia{transition:transform .5s linear}.leia-c{animation:respira 2.8s ease-in-out infinite}@keyframes respira{50%{transform:scale(1.015,.985)}}
+.leia-c .rabo{transform-origin:0 100%;animation:rabo 3.2s ease-in-out infinite}@keyframes rabo{50%{transform:rotate(9deg)}}
+.leia-c .o-abre{transform-origin:50% 50%;animation:pestana 4.6s infinite}@keyframes pestana{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+.andando .leia-c{animation:andar .3s ease-in-out infinite alternate}@keyframes andar{from{transform:translateY(0) rotate(-2.5deg)}to{transform:translateY(-6px) rotate(2.5deg)}}.leia-c .perna{transform-origin:50% 0}.andando .pe{animation:passo .3s ease-in-out infinite alternate}.andando .pd{animation:passo .3s ease-in-out infinite alternate-reverse}@keyframes passo{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.abaixa .leia-c{animation:abaixa .42s ease-in-out}@keyframes abaixa{50%{transform:rotate(9deg) scale(1.03,.92)}}
+.leia-c .bd,.leia-c .be{transform-box:view-box;transform-origin:0 0;transition:transform .2s}.regando .bd{transform:rotate(-34deg)}.festa .be{transform:translate(-13px,1px) rotate(82deg) scale(1.16)}.festa .bd{transform:translate(13px,1px) rotate(-82deg) scale(1.16)}.chove.festa .bd,.chove.dorme .bd{transform:none}
+.alegre .leia-c{animation:alegre .46s cubic-bezier(.3,1.5,.5,1) 2}@keyframes alegre{40%{transform:translateY(-22px) scale(.97,1.05)}}
+.nega .leia-c{animation:nega .4s ease-in-out}@keyframes nega{25%,75%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.dorme .leia-c{animation:cochila 2.2s ease-in-out infinite}@keyframes cochila{50%{transform:rotate(3deg) translateY(2px)}}
+.tem{opacity:0}.regando .tem-r,.chove .tem-g{opacity:1}.regando .tem-g{opacity:0}
+/* plantas e coisas */
+.brota{animation:brota .5s cubic-bezier(.3,1.7,.5,1)}@keyframes brota{from{transform:scale(.3)}}.arranca{animation:arranca .3s ease-in forwards}@keyframes arranca{30%{transform:rotate(-7deg)}60%{transform:rotate(7deg)}to{transform:translateY(-14px) scale(.6);opacity:0}}
+.molha{opacity:0;transition:opacity .4s}.molha.on{opacity:1}.placa{transform-origin:50% 0}.balanca .placa,.placa.balanca{animation:balanca 1.1s ease-out}@keyframes balanca{0%{transform:rotate(-9deg)}30%{transform:rotate(7deg)}55%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}}
+.ch{animation:chama .7s ease-in-out infinite alternate}.ch2{animation-duration:.52s}.ch3{animation-duration:.41s}@keyframes chama{from{transform:scale(1,.92) skewX(-3deg)}to{transform:scale(.96,1.07) skewX(3deg)}}
+.lume{opacity:0;transition:opacity 1s}.fogo-on .lume{opacity:1;animation:lume 1.5s ease-in-out infinite alternate}@keyframes lume{from{opacity:.82}to{opacity:1}}
+.vira{transition:transform .15s}
+/* o que voa: gotas, pétalas, corações */
+#ar{position:absolute;inset:0;overflow:hidden;pointer-events:none}#ar svg,#ar i{position:absolute;left:0;top:0}
+.petala{width:9px;height:7px;border-radius:60% 40% 60% 40%;animation:cai 9s linear infinite}@keyframes cai{0%{opacity:0}8%{opacity:.95}100%{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
+.vaga{width:5px;height:5px;border-radius:50%;background:#FFF3A8;box-shadow:0 0 9px 3px rgba(255,236,140,.75);animation:vaga 6s ease-in-out infinite alternate}@keyframes vaga{25%{opacity:.2}50%{transform:translate(26px,-22px);opacity:1}75%{opacity:.15}100%{transform:translate(-18px,-34px);opacity:.9}}
+.dia-n{position:absolute;left:50%;top:38%;translate:-50% 0;font:900 34px/1 var(--titulo);color:#FFF6DC;text-shadow:0 2px 0 rgba(40,20,80,.45);opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}.dia-n.on{opacity:1}
+.ja,.ja *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.cena *,.cena{animation:none!important;transition:none!important}}
+@supports (color:color-mix(in srgb,red,blue)){.cena{--mata:color-mix(in srgb,var(--serra3) 62%,#2E5A4A)}}</style>
+</head>
+<body class="inicio">
+
+<style>
+/* a janela do sítio */
+.jogo{min-height:100%}.palco{position:relative;z-index:3}.cena{height:304px}
+.inicio .cena{height:100vh;height:100dvh;min-height:560px}.inicio .caderno,.inicio .pe,.inicio .prateleira,.inicio .fala,.inicio #colaB{display:none}
+.capa{position:absolute;inset:0;z-index:4;display:none;flex-direction:column;align-items:center;text-align:center;padding:clamp(26px,7.5vh,84px) 22px 20px;color:#FFF9EA}.inicio .capa{display:flex}
+.capa h1{font-size:clamp(66px,21vw,124px);line-height:.84;color:#FFF6DC;text-shadow:0 5px 0 #B01C50,0 7px 16px rgba(40,10,50,.35)}
+.capa h1 span{display:block}.capa .e{position:relative;display:inline-block}.capa .e svg{position:absolute;left:33%;top:-.17em;width:.56em;height:.42em;overflow:visible}
+.capa p{max-width:19.5em;margin-top:18px;font-size:clamp(17.5px,2.4vw,21px);line-height:1.38;font-weight:700;text-shadow:0 1px 6px rgba(40,16,70,.55)}
+.capa .acoes{display:grid;gap:11px;margin-top:20px;justify-items:center}.capa .btn.p{font-size:25px;min-height:58px;padding:8px 34px 11px}
+.capa .claro{color:#FFF9EA;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-shadow:0 1px 5px rgba(40,16,70,.6)}
+.capa small{margin-top:auto;text-wrap:balance;font-size:13px;line-height:1.4;font-weight:700;color:#FFF9EA;padding:5px 11px 6px;border-radius:12px;background:rgba(44,24,70,.5)}
+.cima{position:absolute;z-index:5;top:8px;right:8px;display:flex;gap:6px}.redondo{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,253,250,.9);color:#6B2142}.redondo svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.redondo[aria-pressed=false] .onda{display:none}.redondo[aria-pressed=true] .mudo{display:none}
+.mes-b{position:absolute;z-index:5;top:8px;left:8px;display:grid;justify-items:center;width:62px;padding:0 0 5px;border-radius:7px;overflow:hidden;background:#FFFDFA;color:#3B2436;box-shadow:0 3px 0 rgba(60,30,50,.28);font:900 24px/1 var(--titulo)}.mes-b b{width:100%;padding:4px 0 5px;margin-bottom:4px;background:var(--chita);color:#fff;font:400 14.5px/1 var(--titulo);letter-spacing:.4px}.inicio .mes-b{display:none}
+/* a fala da Leia */
+.fala{position:absolute;z-index:4;left:0;top:0;max-width:min(312px,calc(100% - 20px));padding:9px 14px 11px;border-radius:17px;background:#FFFDFA;color:#3B2436;font-size:15.5px;line-height:1.33;box-shadow:0 3px 0 rgba(60,30,50,.2);visibility:hidden}.fala.on{visibility:visible}
+.fala::after{content:"";position:absolute;left:var(--bico,50%);bottom:-9px;width:18px;height:11px;margin-left:-9px;background:inherit;clip-path:polygon(0 0,100% 0,42% 100%)}
+.fala code{font-weight:600}.fala form{display:flex;gap:7px;margin-top:7px}.fala input{flex:1;min-height:44px;padding:0 11px;border:2px solid #CF2560;border-radius:10px;background:#fff;color:#3B2436;font:500 16px var(--codigo)}.fala .btn{min-height:44px;padding:4px 15px 6px;font-size:18px}
+/* a prateleira: o que o Python está guardando */
+.prateleira{position:relative;display:flex;gap:10px;align-items:flex-end;min-height:78px;padding:9px 12px 13px;overflow-x:auto;background:var(--madeira);scrollbar-width:none}.prateleira::-webkit-scrollbar{display:none}.prateleira{box-shadow:inset 0 -9px 0 var(--madeira2)}.prateleira.vazia{display:none}.prateleira p{align-self:center;font-size:15.5px;color:var(--cafe)}
+.pote{flex:none;display:grid;justify-items:center;min-width:62px;max-width:190px;animation:surge .38s cubic-bezier(.3,1.6,.5,1)}@keyframes surge{from{transform:translateY(8px) scale(.8);opacity:0}}
+.pote .tampa{width:calc(100% - 14px);height:9px;border-radius:7px 7px 2px 2px;background:radial-gradient(circle at 4px 4px,#FFF1E0 1.500px,transparent 2px) 0 0/9px 9px,var(--chita)}
+.pote .vidro-p{display:flex;gap:5px;align-items:center;justify-content:center;width:100%;min-height:31px;padding:2px 9px;border-radius:9px 9px 5px 5px;background:var(--vidro);border:2px solid var(--vidro-b);border-bottom-width:0;font:600 15px/1.2 var(--codigo);font-variation-settings:"MONO" 1;white-space:nowrap}.pote .vidro-p span{overflow:hidden;text-overflow:ellipsis}.pote .vidro-p svg{flex:none;width:23px;height:23px}
+.pote .etiq{width:100%;padding:1px 7px 2px;border-radius:0 0 9px 9px;background:var(--etiq);color:#5A3414;font:700 14px/1.25 var(--codigo);font-variation-settings:"MONO" 1;text-align:center;border:2px solid var(--vidro-b);border-top:0;overflow:hidden;text-overflow:ellipsis}
+.pote.muda .vidro-p{animation:muda .5s}@keyframes muda{0%{background:var(--sol);transform:scale(1.07)}}
+.pote.lista{max-width:none}.pote.lista .tampa,.pote.dic .tampa{display:none}.pote.lista .vidro-p,.pote.dic .vidro-p{gap:0;padding:0;background:var(--caixote);border-color:var(--madeira2);border-radius:6px 6px 0 0}.pote.lista .etiq,.pote.dic .etiq{border-color:var(--madeira2);border-radius:0 0 6px 6px}
+.vao{display:grid;justify-items:center;min-width:39px;padding:1px 5px 0;border-left:2px solid var(--madeira2);font-size:13.5px}.vao:first-child{border-left:0}.vao i{font:700 13px/1.1 var(--texto);color:var(--mel)}.vao svg{width:22px!important;height:20px!important}.vazio{padding:4px 12px;color:var(--cafe);font-weight:400}
+.pote.dic .vao{padding:3px 8px}.pote.receita .tampa{background:var(--folha)}.pote.local .etiq{background:var(--etiq2);color:#1F4A2E}
+/* o caderno */
+.caderno{position:relative;background:var(--papel)}.forro{height:22px;background:var(--fita) 50% 0/137px 22px;box-shadow:0 2px 0 rgba(120,20,60,.25)}
+.miolo{padding:16px 16px 26px;max-width:760px;margin:auto}
+.cab h2{font-size:clamp(31px,8.6vw,40px)}.cab>p{margin-top:7px;font-size:17px;text-wrap:pretty}
+.metas{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:9px;font-weight:700;font-size:15.5px}.metas li{display:flex;gap:7px;align-items:center}.metas i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--suave);display:grid;place-items:center}.metas svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;opacity:0}.metas .ok i{background:#2F7D4C;border-color:#2F7D4C}.metas .ok svg{opacity:1}
+.novo{margin-top:14px;padding:11px 14px 13px;border-radius:4px 14px 4px 14px;background:var(--sol-c)}.novo h3{font-size:21px;font-weight:400}.novo h3 code{font-weight:700;font-size:18px}.novo p{margin-top:3px;font-size:16px;text-wrap:pretty}.novo pre{margin-top:8px;font-size:15px;line-height:1.5;font-weight:600;overflow-x:auto}
+.recado{margin-top:14px;padding:12px 15px 13px;border-radius:14px 4px 14px 4px;background:var(--rosa-c)}.recado b{display:block;font:900 20px/1.1 var(--titulo);letter-spacing:.2px}.recado p{margin-top:3px}.recado pre{margin-top:8px;font-size:13.5px;line-height:1.4;white-space:pre-wrap;color:var(--suave)}
+/* a folha pautada */
+.folha{--h:34px;position:relative;margin-top:16px;border-radius:10px;background:var(--papel2);border:2px solid var(--linha);overflow:hidden}
+.alto{display:flex;align-items:center;gap:8px;padding:6px 7px 6px 13px;border-bottom:2px solid var(--linha)}.alto>span{flex:1;font:600 14.5px var(--codigo);font-variation-settings:"MONO" 1;color:var(--suave);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.troca{display:flex;border-radius:11px;background:var(--linha);padding:3px}.troca button{min-height:38px;padding:0 13px 2px;border-radius:8px;font:400 17px/1 var(--titulo);letter-spacing:.2px}.troca button[aria-pressed=true]{background:var(--papel);color:var(--rosa);font-weight:900}
+.pautas{background:linear-gradient(90deg,transparent 41px,var(--margem) 41px 43px,transparent 43px),repeating-linear-gradient(transparent 0 calc(var(--h) - 1.500px),var(--pauta) calc(var(--h) - 1.500px) var(--h))}
+.linhas{padding-block:0 calc(var(--h)/2)}.linhas li{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);font:500 16px/var(--h) var(--codigo);font-variation-settings:"MONO" 1}
+.linhas .n{font:400 14px/var(--h) var(--texto);color:var(--suave);text-align:center;width:42px;min-height:var(--h)}.linhas button.n:hover{color:var(--rosa);font-weight:700}
+.linhas .c{display:block;padding:0 8px 0 calc(9px + var(--r)*1ch + 2ch);text-indent:-2ch;white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer}
+.kw{color:var(--kw);font-weight:700}.st{color:var(--st)}.nu{color:var(--nu)}.fn{color:var(--fn);font-weight:600}.co{color:var(--suave)}
+.lac{display:inline-block;text-indent:0;vertical-align:baseline;min-width:62px;min-height:29px;line-height:25px;padding:0 9px;margin:0 1px;border:2px dashed var(--rosa);border-radius:8px;background:var(--papel);font:600 16px/25px var(--codigo);font-variation-settings:"MONO" 1;color:var(--rosa);text-align:left}.lac.larga{min-width:min(178px,56vw)}.lac.vez{background:var(--sol);border-color:#9A5A00;border-style:solid;color:#4A2A12;animation:chama-l 1.5s ease-in-out infinite}@keyframes chama-l{50%{box-shadow:0 0 0 5px rgba(255,198,43,.35)}}.lac.cheia{border-style:solid;background:var(--rosa-c);color:var(--tinta)}
+.linhas li.on{background:linear-gradient(90deg,transparent 43px,rgba(255,198,43,.5) 43px)}.linhas li.ruim{background:linear-gradient(90deg,transparent 43px,rgba(240,60,90,.25) 43px)}.linhas li.on .n,.linhas li.ruim .n{color:var(--tinta);font-weight:700}
+.sn{position:absolute;right:7px;top:6px;padding:0 9px 1px;border-radius:9px;font:900 15px/20px var(--titulo);color:#fff;background:#2F7D4C}.sn.nao{background:#B3305A}
+.exp{grid-column:1/-1;margin:3px 10px 7px 51px;padding:8px 12px 9px;border-radius:4px 12px 12px 12px;background:var(--papel);border:2px solid var(--linha);font:400 15.5px/1.4 var(--texto)}.exp.erro{background:var(--rosa-c);border-color:var(--rosa)}.exp code{display:block;margin-top:5px;font-size:13px;line-height:1.35;color:var(--suave);overflow-wrap:anywhere}
+.digita{position:relative}.digita pre,.digita textarea{display:block;width:100%;margin:0;padding:0 10px var(--h) 52px;font:500 16px/var(--h) var(--codigo);font-variation-settings:"MONO" 1;white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:0;tab-size:4}.digita pre{min-height:calc(var(--h)*7);counter-reset:l}.digita pre div{position:relative;min-height:var(--h);counter-increment:l}.digita pre div::before{content:counter(l);position:absolute;left:-52px;width:42px;text-align:center;font:400 14px/var(--h) var(--texto);color:var(--suave)}.digita pre div.on{background:rgba(255,198,43,.5)}.digita pre div.ruim{background:rgba(240,60,90,.25)}
+.digita textarea{position:absolute;inset:0;height:100%;border:0;background:none;color:transparent;caret-color:var(--tinta);resize:none;outline:0;overflow:hidden}.digita:focus-within{box-shadow:inset 0 0 0 3px var(--anil)}
+.teclas,.pecas{display:flex;flex-wrap:wrap;gap:8px;padding:11px 11px 13px;background:var(--madeira);border-top:2px solid var(--linha)}.pecas{padding:8px 12px 12px;max-height:38vh;overflow-y:auto;border-top:3px solid var(--madeira2)}.pecas.pronto{padding-bottom:9px}.pecas>p{width:100%;font-size:14.5px;font-weight:700;color:var(--cafe)}
+.peca{min-height:44px;padding:2px 13px;border-radius:10px;background:var(--papel);border:2px solid var(--peca-b);box-shadow:0 3px 0 var(--madeira2);font:600 16px/1.2 var(--codigo);font-variation-settings:"MONO" 1;color:var(--tinta);transition:transform .1s}.peca:active{transform:translateY(3px);box-shadow:none}.peca.usada{opacity:.3;box-shadow:none;background:none;border-style:dashed}.teclas button{min-width:44px;min-height:42px;padding:0 10px;border-radius:9px;background:var(--papel);border:2px solid var(--peca-b);font:600 16px var(--codigo)}
+.mais{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:6px}
+/* a lousa: o que o print mostrou */
+.lousa{margin-top:16px;border-radius:10px;border:7px solid var(--madeira2);background:#2D4A3C;color:#F6F8EF;padding:8px 13px 11px}.lousa h3{font-size:17px;font-weight:400;color:#C9DCCB}.lousa pre{margin-top:2px;font-size:15.5px;line-height:1.5;font-weight:500;white-space:pre-wrap;overflow-wrap:anywhere}
+/* fim da missão */
+.fim{margin-bottom:18px;padding:9px;border-radius:16px;background:var(--chita-img) 0 0/170px;animation:surge .45s cubic-bezier(.3,1.4,.5,1)}.fim>div{padding:15px 16px 17px;border-radius:9px;background:var(--papel)}.fim h2{font-size:31px;color:var(--rosa)}.fim p{margin-top:6px;text-wrap:pretty}.fim .ganhou{display:flex;gap:10px;align-items:center;margin-top:11px;padding:8px 12px;border-radius:12px;background:var(--folha-c);font-weight:700}.fim .ganhou svg{flex:none;width:40px;height:40px}.fim .acoes{display:flex;flex-wrap:wrap;gap:12px 14px;margin-top:15px;align-items:center}.fim ul{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}.fim li{padding:2px 11px 3px;border-radius:9px;background:var(--sol-c);font:600 15px/1.5 var(--codigo);font-variation-settings:"MONO" 1}
+/* os botões de baixo */
+.pe{position:sticky;bottom:0;z-index:4}.barra{display:flex;gap:9px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));background:var(--papel);border-top:2px solid var(--linha)}.barra .btn{padding-inline:13px;font-size:18.5px}.barra .btn.p{flex:1;font-size:24px;min-height:52px}.barra svg{width:18px;height:18px;fill:currentColor}
+.rodando .palco{position:sticky;top:0}.rodando .linhas li,.rodando .digita pre div{scroll-margin:392px 0 190px}.rodando .pecas,.feita .pecas{display:none}
+/* janelas: folhinha e caderninho */
+dialog{width:min(720px,calc(100% - 20px));max-height:calc(100% - 28px);padding:11px;border:0;border-radius:18px;background:var(--chita-img) 0 0/190px;color:var(--tinta);overflow:hidden}dialog[open]{display:flex}dialog::backdrop{background:rgba(48,20,56,.62)}
+.dentro{flex:1;padding:16px 15px 20px;border-radius:10px;background:var(--papel);overflow-y:auto;overscroll-behavior:contain}.dentro header{display:flex;align-items:center;gap:10px;margin-bottom:12px}.dentro header h2{flex:1;font-size:32px}.x{flex:none;width:44px;height:44px;border-radius:50%;background:var(--linha);display:grid;place-items:center}.x svg{width:20px;height:20px;stroke:currentColor;stroke-width:3;stroke-linecap:round;fill:none}
+.meses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mes{position:relative;display:grid;grid-template-rows:auto 62px 1fr;justify-items:center;text-align:center;border-radius:9px;overflow:hidden;background:var(--papel2);border:2px solid var(--linha);padding-bottom:9px}.mes b{width:100%;padding:4px 0 5px;color:#fff;font:400 17px/1 var(--titulo);letter-spacing:.3px;background:var(--c)}.mes>svg{width:52px;height:52px;align-self:center}.mes span{padding:0 6px;font-size:14px;line-height:1.22;font-weight:700}.mes[aria-current]{border-color:var(--rosa);box-shadow:0 0 0 2px var(--rosa)}
+.mes .carimbo{position:absolute;right:3px;top:29px;width:36px;height:36px;fill:var(--rosa);opacity:.9;rotate:14deg}
+.quintal{display:flex;width:100%;gap:14px;align-items:center;margin-top:11px;padding:10px 14px;border-radius:11px;background:var(--folha-c);text-align:left;font-weight:700}.quintal svg{flex:none;width:48px;height:48px}.quintal strong{display:block;font:900 23px/1.1 var(--titulo)}
+.cola{display:grid;gap:9px}.cola li{padding:10px 13px 11px;border-radius:11px;background:var(--papel2);border:2px solid var(--linha)}.cola h3{font-size:21px;color:var(--rosa)}.cola pre{margin-top:6px;font-size:15px;line-height:1.45;font-weight:600;overflow-x:auto}.cola p{font-size:15.5px}.dentro h3.t{margin:20px 0 9px;font-size:25px}.dl{display:grid;gap:0}.dl div{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr);gap:2px 14px;padding:7px 0;border-bottom:2px solid var(--pauta)}.dl dt{font:600 15px/1.4 var(--codigo);font-variation-settings:"MONO" 1}.dl dd{margin:0;font-size:15.5px;line-height:1.35}
+.passos{counter-reset:p;display:grid;gap:10px}.passos li{counter-increment:p;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px}.passos li::before{content:counter(p);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--sol);color:#4A2A12;font:900 19px/1 var(--titulo)}.passos code{padding:1px 7px;border-radius:6px;background:var(--pauta);font-weight:600;font-size:15px}
+.rodape{margin-top:20px;padding-top:13px;border-top:2px solid var(--linha);font-size:14.5px;color:var(--suave)}
+.exemplos{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.exemplos button{min-height:44px;padding:4px 14px 6px;border-radius:12px;background:var(--folha-c);font:400 17.5px/1.1 var(--titulo);letter-spacing:.2px}
+.aviso{position:fixed;z-index:50;left:12px;right:12px;width:fit-content;margin:auto;bottom:92px;display:flex;gap:14px;align-items:center;max-width:calc(100% - 24px);padding:9px 18px 11px;border-radius:14px;background:#3B2436;color:#FFF6EE;font-weight:700;font-size:15.5px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.aviso.on{opacity:1;visibility:visible}.aviso button{min-height:44px;margin:-6px 0;color:#FFD98A;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:559px){.dl div{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:480px){.meses{grid-template-columns:repeat(4,minmax(0,1fr))}.mes span{font-size:14.5px}}
+@media(min-width:560px) and (max-width:899px){.cena{height:min(46vh,430px)}.miolo{padding:22px 26px 30px}.barra,.pecas{justify-content:center}.pecas>p{text-align:center}.barra .btn.p{flex:0 1 260px}}
+@media(min-width:900px){
+ .jogo{display:grid;grid-template-columns:minmax(0,1fr) clamp(430px,39vw,600px);height:100vh;height:100dvh;min-height:0}.palco{display:flex;flex-direction:column;height:100vh;height:100dvh;position:sticky!important;top:0}.cena{flex:1;height:auto}.inicio .jogo{grid-template-columns:minmax(0,1fr)}.inicio .cena{height:100dvh}
+ .lado{position:relative;display:flex;flex-direction:column;height:100vh;height:100dvh;border-left:16px solid transparent;background:linear-gradient(var(--papel),var(--papel)) padding-box,var(--chita-img) 0 0/190px border-box;box-shadow:-3px 0 0 rgba(120,20,60,.22);z-index:4}.inicio .lado{display:none}.forro{display:none}.caderno{flex:1;overflow-y:auto;overscroll-behavior:contain}.miolo{padding:26px 28px 30px}.barra{padding:13px 28px 16px}.pecas{padding:10px 28px 14px}
+ .rodando .linhas li,.rodando .digita pre div{scroll-margin:120px 0 150px}
+ .fala{font-size:18px;max-width:390px;padding:12px 18px 14px}.mes-b{top:16px;left:16px;width:76px;font-size:30px}.mes-b b{font-size:17px}.cima{top:16px;right:16px;gap:9px}.redondo{width:48px;height:48px}.prateleira,.prateleira.vazia{display:flex;min-height:92px;padding:13px 20px 16px;gap:14px}.inicio .prateleira.vazia{display:none}
+ .capa{align-items:flex-start;text-align:left;padding:clamp(40px,8vh,90px) 6vw 26px}.capa h1{font-size:clamp(110px,13.5vw,196px)}.capa p{font-size:22px}.capa .acoes{justify-items:start}.capa small{font-size:15px}
+}
+@media(max-width:430px){.linhas li,.lac,.digita pre{font-size:15px}.lac{padding:0 7px}.linhas .c{padding-right:4px}}
+@media(max-width:374px){.barra .btn{padding-inline:9px;font-size:17px}.barra .btn.p{font-size:21px}.linhas li,.lac{font-size:14.5px}.lac{min-width:52px;padding:0 6px}}
+</style>
+
+<div class="jogo">
+ <div class="palco">
+  <div class="cena" id="cena" data-tela="inicio">
+   <svg id="c-ceu" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><svg id="c-serra" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><svg id="c-sitio" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><svg id="c-horta" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A fazenda da Leia, uma gata de chapéu de palha e coroa"></svg>
+   <div class="chuva"><i></i></div><div class="escuro"></div><svg id="c-luz" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+   <div id="ar" aria-hidden="true"></div><div class="dia-n" id="diaN" aria-hidden="true"></div>
+   <button type="button" class="mes-b" id="mesB" aria-label="Abrir a folhinha com todas as missões"></button>
+   <div class="cima"><button type="button" class="redondo" id="somB" aria-pressed="false" aria-label="Sons da fazenda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z"/><path class="onda" d="M15.500 9a4.300 4.300 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="mudo" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><button type="button" class="redondo" id="colaB" aria-label="Abrir o caderninho de comandos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500h11.500a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2zM5 17.500a2 2 0 0 1 2-2h11.500M9 8.500h6"/></svg></button></div>
+   <div class="fala" id="fala" aria-live="polite"></div>
+   <div class="capa">
+    <h1 aria-label="Pé de Python"><span aria-hidden="true">P<b class="e">e<svg viewBox="0 0 56 42"><path d="M4 40C2 18 22 2 54 2C52 28 30 44 4 40Z" fill="#8FCB5E"/><path d="M4 40C20 38 44 26 54 2C52 28 30 44 4 40Z" fill="#5FA545"/><path d="M6 38C18 28 30 18 44 10" stroke="#D9F0B5" stroke-width="2.600" fill="none" stroke-linecap="round"/></svg></b> de</span><span aria-hidden="true">Python</span></h1>
+    <p>Aprenda Python do zero cuidando de uma fazenda. A Leia faz tudo o que você pedir, desde que seja em Python.</p>
+    <div class="acoes"><button type="button" class="btn p" id="comecar">Começar</button><button type="button" class="claro" id="irQuintal">Ir direto para o quintal livre</button></div>
+    <small>Desenvolvido por Giovanna Pellegrini Penteado Braga</small>
+   </div>
+  </div>
+  <div class="prateleira" id="prateleira" role="region" aria-label="O que o Python está guardando" tabindex="0"></div>
+ </div>
+ <div class="lado">
+  <main class="caderno" id="caderno"><div class="forro"></div><div class="miolo">
+   <section class="fim" id="fim" tabindex="-1" hidden></section>
+   <header class="cab"><h2 id="titulo"></h2><p id="pedido"></p><ul class="metas" id="metas"></ul><div class="exemplos" id="exemplos" hidden></div></header>
+   <section class="novo" id="novo"></section>
+   <section class="recado" id="recado" role="status" hidden></section>
+   <section class="folha" aria-label="O script">
+    <div class="alto"><span id="arq"></span><div class="troca" id="troca" role="group" aria-label="Jeito de escrever"><button type="button" id="mPecas">Peças</button><button type="button" id="mDigita">Digitar</button></div></div>
+    <ol class="linhas pautas" id="linhas"></ol>
+    <div class="digita pautas" id="digita" hidden><pre id="fundo" aria-hidden="true"></pre><textarea id="texto" aria-label="Script em Python" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div>
+    <div class="teclas" id="teclas" role="group" aria-label="Sinais" hidden></div>
+   </section>
+   <div class="mais"><button type="button" class="liga" id="solucao">Ver solução</button><button type="button" class="liga" id="recomeca">Recomeçar</button><button type="button" class="liga" id="copia">Copiar o script</button></div>
+   <section class="lousa" id="lousa" hidden><h3>Na tela</h3><pre id="saida"></pre></section>
+  </div></main>
+  <div class="pe"><div class="pecas" id="pecas" role="group" aria-label="Peças do script"></div><div class="barra" id="barra"><button type="button" class="btn p" id="rodar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.800v14.400L17 10z"/></svg>Rodar</button><button type="button" class="btn" id="passo">Passo a passo</button><button type="button" class="btn s" id="dica">Dica</button>
+   <button type="button" class="btn p" id="proxima" hidden>Próxima linha</button><button type="button" class="btn" id="resto" hidden>Rodar o resto</button><button type="button" class="btn" id="pular" hidden>Pular para o fim</button><button type="button" class="btn" id="parar" hidden>Parar</button></div></div>
+ </div>
+</div>
+<dialog id="folhinha" aria-labelledby="fT"><div class="dentro"><header><h2 id="fT">Um ano na fazenda</h2><button type="button" class="x" data-fecha aria-label="Fechar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button></header><div class="meses" id="meses"></div><button type="button" class="quintal" id="quintalB"></button>
+ <p class="rodape">Desenvolvido por Giovanna Pellegrini Penteado Braga. <a href="https://giovannapbraga.github.io">Portfólio</a> e <a href="https://www.linkedin.com/in/giovannapellegrinip">LinkedIn</a>. Depois daqui, o próximo passo é a <a href="https://cstech.dev.br/miau/">Miautomação</a>, para automatizar planilhas com Python.</p></div></dialog>
+<dialog id="caderninho" aria-labelledby="cT"><div class="dentro"><header><h2 id="cT">Caderninho</h2><button type="button" class="x" data-fecha aria-label="Fechar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button></header><ul class="cola" id="cola"></ul><h3 class="t">Comandos da fazenda</h3><dl class="dl" id="comandos"></dl>
+ <h3 class="t">No seu computador</h3><ol class="passos"><li><span>Instale o Python em <a href="https://www.python.org/downloads/">python.org</a>. Para conferir, abra o terminal e digite <code>python</code>. No Mac, é <code>python3</code>.</span></li><li><span id="kitT">Termine uma missão e baixe o kit dela: vem o seu script e o arquivo <code>fazenda.py</code>, que ensina os comandos da fazenda ao Python.</span></li><li><span>Extraia tudo numa pasta, abra o terminal dentro dela e digite <code>python</code> e o nome do script, como <code>python missao-02.py</code>.</span></li></ol></div></dialog>
+<div class="aviso" id="aviso" role="status"></div>
+<script type="text/plain" id="fazenda-py">
+"""A fazenda da Leia, para rodar no seu computador.
+
+Deixe este arquivo na mesma pasta do seu script e comece o script com:
+
+    from fazenda import *
+
+Pé de Python, desenvolvido por Giovanna Pellegrini Penteado Braga
+"""
+import random as _random
+import sys as _sys
+import time as _time
+import unicodedata as _unicode
+
+__all__ = [
+    "plantar", "regar", "dormir", "colher", "andar", "voltar", "verde",
+    "chovendo", "descansar", "contar_ovos", "embalar", "placa",
+    "ver_pedido", "cobrar", "pendurar", "servir", "acender", "preparar",
+    "Ops",
+]
+
+PAUSA = 0.35  # segundos entre um passo e outro; coloque 0 para ir direto
+
+_NOITES = {"cenoura": 1, "morango": 1, "alface": 1, "tomate": 2, "milho": 2,
+           "girassol": 2, "abóbora": 3, "melancia": 3}
+_DESENHO = {"cenoura": "🥕", "morango": "🍓", "alface": "🥬", "tomate": "🍅",
+            "milho": "🌽", "girassol": "🌻", "abóbora": "🎃", "melancia": "🍉"}
+_CORES = ["rosa", "amarelo", "azul", "verde", "branco", "roxo", "laranja",
+          "vermelho", "lilás"]
+_COMIDAS = ["pamonha", "canjica", "bolo", "paçoca", "pipoca"]
+
+
+class Ops(Exception):
+    """Alguma coisa não deu certo na roça."""
+
+
+class _Fazenda:
+    def __init__(self, n=6):
+        self.n = n
+        self.lotes = [None] * n   # cada canteiro: planta, dias, precisa, molhado
+        self.pos = 0
+        self.dia = 1
+        self.muda_o_tempo = True
+        self.chuva = None         # o tempo é sorteado quando alguém pergunta
+        self.ovos = _random.choice([8, 9, 10, 13, 15, 16, 17, 19, 20, 22, 23])
+        self.pedido = _random.choices(["milho", "tomate", "abóbora"], k=4)
+        self.noites = {"tomate": _random.randint(2, 4)}
+        self.colhidos, self.bandeiras, self.mesa = [], [], []
+        self.placa, self.fogo, self.caixas, self.cobrado = None, False, 0, None
+        self.descansos = self.regas = 0
+
+
+_f = _Fazenda()
+
+
+def _sem_acento(texto):
+    texto = _unicode.normalize("NFD", texto)
+    return "".join(c for c in texto if not _unicode.combining(c)).lower().strip()
+
+
+def _acha(nomes, x):
+    return next((n for n in nomes if _sem_acento(n) == _sem_acento(x)), None)
+
+
+def _figura(lote):
+    if lote is None:
+        return "🟫"
+    if lote["dias"] >= lote["precisa"]:
+        return _DESENHO[lote["planta"]]
+    return "🌿" if lote["dias"] else "🌱"
+
+
+def _mostra(frase):
+    """Desenha a fileira no terminal, com a Leia em cima do canteiro dela."""
+    print("  " * _f.pos + "🐱")
+    print("".join(map(_figura, _f.lotes)) + "  " + frase, flush=True)
+    _time.sleep(PAUSA)
+
+
+def _aqui(vazio=None):
+    if _f.pos >= _f.n:
+        raise Ops("a fileira acabou: aqui é grama, não canteiro")
+    lote = _f.lotes[_f.pos]
+    if lote is None and vazio:
+        raise Ops(vazio)
+    return lote
+
+
+def _numero(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+def plantar(planta):
+    """Planta no canteiro onde a Leia está."""
+    if not isinstance(planta, str):
+        raise TypeError(f"plantar() espera um texto, não {type(planta).__name__}")
+    lote, nome = _aqui(), _acha(_NOITES, planta)
+    if nome is None:
+        raise Ops(f"não conheço a planta {planta!r}")
+    if lote is not None:
+        raise Ops("já tem uma planta neste canteiro")
+    _f.lotes[_f.pos] = {"planta": nome, "dias": 0,
+                        "precisa": _f.noites.get(nome, _NOITES[nome]),
+                        "molhado": bool(_f.chuva)}
+    _mostra(f"plantei {nome}")
+
+
+def regar():
+    """Molha a planta deste canteiro."""
+    lote = _aqui("não tem nada plantado aqui")
+    if _f.chuva:
+        raise Ops("está chovendo: a terra já está encharcada")
+    lote["molhado"] = True
+    _f.regas += 1
+    _mostra("💧 reguei")
+
+
+def dormir():
+    """Passa uma noite. As plantas regadas crescem."""
+    for lote in _f.lotes:
+        if lote and (lote["molhado"] or _f.chuva) and lote["dias"] < lote["precisa"]:
+            lote["dias"] += 1
+    _f.dia += 1
+    if _f.muda_o_tempo:
+        _f.chuva = None
+    for lote in _f.lotes:
+        if lote:
+            lote["molhado"] = bool(_f.chuva)
+    _mostra(f"🌙 dormi. Começou o dia {_f.dia}")
+
+
+def colher():
+    """Colhe a planta deste canteiro e devolve o nome dela."""
+    lote = _aqui("não tem nada para colher aqui")
+    if lote["dias"] < lote["precisa"]:
+        raise Ops("ainda não está no ponto de colher")
+    _f.lotes[_f.pos] = None
+    _f.colhidos.append(lote["planta"])
+    _mostra(f"colhi {lote['planta']} {_DESENHO[lote['planta']]}")
+    return lote["planta"]
+
+
+def andar():
+    """Vai para o próximo canteiro."""
+    if _f.pos >= _f.n:
+        raise Ops("a fileira acabou: daqui para a frente é cerca")
+    _f.pos += 1
+    _mostra("andei")
+
+
+def voltar():
+    """Volta para o canteiro 0."""
+    _f.pos = 0
+    _mostra("voltei para o começo")
+
+
+def verde():
+    """True enquanto a planta deste canteiro ainda não está no ponto."""
+    lote = _aqui("não tem planta aqui")
+    return lote["dias"] < lote["precisa"]
+
+
+def chovendo():
+    """True se está chovendo hoje."""
+    if _f.chuva is None:
+        _f.chuva = _random.random() < 0.4
+        _mostra("🌧️ está chovendo" if _f.chuva else "☀️ não está chovendo")
+    return _f.chuva
+
+
+def descansar():
+    """A Leia tira um cochilo."""
+    _f.descansos += 1
+    _mostra("😴 cochilei")
+
+
+def contar_ovos():
+    """Conta os ovos do ninho."""
+    _mostra(f"🥚 contei {_f.ovos} ovos")
+    return _f.ovos
+
+
+def embalar(caixas):
+    """Enche caixas de 6 ovos."""
+    if not _numero(caixas):
+        raise TypeError(f"embalar() espera um número, não {type(caixas).__name__}")
+    if isinstance(caixas, float) and not caixas.is_integer():
+        raise Ops(f"{caixas} caixas? caixa não se corta no meio")
+    if caixas < 0:
+        raise Ops("não existe caixa negativa")
+    if caixas * 6 > _f.ovos:
+        raise Ops(f"não tem ovo para encher {caixas} caixas")
+    _f.caixas = int(caixas)
+    _mostra("📦" * _f.caixas + f" embalei {_f.caixas} caixas")
+
+
+def placa(texto):
+    """Escreve na placa da porteira."""
+    _f.placa = str(texto)
+    _mostra(f"🪧 {_f.placa}")
+
+
+def ver_pedido():
+    """Devolve a lista do que a capivara quer comprar."""
+    _mostra("🦫 pedido: " + ", ".join(_f.pedido))
+    return list(_f.pedido)
+
+
+def cobrar(total):
+    """Cobra o total da capivara."""
+    if not _numero(total):
+        raise TypeError(f"cobrar() espera um número, não {type(total).__name__}")
+    _f.cobrado = total
+    _mostra(f"🪙 cobrei {total}")
+
+
+def pendurar(cor):
+    """Pendura uma bandeirinha no varal da festa."""
+    if not isinstance(cor, str):
+        raise TypeError(f"pendurar() espera um texto, não {type(cor).__name__}")
+    certa = _acha(_CORES, cor)
+    if certa is None:
+        raise Ops(f"não tenho bandeirinha da cor {cor!r}")
+    _f.bandeiras.append(certa)
+    _mostra(f"🎏 bandeirinha {certa}")
+
+
+def servir(comida):
+    """Coloca uma comida na mesa da festa."""
+    if not isinstance(comida, str):
+        raise TypeError(f"servir() espera um texto, não {type(comida).__name__}")
+    certa = _acha(_COMIDAS, comida)
+    if certa is None:
+        raise Ops(f"não tenho a receita de {comida!r}")
+    _f.mesa.append(certa)
+    _mostra(f"🍽️ servi {certa}")
+
+
+def acender():
+    """Acende a fogueira."""
+    if _f.chuva:
+        raise Ops("com chuva a fogueira não acende")
+    _f.fogo = True
+    _mostra("🔥 fogueira acesa")
+
+
+def preparar(*plantas):
+    """Deixa os primeiros canteiros com plantas prontas para colher."""
+    for i, planta in enumerate(plantas):
+        nome = _acha(_NOITES, planta) if isinstance(planta, str) else None
+        if nome is None:
+            raise Ops(f"não conheço a planta {planta!r}")
+        if i >= _f.n:
+            raise Ops(f"só cabem {_f.n} plantas")
+        noites = _NOITES[nome]
+        _f.lotes[i] = {"planta": nome, "dias": noites, "precisa": noites,
+                       "molhado": False}
+    _mostra("canteiros prontos")
+
+
+try:  # em terminal antigo, um emoji que não existe vira ? em vez de dar erro
+    _sys.stdout.reconfigure(errors="replace")
+except AttributeError:
+    pass
+</script>
+<script src="fazenda.js?v=9a4f1ef5"></script>
+</body>
+</html>
