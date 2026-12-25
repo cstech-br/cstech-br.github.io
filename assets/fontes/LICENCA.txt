@@ -1,0 +1,6 @@
+Fontes usadas no site, todas com a licença SIL Open Font License 1.1 (https://openfontlicense.org).
+
+Inter: Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+Sora: Copyright 2019 The Sora Project Authors (https://github.com/sora-xor/sora-font)
+Klee One: Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)
+Zen Maru Gothic: Copyright 2021 The Zen Maru Gothic Authors (https://github.com/googlefonts/zen-marugothic)
