@@ -36,7 +36,7 @@ function decidir(v){
 function aviso(de){
   if(!barra){
     barra=d.createElement('div');barra.className='ck';barra.setAttribute('role','region');barra.setAttribute('aria-label','Aviso de cookies');
-    barra.innerHTML='<p>Usamos cookies do Google Analytics só para contar as visitas e melhorar o site, nunca para anúncios. Dá para mudar depois em <b>Preferências de cookies</b>, no rodapé.</p><div class="ck-b"><button type="button" data-v="n">Recusar</button><button type="button" data-v="y">Aceitar</button></div>';
+    barra.innerHTML='<p>Usamos cookies do Google Analytics só para contar as visitas e melhorar o site, nunca para anúncios. Dá para mudar depois em <b>Preferências de cookies</b>, no rodapé. <a href="/privacidade/#cookies">Saiba mais</a></p><div class="ck-b"><button type="button" data-v="n">Recusar</button><button type="button" data-v="y">Aceitar</button></div>';
     barra.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(b)decidir(b.getAttribute('data-v'))});
     d.body.insertBefore(barra,d.body.firstChild);
   }
