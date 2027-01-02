@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<!-- Desenvolvido por Giovanna Pellegrini Penteado Braga -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.supabase.co; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script defer src="../assets/moldura.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS Desk | Pedido, prazo e cobrança no mesmo lugar</title>
+<meta name="description" content="CS Desk, da CS Tech: cadastro único de clientes, quadro de pedidos com prazo por etapa e lembretes de cobrança prontos para o WhatsApp. Implantação grátis para as empresas piloto.">
+<meta name="theme-color" content="#08172E">
+<link rel="canonical" href="https://cstech.dev.br/desk/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CS Desk | Pedido, prazo e cobrança no mesmo lugar">
+<meta property="og:description" content="Cadastro de clientes, quadro de pedidos e lembretes de cobrança pelo WhatsApp, no navegador. Implantação grátis para as empresas piloto.">
+<meta property="og:url" content="https://cstech.dev.br/desk/">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2308172E'/%3E%3Cg transform='translate(10 12) scale(.82)'%3E%3Cpath d='M38 12L24 12L12 24L12 76L24 88L76 88L88 76L88 62L76 50L67 50L55 38L55 24L67 12L88 12' fill='none' stroke='white' stroke-width='10'/%3E%3Ccircle cx='38' cy='12' r='7.5' fill='%232D8CFF'/%3E%3Ccircle cx='88' cy='12' r='7.5' fill='%232D8CFF'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fontes/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fontes/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="desk.css">
+<script defer src="../assets/metricas.js"></script>
+<script defer src="desk.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="wrap barra">
+    <a class="brand" href="../" aria-label="CS Tech, página inicial"><svg viewBox="3 0 95 95" aria-hidden="true"><path d="M38 12L24 12L12 24L12 76L24 88L76 88L88 76L88 62L76 50L67 50L55 38L55 24L67 12L88 12" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="38" cy="12" r="7.5" fill="#08172E"/><circle cx="88" cy="12" r="7.5" fill="#08172E"/></svg>CS TECH<span class="prod">CS Desk</span></a>
+    <nav class="topo-links" aria-label="Atalhos">
+      <a class="lnk some" href="demo/" data-demo>Ver a demonstração</a>
+      <a class="lnk borda" href="#piloto">Ser piloto</a>
+    </nav>
+  </div>
+  <div class="wrap abre" id="conteudo">
+    <div>
+      <h1>Pedido, prazo e cobrança no mesmo lugar.</h1>
+      <p class="lead">O CS Desk junta o cadastro dos clientes, o quadro dos pedidos e os lembretes de cobrança pelo WhatsApp. Abre no navegador do celular e do computador, sem instalar nada.</p>
+      <div class="ctas"><a class="pill" href="#piloto">Quero ser empresa piloto</a><a class="sub-link" href="demo/" data-demo>Ver a demonstração</a></div>
+      <p class="oferta"><b>Implantação grátis</b> para as primeiras empresas piloto, em troca da sua opinião sobre o uso.</p>
+    </div>
+    <figure class="mini" aria-label="Como fica o quadro do CS Desk em cada ramo, com dados fictícios" style="margin:0">
+      <div class="mini-topo"><svg viewBox="3 0 95 95" aria-hidden="true"><path d="M38 12L24 12L12 24L12 76L24 88L76 88L88 76L88 62L76 50L67 50L55 38L55 24L67 12L88 12" fill="none" stroke="#fff" stroke-width="10"/><circle cx="38" cy="12" r="7.5" fill="#2D8CFF"/><circle cx="88" cy="12" r="7.5" fill="#2D8CFF"/></svg><b>CS Desk</b><span data-empresa>Padaria Forno Bom</span><span class="ficticio">dados fictícios</span></div>
+      <div class="ramos" role="tablist" aria-label="Escolha um ramo">
+        <button type="button" role="tab" aria-selected="true" data-ramo="padaria">Padaria</button>
+        <button type="button" role="tab" aria-selected="false" data-ramo="mercado">Mercearia</button>
+        <button type="button" role="tab" aria-selected="false" data-ramo="material">Material de construção</button>
+        <button type="button" role="tab" aria-selected="false" data-ramo="servicos">Serviços</button>
+        <button type="button" role="tab" aria-selected="false" data-ramo="triagem">Triagem</button>
+      </div>
+      <div class="mini-quadro" role="tabpanel" aria-live="polite" data-quadro></div>
+      <p class="mini-regua" data-regua><b>Régua de hoje</b><span>3 lembretes prontos para o WhatsApp</span></p>
+    </figure>
+  </div>
+</header>
+
+<main>
+  <section class="secao" aria-labelledby="t-muda">
+    <div class="wrap">
+      <div class="cab-secao">
+        <h2 id="t-muda">Do caderno, do WhatsApp e da planilha para uma tela só</h2>
+        <p>Feito para o comércio e os serviços do dia a dia: quem anota encomenda no caderno, cobra fiado de cabeça e perde pedido no meio da conversa.</p>
+      </div>
+      <div class="mudancas">
+        <article class="mudanca">
+          <div>
+            <span class="antes">Cliente anotado em três lugares</span>
+            <h3>Cada cliente cadastrado uma vez</h3>
+            <p>Nome, WhatsApp, e-mail, documento, etiquetas e observações num cadastro só, que o quadro e as cobranças usam. Dá para trazer a planilha que você já tem.</p>
+          </div>
+          <div class="peca" aria-hidden="true">
+            <div class="linha"><span><b>Maria Souza</b><small>(12) 90000-0101</small></span><span class="etq">cliente fiel</span><span><small>Em aberto</small><b>R$ 180,00</b></span></div>
+            <div class="linha"><span><b>Moinho Dourado Farinhas</b><small>(12) 3000-0201</small></span><span class="etq azul">Fornecedor</span><span><small>Em aberto</small><b>Nada</b></span></div>
+          </div>
+        </article>
+        <article class="mudanca">
+          <div>
+            <span class="antes">Pedido esquecido na conversa</span>
+            <h3>Nenhum pedido parado sem ninguém ver</h3>
+            <p>Cada pedido ou atendimento vira um cartão, com responsável e prazo em cada etapa. Passou do prazo, o cartão fica vermelho e aparece no painel.</p>
+          </div>
+          <div class="peca" aria-hidden="true">
+            <div class="mini-cartao"><b>Kit festa 50 pessoas</b><span>Fernanda Alves, retirada 04/01</span><div class="pav crit"><i style="width:100%"></i></div><span class="st crit">Parado há 3 h, prazo de 2 h</span></div>
+            <div class="mini-cartao"><b>Bolo de casamento 3 andares</b><span>Juliana Castro, retirada 06/01</span><div class="pav aten"><i style="width:82%"></i></div><span class="st aten">20 h de 24 h</span></div>
+          </div>
+        </article>
+        <article class="mudanca">
+          <div>
+            <span class="antes">Cobrança só quando dá tempo</span>
+            <h3>O lembrete sai na hora certa</h3>
+            <p>A régua separa quem vence em 3 dias, quem vence hoje e quem atrasou. Um toque abre o WhatsApp com a mensagem pronta, e você confere antes de enviar.</p>
+          </div>
+          <div class="peca" aria-hidden="true">
+            <div class="passos"><span class="etq azul">3 dias antes</span><span class="etq aten">No dia</span><span class="etq crit">1 dia depois</span><span class="etq crit">7 dias depois</span></div>
+            <p class="bolha">Olá, Ricardo! Hoje vence o pagamento de R$ 160,00 com a Padaria Forno Bom. Se já pagou, pode desconsiderar esta mensagem.</p>
+            <span class="botaozap">Abrir no WhatsApp</span>
+          </div>
+        </article>
+        <article class="mudanca">
+          <div>
+            <span class="antes">Sem saber o que está parado</span>
+            <h3>O dia da empresa numa tela</h3>
+            <p>Quanto há para receber, o que venceu, o que vence na semana e quantos pedidos estão parados em cada etapa.</p>
+          </div>
+          <div class="peca" aria-hidden="true">
+            <div class="kpis"><div class="kpi"><span>Em aberto</span><b>R$ 2.430</b></div><div class="kpi crit"><span>Vencido</span><b>R$ 695</b></div><div class="kpi"><span>Próximos 7 dias</span><b>R$ 1.650</b></div></div>
+            <div class="trilhos"><div><span>Pedido recebido</span><i style="--q:66%;--q0:33%;--p:33%"></i><em>2</em></div><div><span>Em produção</span><i style="--q:100%"></i><em>3</em></div><div><span>Pronto p/ retirada</span><i style="--q:66%;--q0:33%;--p:33%"></i><em>2</em></div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao branca" aria-labelledby="t-ramos">
+    <div class="wrap">
+      <div class="cab-secao">
+        <h2 id="t-ramos">Pronto para o seu ramo</h2>
+        <p>No primeiro acesso, você escolhe o modelo do seu ramo. As etapas, os campos e as mensagens já vêm prontos, e dá para mudar tudo depois.</p>
+      </div>
+      <div class="lista-ramos">
+        <div class="ramo"><div><h3>Padaria e confeitaria</h3><p>Encomendas, kits festa e retirada</p></div><ol class="passos" aria-label="Etapas"><li><span>Pedido recebido</span></li><li><span>Em produção</span></li><li><span>Pronto p/ retirada</span></li><li><span>Pago/Entregue</span></li></ol></div>
+        <div class="ramo"><div><h3>Mercado e mercearia</h3><p>Fiado controlado, cestas e entregas</p></div><ol class="passos" aria-label="Etapas"><li><span>Pedido</span></li><li><span>Separando</span></li><li><span>Saiu p/ entrega</span></li><li><span>Acerto/Cobrança</span></li><li><span>Concluído</span></li></ol></div>
+        <div class="ramo"><div><h3>Loja e material de construção</h3><p>Orçamentos abertos e crediário</p></div><ol class="passos" aria-label="Etapas"><li><span>Orçamento</span></li><li><span>Aguardando cliente</span></li><li><span>Separado/Entrega</span></li><li><span>Parcelas</span></li><li><span>Concluído</span></li></ol></div>
+        <div class="ramo"><div><h3>Prestadores, clínicas e serviços</h3><p>Briefing, aprovação e mensalidade</p></div><ol class="passos" aria-label="Etapas"><li><span>Novo contato</span></li><li><span>Proposta/Agenda</span></li><li><span>Execução</span></li><li><span>Faturamento</span></li><li><span>Concluído</span></li></ol></div>
+        <div class="ramo"><div><h3>Prefeituras e hospitais</h3><p>Triagem de chamados internos e conferência</p></div><ol class="passos" aria-label="Etapas"><li><span>Aberto</span></li><li><span>Em análise</span></li><li><span>Em execução</span></li><li><span>Validado</span></li><li><span>Encerrado</span></li></ol></div>
+      </div>
+      <p class="ramos-nota">Seu ramo não está na lista? O modelo padrão serve para qualquer negócio: Novo, Em andamento, Aguardando retorno, Cobrança e Concluído.</p>
+    </div>
+  </section>
+
+  <section class="secao escura" aria-labelledby="t-dados">
+    <div class="wrap">
+      <div class="cab-secao">
+        <h2 id="t-dados">Os dados da sua empresa ficam só com ela</h2>
+        <p>Clientes, valores e conversas são coisa séria. Por isso a segurança está no banco de dados, não só na tela.</p>
+      </div>
+      <ul class="garantias">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2"/><path d="M12 11v4"/></svg><div><b>Cada empresa separada</b><span>Uma empresa nunca vê os dados de outra. A regra fica no banco, então vale mesmo para quem tentar burlar a tela.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a4 4 0 100-8 4 4 0 000 8z"/><path d="M2 21a7 7 0 0114 0"/><path d="M17 11l2 2 4-4"/></svg><div><b>Três níveis de acesso</b><span>Administrador, operador e só leitura. O operador atualiza pedidos e cobranças, mas não apaga nada.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 103-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg><div><b>Histórico que ninguém apaga</b><span>Quem mudou a etapa, o valor ou o vencimento, e quando. Fica registrado em cada cartão e em cada cobrança.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v18H7z"/><path d="M11 18h2"/><path d="M10 8h4v4h-4z"/></svg><div><b>Verificação em duas etapas</b><span>Se quiser, a entrada pede também um código do aplicativo de códigos do celular.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg><div><b>Seus dados, quando quiser</b><span>Baixe tudo num arquivo a qualquer momento. Se um cliente pedir, os dados dele são apagados, como manda a LGPD.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg><div><b>Você envia, você confere</b><span>O CS Desk prepara a mensagem e abre o WhatsApp. Nada sai no seu nome sem você ver.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao" id="piloto" aria-labelledby="t-piloto">
+    <div class="wrap piloto">
+      <div>
+        <div class="cab-secao">
+          <h2 id="t-piloto">Seja uma empresa piloto</h2>
+          <p>Estamos escolhendo as primeiras empresas para usar o CS Desk na rotina de verdade. Para elas, a implantação é grátis.</p>
+        </div>
+        <ol class="etapas-piloto">
+          <li><div><b>Você manda o formulário</b><span>Leva um minuto. Conte o ramo e o que mais toma o seu tempo.</span></div></li>
+          <li><div><b>A gente chama no WhatsApp</b><span>Para entender a sua rotina e marcar a implantação.</span></div></li>
+          <li><div><b>Implantação junto com você</b><span>Em uns 15 minutos: o modelo do seu ramo, a equipe e a sua planilha de clientes dentro do sistema.</span></div></li>
+          <li><div><b>Duas semanas de uso</b><span>Você usa no dia a dia e conta, toda semana, o que ajudou e o que faltou.</span></div></li>
+        </ol>
+        <div class="planos">
+          <h3>Depois do piloto</h3>
+          <dl>
+            <div><dt>Essencial</dt><dd>Até 2 pessoas. Cadastro, quadro, lembretes pelo WhatsApp e painel do dia.</dd></div>
+            <div><dt>Operação</dt><dd>Até 6 pessoas. Campos próprios, relatórios e exportação.</dd></div>
+            <div><dt>Sob medida</dt><dd>Regras exclusivas e integração com outros sistemas, feitas pela CS Tech.</dd></div>
+          </dl>
+          <p>Os valores são apresentados antes do fim do piloto. Continuar é escolha sua, e os seus dados saem com você.</p>
+        </div>
+      </div>
+      <div class="formulario" data-caixa-form>
+        <h3>Quero participar do piloto</h3>
+        <p>Os campos marcados como opcionais podem ficar em branco.</p>
+        <form class="form" id="form-piloto" novalidate>
+          <div class="duas">
+            <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="120" required></div>
+            <div class="campo"><label for="f-empresa">Nome da empresa</label><input id="f-empresa" name="empresa" type="text" autocomplete="organization" maxlength="120" required></div>
+          </div>
+          <div class="duas">
+            <div class="campo"><label for="f-zap">WhatsApp</label><input id="f-zap" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(12) 99999-0000" maxlength="20" required></div>
+            <div class="campo"><label for="f-email">E-mail <small>(opcional)</small></label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="160"></div>
+          </div>
+          <div class="duas">
+            <div class="campo"><label for="f-ramo">Ramo</label><select id="f-ramo" name="segmento" required><option value="">Escolha</option><option>Padaria ou confeitaria</option><option>Mercado ou mercearia</option><option>Loja ou material de construção</option><option>Prestador de serviço ou clínica</option><option>Prefeitura ou hospital</option><option>Outro</option></select></div>
+            <div class="campo"><label for="f-cidade">Cidade <small>(opcional)</small></label><input id="f-cidade" name="cidade" type="text" autocomplete="address-level2" maxlength="80"></div>
+          </div>
+          <div class="campo"><label for="f-dor">O que mais toma o seu tempo hoje? <small>(opcional)</small></label><textarea id="f-dor" name="dor" maxlength="600" rows="3" placeholder="Ex.: fiado anotado no caderno, encomenda esquecida no WhatsApp"></textarea></div>
+          <div class="isca" aria-hidden="true"><label for="f-site">Não preencha</label><input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
+          <label class="aceite"><input type="checkbox" name="consentimento" id="f-aceite" required><span>Aceito que a CS Tech use estes dados para falar comigo sobre o piloto do CS Desk, como explica a <a href="../privacidade/#dados">Política de Privacidade</a>.</span></label>
+          <p class="msg-form" role="alert" data-msg></p>
+          <button type="submit" class="pill">Quero participar do piloto</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao branca" aria-labelledby="t-perguntas">
+    <div class="wrap">
+      <div class="cab-secao"><h2 id="t-perguntas">Perguntas</h2></div>
+      <div class="perguntas">
+        <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O CS Desk abre no navegador do celular e do computador. No celular, dá para colocar um atalho na tela inicial e abrir como um aplicativo.</p></details>
+        <details><summary>O CS Desk manda mensagem no WhatsApp sozinho?</summary><p>Não. Ele separa quem precisa receber o lembrete do dia e deixa a mensagem pronta. Um toque abre o WhatsApp no número do cliente, e você confere antes de enviar.</p></details>
+        <details><summary>Dá para usar a planilha que eu já tenho?</summary><p>Dá. Salve a planilha de clientes em CSV, pelo Excel ou pelo Google Planilhas, e importe. No piloto, a gente faz isso junto com você.</p></details>
+        <details><summary>Emite nota fiscal ou controla estoque?</summary><p>Não. O CS Desk cuida de clientes, pedidos, prazos e cobranças. Nota fiscal e estoque com várias filiais não fazem parte desta versão. Se a sua empresa precisa disso, a CS Tech faz sob medida.</p></details>
+        <details><summary>E depois do piloto?</summary><p>Antes de o piloto acabar, apresentamos os planos e os valores. Se não quiser continuar, você baixa todos os seus dados num arquivo.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="CS Tech, página inicial"><svg viewBox="3 0 95 95" aria-hidden="true"><path d="M38 12L24 12L12 24L12 76L24 88L76 88L88 76L88 62L76 50L67 50L55 38L55 24L67 12L88 12" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="38" cy="12" r="7.5" fill="#08172E"/><circle cx="88" cy="12" r="7.5" fill="#08172E"/></svg>CS TECH</a>
+    <nav aria-label="Rodapé">
+      <a href="../">Início</a>
+      <a href="termos/">Termos do CS Desk</a>
+      <a href="../privacidade/">Privacidade</a>
+      <button type="button" data-ck hidden>Preferências de cookies</button>
+    </nav>
+    <small>© 2027 CS Tech Desenvolvimento de Software Customizável LTDA · <a href="mailto:contato@cstech.dev.br">contato@cstech.dev.br</a></small>
+  </div>
+</footer>
+</body>
+</html>
