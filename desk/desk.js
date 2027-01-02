@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   // Inscrições do piloto: vão para a tabela leads_piloto do Supabase do CS Desk.
-  // Preencha com o endereço do projeto (termina em .supabase.co) e a chave pública anon.
+  // Preencha com o endereço do projeto (termina em .supabase.co) e a chave pública (publishable ou anon).
   // A chave pública só consegue gravar inscrições: ninguém consegue ler a lista por ela.
   var SUPABASE = { url: '', chave: '' }; // ex.: url: 'https://abcdefgh.supabase.co'
   var WHATS = '5512920166820';
@@ -127,7 +127,9 @@
     }
     botao.disabled = true; botao.textContent = 'Enviando';
     var corpo = { nome: x.nome, empresa: x.empresa, whatsapp: x.whatsapp, email: x.email || null, segmento: x.segmento, cidade: x.cidade || null, dor: x.dor || null, consentimento: true, origem: x.origem, site: x.site };
-    fetch(SUPABASE.url.replace(/\/$/, '') + '/rest/v1/leads_piloto', { method: 'POST', headers: { apikey: SUPABASE.chave, Authorization: 'Bearer ' + SUPABASE.chave, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(corpo) })
+    var cab = { apikey: SUPABASE.chave, 'Content-Type': 'application/json', Prefer: 'return=minimal' };
+    if (!/^sb_/.test(SUPABASE.chave)) cab.Authorization = 'Bearer ' + SUPABASE.chave; // chave antiga (anon) também vai aqui; a nova (sb_publishable_) vai só no apikey
+    fetch(SUPABASE.url.replace(/\/$/, '') + '/rest/v1/leads_piloto', { method: 'POST', headers: cab, body: JSON.stringify(corpo) })
       .then(function (r) {
         if (r.ok) { medir('generate_lead', { segmento: x.segmento, canal: 'formulario' }); return pronto(x, false); }
         return r.json().catch(function () { return {}; }).then(function (j) {
