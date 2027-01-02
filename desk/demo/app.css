@@ -31,6 +31,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .marca{display:flex;align-items:center;gap:10px;padding:4px 8px 2px;color:#fff;text-decoration:none;--logo-furo:var(--marinho)}
 .marca b{font:700 18px/1 Sora,Inter,sans-serif;letter-spacing:-.01em}
 .marca .logo{color:#fff}
+.marca.clara{color:var(--marinho);--logo-furo:var(--papel)}.marca.clara .logo{color:var(--marinho)}.marca.clara b{color:var(--marinho)}
 .empresa-nome{padding:0 8px 14px;margin-bottom:6px;border-bottom:1px solid rgba(174,184,198,.18);color:var(--prata);font-size:13.5px;line-height:1.35}
 .nav{display:flex;flex-direction:column;gap:2px}
 .nav a{position:relative;display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:var(--raio-p);color:#D5DCE7;text-decoration:none;font-weight:500}

@@ -86,7 +86,7 @@ function escolherRamo() {
   document.title = 'Demonstração | CS Desk';
   const ramos = MODELOS.filter((x) => x.chave !== 'geral').concat(MODELOS.filter((x) => x.chave === 'geral'));
   limpar(raiz).append(h('div', { class: 'escolha-ramo' },
-    h('a', { class: 'marca', href: CONFIG.site, css: { color: 'var(--marinho)', '--logo-furo': '#F3F5F9' } }, logo(30), h('b', { text: 'CS Desk', css: { color: 'var(--marinho)' } })),
+    h('a', { class: 'marca clara', href: CONFIG.site }, logo(30), h('b', { text: 'CS Desk' })),
     h('h1', { text: 'Veja o CS Desk com o seu ramo', css: { 'margin-top': '28px', 'font-size': 'clamp(26px,4vw,36px)' } }),
     h('p', { class: 'sub', text: 'Escolha um ramo e abra um sistema de demonstração com pedidos, clientes e cobranças fictícios. Pode mexer à vontade: nada sai do seu navegador.', css: { 'margin-top': '10px', color: 'var(--tinta2)', 'max-width': '62ch' } }),
     h('div', { class: 'grade-ramos' }, ramos.map((r) => h('button', { type: 'button', class: 'ramo', on: { click: () => { ctx.api.recomecar(r.chave); abrirSistema(); } } },
