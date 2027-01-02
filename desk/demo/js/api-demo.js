@@ -1,7 +1,7 @@
 // CS Desk: modo demonstração. Dados fictícios, guardados só neste navegador.
 // Desenvolvido por Giovanna Pellegrini Penteado Braga
 import { MODELOS, REGUA_PADRAO, gatilhoDe } from './modelos.js';
-import { hoje, diasEntre, somaDias, novoId, brl, dataCurta } from './util.js';
+import { hoje, diasEntre, somaDias, novoId, brl, dataCurta, aviso } from './util.js';
 
 const CHAVE = 'csdesk-demo-v1';
 const H = 36e5;
@@ -162,7 +162,7 @@ function auditar(entidade, antes, depois) {
   const reg = { id: novoId(), entidade, entidade_id: (depois || antes).id, acao: !antes ? 'INSERT' : !depois ? 'DELETE' : 'UPDATE', usuario_id: EU, dados_antes: antes ? clone(antes) : null, dados_depois: depois ? clone(depois) : null, created_at: new Date().toISOString() };
   db.audit.push(reg);
 }
-const exigir = () => { if (!db) throw new Error('Escolha um ramo para começar a demonstração.'); };
+const exigir = () => { if (!db) throw aviso('Escolha um ramo para começar a demonstração.'); };
 const espera = (x) => new Promise((r) => setTimeout(() => r(clone(x)), 60));
 
 export const api = {
@@ -182,7 +182,7 @@ export const api = {
     const campos = ['contato_id', 'etapa_id', 'responsavel_id', 'titulo', 'descricao', 'valor_previsto', 'data_limite', 'campos_custom', 'posicao'];
     const agora = new Date().toISOString();
     if (dados.id) {
-      const it = db.itens.find((x) => x.id === dados.id); if (!it) throw new Error('Cartão não encontrado.');
+      const it = db.itens.find((x) => x.id === dados.id); if (!it) throw aviso('Cartão não encontrado.');
       const antes = clone(it);
       for (const k of campos) if (k in dados) it[k] = dados[k];
       if (antes.etapa_id !== it.etapa_id) this._mudouEtapa(it, antes);
@@ -241,7 +241,7 @@ export const api = {
       c.updated_at = agora; auditar('cobrancas', antes, c); gravar(); return clone(c);
     }
     const c = { id: novoId(), item_id: null, contato_id: null, descricao: null, status: 'ABERTO', pago_em: null, forma_pagamento: null, ...Object.fromEntries(campos.filter((k) => k in dados).map((k) => [k, dados[k]])), created_at: agora, updated_at: agora };
-    if (!(c.valor > 0)) throw new Error('Informe um valor maior que zero.');
+    if (!(c.valor > 0)) throw aviso('Informe um valor maior que zero.');
     db.cobrancas.push(c); auditar('cobrancas', null, c); gravar(); return clone(c);
   },
   async apagarCobranca(id) { exigir(); const c = db.cobrancas.find((x) => x.id === id); db.cobrancas = db.cobrancas.filter((x) => x.id !== id); db.lembretes = db.lembretes.filter((l) => l.cobranca_id !== id); if (c) auditar('cobrancas', c, null); gravar(); },
@@ -281,11 +281,11 @@ export const api = {
   async salvarUsuario(id, dados) {
     exigir(); const u = db.usuarios.find((x) => x.id === id);
     const admins = db.usuarios.filter((x) => x.papel === 'ADMIN' && x.ativo && x.id !== id);
-    if (u.papel === 'ADMIN' && ((dados.papel && dados.papel !== 'ADMIN') || dados.ativo === false) && !admins.length) throw new Error('A empresa precisa de pelo menos um administrador.');
+    if (u.papel === 'ADMIN' && ((dados.papel && dados.papel !== 'ADMIN') || dados.ativo === false) && !admins.length) throw aviso('A empresa precisa de pelo menos um administrador.');
     Object.assign(u, dados); gravar();
   },
   async convites() { exigir(); return espera(db.convites.filter((c) => !c.aceito_em)); },
-  async convidar() { throw new Error('Na demonstração não dá para convidar. Na versão de verdade, a pessoa recebe um link para entrar.'); },
+  async convidar() { throw aviso('Na demonstração não dá para convidar. Na versão de verdade, a pessoa recebe um link para entrar.'); },
   async cancelarConvite(id) { exigir(); db.convites = db.convites.filter((c) => c.id !== id); gravar(); },
   async salvarEmpresa(dados) { exigir(); Object.assign(db.empresa, dados); gravar(); return clone(db.empresa); },
   async salvarEtapa(dados) {
@@ -294,7 +294,7 @@ export const api = {
     if (dados.id) { const e = db.etapas.find((x) => x.id === dados.id); for (const k of campos) if (k in dados) e[k] = dados[k]; gravar(); return clone(e); }
     const e = { id: novoId(), cor: '#2249D6', tipo: 'normal', sla_horas: null, ordem: db.etapas.length, ...dados }; db.etapas.push(e); gravar(); return clone(e);
   },
-  async apagarEtapa(id) { exigir(); if (db.itens.some((i) => i.etapa_id === id)) throw new Error('Essa etapa ainda tem cartões. Mova os cartões para outra etapa antes de apagar.'); db.etapas = db.etapas.filter((e) => e.id !== id); gravar(); },
+  async apagarEtapa(id) { exigir(); if (db.itens.some((i) => i.etapa_id === id)) throw aviso('Essa etapa ainda tem cartões. Mova os cartões para outra etapa antes de apagar.'); db.etapas = db.etapas.filter((e) => e.id !== id); gravar(); },
   async exportar() {
     exigir();
     return { gerado_em: new Date().toISOString(), demonstracao: true, empresa: db.empresa, usuarios: db.usuarios, contatos: db.contatos, etapas: db.etapas, itens: db.itens, cobrancas: db.cobrancas, lembretes: db.lembretes, mensagens: db.mensagens };

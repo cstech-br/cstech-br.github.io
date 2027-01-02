@@ -181,10 +181,14 @@ export function avisar(texto, tipo = 'ok', acao) {
   caixa.append(el);
   setTimeout(sai, acao ? 7000 : 4200);
 }
+// erro com texto nosso, para mostrar como está
+export function aviso(texto) { const e = new Error(texto); e.nosso = true; return e; }
 export function erroAmigavel(e) {
+  if (e && e.nosso) return e.message;
   const m = String(e?.message || e || '');
   if (/failed to fetch|networkerror|load failed/i.test(m)) return 'Sem conexão. Confira a internet e tente de novo.';
   if (/row-level security|permission denied|42501/i.test(m)) return 'Seu acesso não permite essa ação. Fale com o administrador da empresa.';
+  if (e?.code === 'P0001' || e?.code === '42501') return m; // mensagens escritas no banco (supabase/cs_desk.sql)
   if (/foreign key|23503/i.test(m)) return 'Esse registro está ligado a outros. Mova ou apague os itens ligados primeiro.';
   if (/duplicate key|23505/i.test(m)) return 'Já existe um registro igual.';
   if (/JWT expired|invalid jwt|refresh token/i.test(m)) return 'Sua sessão expirou. Entre de novo.';

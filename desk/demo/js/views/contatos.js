@@ -1,6 +1,6 @@
 // CS Desk: cadastro único de clientes e fornecedores
 // Desenvolvido por Giovanna Pellegrini Penteado Braga
-import { h, limpar, icone, brl, dataCurta, hoje, normalizar, soDigitos, formatarTel, abrirFolha, confirmar, campo, selecao, avisar, linkWhats, primeiroNome, lerCSV, gerarCSV, baixar, vazio } from '../util.js';
+import { h, limpar, icone, brl, dataCurta, hoje, normalizar, soDigitos, formatarTel, abrirFolha, confirmar, campo, selecao, avisar, linkWhats, primeiroNome, lerCSV, gerarCSV, baixar, vazio, aviso } from '../util.js';
 import { secao, historico } from './comum.js';
 
 let filtro = { texto: '', tipo: 'todos', tag: '' };
@@ -90,11 +90,11 @@ export async function abrirContato(ctx, c, aoSalvar) {
   }
   const ler = () => {
     const nome = f.nome.value.trim();
-    if (!nome) { f.nome.setAttribute('aria-invalid', 'true'); f.nome.focus(); throw new Error('Informe o nome do contato.'); }
+    if (!nome) { f.nome.setAttribute('aria-invalid', 'true'); f.nome.focus(); throw aviso('Informe o nome do contato.'); }
     const tel = soDigitos(f.tel.value);
-    if (tel && (tel.length < 10 || tel.length > 13)) { f.tel.setAttribute('aria-invalid', 'true'); f.tel.focus(); throw new Error('Confira o WhatsApp: use o DDD e o número, como (12) 99999-0000.'); }
+    if (tel && (tel.length < 10 || tel.length > 13)) { f.tel.setAttribute('aria-invalid', 'true'); f.tel.focus(); throw aviso('Confira o WhatsApp: use o DDD e o número, como (12) 99999-0000.'); }
     const email = f.email.value.trim().toLowerCase();
-    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { f.email.setAttribute('aria-invalid', 'true'); f.email.focus(); throw new Error('Confira o e-mail.'); }
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { f.email.setAttribute('aria-invalid', 'true'); f.email.focus(); throw aviso('Confira o e-mail.'); }
     return { tipo, nome, telefone_whatsapp: tel ? formatarTel(tel) : null, email: email || null, documento: f.doc.value.trim() || null, tags: [...new Set(f.tags.value.split(',').map((t) => t.trim()).filter(Boolean))], observacoes: f.obs.value.trim() || null };
   };
   const salvar = h('button', { type: 'button', class: 'btn primario', text: c ? 'Salvar' : 'Cadastrar', on: { click: async () => {

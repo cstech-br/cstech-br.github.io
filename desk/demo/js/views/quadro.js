@@ -1,6 +1,6 @@
 // CS Desk: quadro de pedidos e atendimentos
 // Desenvolvido por Giovanna Pellegrini Penteado Braga
-import { h, limpar, icone, brl, dataCurta, hoje, lerValor, valorParaCampo, normalizar, abrirFolha, confirmar, campo, selecao, avisar, linkWhats, duracao, haQuanto } from '../util.js';
+import { h, limpar, icone, brl, dataCurta, hoje, lerValor, valorParaCampo, normalizar, abrirFolha, confirmar, campo, selecao, avisar, linkWhats, duracao, haQuanto, aviso } from '../util.js';
 import { pavio, situacaoPrazo, avatar, historico, secao, opcoesContato } from './comum.js';
 
 let filtro = { texto: '', resp: 'todos', parados: false };
@@ -249,9 +249,9 @@ function formulario(ctx, item, etapaPadrao, etapas, contatos) {
     campo('Anotações', f.descricao));
   const ler = () => {
     const titulo = f.titulo.value.trim();
-    if (!titulo) { f.titulo.setAttribute('aria-invalid', 'true'); f.titulo.focus(); throw new Error('Dê um nome para o cartão.'); }
+    if (!titulo) { f.titulo.setAttribute('aria-invalid', 'true'); f.titulo.focus(); throw aviso('Dê um nome para o cartão.'); }
     const valor = f.valor.value.trim() ? lerValor(f.valor.value) : null;
-    if (f.valor.value.trim() && (valor == null || valor < 0)) { f.valor.setAttribute('aria-invalid', 'true'); f.valor.focus(); throw new Error('Confira o valor: use só números, como 150,00.'); }
+    if (f.valor.value.trim() && (valor == null || valor < 0)) { f.valor.setAttribute('aria-invalid', 'true'); f.valor.focus(); throw aviso('Confira o valor: use só números, como 150,00.'); }
     const campos_custom = {};
     for (const [k, inp] of Object.entries(f.extras)) if (inp.value) campos_custom[k] = inp.value;
     return { titulo, etapa_id: f.etapa.value, contato_id: f.contato.value || null, responsavel_id: f.resp.value || null, valor_previsto: valor, data_limite: f.limite.value || null, descricao: f.descricao.value.trim() || null, campos_custom };

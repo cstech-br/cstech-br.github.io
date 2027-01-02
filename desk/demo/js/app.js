@@ -1,10 +1,10 @@
 // CS Desk: estrutura, rotas e dados em memória
 // Desenvolvido por Giovanna Pellegrini Penteado Braga
 import { CONFIG } from './config.js';
-import { h, limpar, icone, logo, iniciais, avisar, erroAmigavel, carregando, fecharTudo } from './util.js';
+import { h, limpar, icone, logo, iniciais, avisar, erroAmigavel, carregando, fecharTudo, aviso } from './util.js';
 import { MODELOS, PAPEL_TEXTO } from './modelos.js';
 
-if (window.top !== window.self) { document.documentElement.hidden = true; throw new Error('O CS Desk não abre dentro de outro site.'); }
+if (window.top !== window.self) { document.documentElement.hidden = true; throw aviso('O CS Desk não abre dentro de outro site.'); }
 
 const ROTAS = {
   painel: { titulo: 'Painel', icone: 'painel', carregar: () => import('./views/painel.js') },

@@ -1,6 +1,6 @@
 // CS Desk: cobranças e régua de lembretes pelo WhatsApp
 // Desenvolvido por Giovanna Pellegrini Penteado Braga
-import { h, limpar, icone, brl, dataCurta, hoje, diasEntre, prazoTexto, somaMeses, lerValor, valorParaCampo, abrirFolha, confirmar, campo, selecao, avisar, linkWhats, preencher, primeiroNome, dataHora, vazio } from '../util.js';
+import { h, limpar, icone, brl, dataCurta, hoje, diasEntre, prazoTexto, somaMeses, lerValor, valorParaCampo, abrirFolha, confirmar, campo, selecao, avisar, linkWhats, preencher, primeiroNome, dataHora, vazio, aviso } from '../util.js';
 import { GATILHOS, FORMAS } from '../modelos.js';
 import { secao, historico, opcoesContato } from './comum.js';
 
@@ -138,8 +138,8 @@ function formularioCobranca(ctx, c, contatos, nova) {
     nova ? campo('Repetir', f.vezes, 'Para crediário e mensalidade: cria uma cobrança por mês, no mesmo dia.') : null);
   const ler = () => {
     const valor = lerValor(f.valor.value);
-    if (!(valor > 0)) { f.valor.setAttribute('aria-invalid', 'true'); f.valor.focus(); throw new Error('Informe um valor maior que zero, como 150,00.'); }
-    if (!f.vencimento.value) { f.vencimento.focus(); throw new Error('Escolha a data de vencimento.'); }
+    if (!(valor > 0)) { f.valor.setAttribute('aria-invalid', 'true'); f.valor.focus(); throw aviso('Informe um valor maior que zero, como 150,00.'); }
+    if (!f.vencimento.value) { f.vencimento.focus(); throw aviso('Escolha a data de vencimento.'); }
     return { contato_id: f.contato.value || null, descricao: f.descricao.value.trim() || null, valor, vencimento: f.vencimento.value, vezes: Number(f.vezes.value) };
   };
   return { el, ler, f };
