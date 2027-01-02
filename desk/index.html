@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<!-- Desenvolvido por Giovanna Pellegrini Penteado Braga -->
+<html lang="pt-BR" data-sistema="app/">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS Desk | Sistema grátis de pedidos, prazos e cobranças</title>
+<meta name="description" content="CS Desk, da CS Tech: sistema grátis para organizar clientes, pedidos com prazo e lembretes de cobrança pelo WhatsApp. Abre no navegador, sem instalar nada.">
+<meta name="theme-color" content="#08172E">
+<link rel="canonical" href="https://cstech.dev.br/desk/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CS Desk | Sistema grátis de pedidos, prazos e cobranças">
+<meta property="og:description" content="Clientes, pedidos com prazo e lembretes de cobrança pelo WhatsApp. Grátis, no navegador.">
+<meta property="og:url" content="https://cstech.dev.br/desk/">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2308172E'/%3E%3Cg transform='translate(10 12) scale(.82)'%3E%3Cpath d='M38 12L24 12L12 24L12 76L24 88L76 88L88 76L88 62L76 50L67 50L55 38L55 24L67 12L88 12' fill='none' stroke='white' stroke-width='10'/%3E%3Ccircle cx='38' cy='12' r='7.5' fill='%232D8CFF'/%3E%3Ccircle cx='88' cy='12' r='7.5' fill='%232D8CFF'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fontes/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fontes/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="desk.css">
+<script defer src="../assets/moldura.js"></script>
+<script defer src="../assets/metricas.js"></script>
+<script defer src="desk.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="wrap barra">
+    <a class="brand" href="../" aria-label="CS Tech, página inicial"><svg viewBox="3 0 95 95" aria-hidden="true"><path d="M38 12L24 12L12 24L12 76L24 88L76 88L88 76L88 62L76 50L67 50L55 38L55 24L67 12L88 12" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="38" cy="12" r="7.5" fill="#08172E"/><circle cx="88" cy="12" r="7.5" fill="#08172E"/></svg>CS TECH<span class="prod">CS Desk</span></a>
+    <nav class="topo-links" aria-label="Atalhos">
+      <a class="lnk some" href="#recursos">O que faz</a>
+      <a class="lnk some" href="#proprio">Sistema próprio</a>
+      <a class="lnk borda" href="app/" data-entrar="">Abrir o sistema</a>
+    </nav>
+  </div>
+  <div class="wrap abre" id="conteudo">
+    <h1>Pedido, prazo e cobrança no mesmo lugar.</h1>
+    <div class="abre-lado">
+      <p class="lead">O CS Desk organiza os clientes, os pedidos e os lembretes de cobrança da sua empresa. É grátis, sem cadastro, e abre no navegador do celular ou do computador.</p>
+      <div class="ctas"><a class="pill" href="app/" data-entrar="">Usar grátis</a><a class="pill vazada" href="#proprio">Quero um sistema próprio</a></div>
+    </div>
+  </div>
+  <div class="wrap palco">
+    <figure class="mini" aria-label="Exemplo do quadro do CS Desk em cada ramo">
+      <div class="ramos" role="tablist" aria-label="Escolha o seu ramo">
+        <button type="button" role="tab" id="aba-padaria" aria-controls="quadro-ramo" aria-selected="true" data-ramo="padaria">Padaria</button>
+        <button type="button" role="tab" id="aba-mercado" aria-controls="quadro-ramo" aria-selected="false" data-ramo="mercado">Mercearia</button>
+        <button type="button" role="tab" id="aba-material" aria-controls="quadro-ramo" aria-selected="false" data-ramo="material">Material de construção</button>
+        <button type="button" role="tab" id="aba-servicos" aria-controls="quadro-ramo" aria-selected="false" data-ramo="servicos">Serviços</button>
+        <button type="button" role="tab" id="aba-triagem" aria-controls="quadro-ramo" aria-selected="false" data-ramo="triagem">Prefeituras e hospitais</button>
+      </div>
+      <div class="mini-quadro" id="quadro-ramo" role="tabpanel" tabindex="0" aria-labelledby="aba-padaria" data-quadro></div>
+      <figcaption class="mini-pe"><span data-regua></span><a href="app/" data-entrar="" data-com-ramo>Começar com este modelo</a></figcaption>
+    </figure>
+    <p class="nota-ex">Exemplo de como o quadro fica em uso. O seu começa vazio, com as etapas do seu ramo.</p>
+  </div>
+</header>
+
+<main>
+  <section class="secao" id="recursos" aria-labelledby="t-quadro">
+    <div class="wrap recurso">
+      <div>
+        <h2 id="t-quadro">Nenhum pedido parado sem ninguém ver</h2>
+        <p class="sub">Cada pedido vira um cartão, com responsável e prazo em cada etapa. Passou do prazo, ele fica vermelho e aparece no painel do dia.</p>
+      </div>
+      <div class="peca" aria-hidden="true">
+        <div class="mini-cartao"><b>Kit festa 50 pessoas</b><span>Fernanda Alves, retirada 04/01</span><div class="pav crit"><i class="p100"></i></div><span class="st crit">Parado há 3 h, prazo de 2 h</span></div>
+        <div class="mini-cartao"><b>Bolo de casamento 3 andares</b><span>Juliana Castro, retirada 06/01</span><div class="pav aten"><i class="p82"></i></div><span class="st aten">20 h de 24 h</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao escura" aria-labelledby="t-regua">
+    <div class="wrap">
+      <div class="cab">
+        <h2 id="t-regua">A cobrança sai na hora certa, com o texto pronto</h2>
+        <p class="sub">O CS Desk separa quem precisa do lembrete em cada dia. Um toque abre o WhatsApp, e você confere antes de enviar.</p>
+      </div>
+      <div class="regua">
+        <div class="regua-fita" role="tablist" aria-label="Momento da cobrança" data-momentos>
+          <button type="button" role="tab" id="m-0" aria-controls="regua-msg" aria-selected="false">3 dias antes</button>
+          <button type="button" role="tab" id="m-1" aria-controls="regua-msg" aria-selected="true">No dia</button>
+          <button type="button" role="tab" id="m-2" aria-controls="regua-msg" aria-selected="false">1 dia depois</button>
+          <button type="button" role="tab" id="m-3" aria-controls="regua-msg" aria-selected="false">7 dias depois</button>
+        </div>
+        <div class="regua-msg" id="regua-msg" role="tabpanel" aria-labelledby="m-1" aria-live="polite"><p class="bolha" data-bolha>Olá, Ricardo! Hoje vence o pagamento de R$ 160,00 com a Padaria Forno Bom. Se já pagou, pode desconsiderar esta mensagem.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-dia">
+    <div class="wrap recurso vira">
+      <div>
+        <h2 id="t-dia">O dia da empresa numa tela</h2>
+        <p class="sub">Quanto há para receber, o que venceu, o que vence na semana e quantos pedidos estão parados. Cada cliente é cadastrado uma vez só, e dá para trazer a planilha que você já tem.</p>
+      </div>
+      <div class="peca" aria-hidden="true">
+        <div class="kpis"><div><span>Em aberto</span><b>R$ 2.430</b></div><div class="crit"><span>Vencido</span><b>R$ 695</b></div><div><span>Próximos 7 dias</span><b>R$ 1.650</b></div></div>
+        <div class="linha"><span><b>Maria Souza</b><small>(12) 90000-0101</small></span><span class="val"><small>Em aberto</small><b>R$ 180,00</b></span></div>
+        <div class="linha"><span><b>Moinho Dourado Farinhas</b><small>Fornecedor</small></span><span class="val"><small>Em aberto</small><b>Nada</b></span></div>
+      </div>
+    </div>
+    <p class="wrap nota-ex">Nomes e valores das imagens são exemplos.</p>
+  </section>
+
+  <section class="secao gelo" aria-labelledby="t-comeca">
+    <div class="wrap">
+      <h2 id="t-comeca">Você começa sozinho, hoje mesmo</h2>
+      <ol class="comeco">
+        <li><b>Abra o sistema</b><span>Informe o seu nome, o nome da empresa e o ramo. Não pede senha nem cartão.</span></li>
+        <li><b>Traga os seus clientes</b><span>Cadastre um por um ou importe a planilha que você já tem.</span></li>
+        <li><b>Coloque os pedidos no quadro</b><span>As etapas e as mensagens já vêm prontas, e dá para mudar tudo.</span></li>
+      </ol>
+      <a class="pill" href="app/" data-entrar="">Usar grátis</a>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-dados">
+    <div class="wrap dados">
+      <div>
+        <h2 id="t-dados">Os dados da sua empresa ficam com você</h2>
+        <p class="sub">A versão grátis não tem servidor: tudo o que você cadastra fica guardado no seu navegador. A CS Tech não recebe e não vê nada.</p>
+      </div>
+      <ul class="garantias">
+        <li><b>Nada sai do seu aparelho</b><span>Clientes, pedidos e valores ficam só no navegador onde você cadastrou.</span></li>
+        <li><b>Baixe uma cópia</b><span>Salve tudo num arquivo e use a cópia em outro navegador ou aparelho.</span></li>
+        <li><b>Guarde a cópia toda semana</b><span>Se limpar os dados do navegador ou perder o aparelho, a CS Tech não consegue recuperar.</span></li>
+        <li><b>Use num aparelho só seu</b><span>Quem usar o mesmo navegador vê os dados. Evite computador compartilhado.</span></li>
+        <li><b>Ajuda a cumprir a LGPD</b><span>Se alguém pedir, apague os dados da pessoa em um toque.</span></li>
+        <li><b>Você envia, você confere</b><span>Nenhuma mensagem sai no seu nome sem você ver.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao azul" id="proprio" aria-labelledby="t-proprio">
+    <div class="wrap">
+      <div class="cab">
+        <h2 id="t-proprio">Gostou? A gente faz um só para a sua empresa</h2>
+        <p class="sub">O CS Desk grátis é igual para todo mundo. Quando a sua rotina pedir mais, a CS Tech desenvolve um sistema próprio, exclusivo da sua empresa.</p>
+      </div>
+      <div class="contrata">
+        <div class="compara">
+          <div>
+            <h3>CS Desk grátis</h3>
+            <ul>
+              <li>Usado no site, sem cadastro</li>
+              <li>Modelos prontos por ramo</li>
+              <li>Uma pessoa, num aparelho</li>
+              <li>Você mesmo configura</li>
+            </ul>
+            <a class="pill contorno" href="app/" data-entrar="">Usar grátis</a>
+          </div>
+          <div>
+            <h3>Sistema próprio</h3>
+            <ul>
+              <li>Exclusivo, com a marca da sua empresa</li>
+              <li>Telas, regras e relatórios do seu jeito</li>
+              <li>Login para a equipe inteira, em qualquer aparelho</li>
+              <li>Integração com os sistemas que você já usa</li>
+              <li>Desenvolvido e implantado pela CS Tech</li>
+            </ul>
+            <p>O valor depende do que a sua empresa precisa. Você recebe o orçamento antes de decidir.</p>
+          </div>
+        </div>
+        <div class="formulario" data-caixa-form>
+          <h3>Peça um orçamento</h3>
+          <p>Conte o que você precisa e a gente chama no WhatsApp.</p>
+          <form class="form" id="form-contato" novalidate>
+            <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="120" required></div>
+            <div class="campo"><label for="f-empresa">Nome da empresa</label><input id="f-empresa" name="empresa" type="text" autocomplete="organization" maxlength="120" required></div>
+            <div class="campo"><label for="f-zap">WhatsApp</label><input id="f-zap" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(12) 99999-0000" maxlength="20" required></div>
+            <div class="campo"><label for="f-email">E-mail <small>(opcional)</small></label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="160"></div>
+            <div class="campo"><label for="f-ramo">Ramo</label><select id="f-ramo" name="segmento" required><option value="">Escolha</option><option>Padaria ou confeitaria</option><option>Mercado ou mercearia</option><option>Loja ou material de construção</option><option>Prestador de serviço ou clínica</option><option>Prefeitura ou hospital</option><option>Outro</option></select></div>
+            <div class="campo"><label for="f-cidade">Cidade <small>(opcional)</small></label><input id="f-cidade" name="cidade" type="text" autocomplete="address-level2" maxlength="80"></div>
+            <div class="campo toda"><label for="f-dor">O que o seu sistema precisa fazer? <small>(opcional)</small></label><textarea id="f-dor" name="dor" maxlength="600" rows="3" placeholder="Ex.: controlar estoque, emitir relatório por vendedor, juntar duas lojas"></textarea></div>
+            <div class="isca" aria-hidden="true"><label for="f-site">Não preencha</label><input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
+            <label class="aceite toda"><input type="checkbox" name="consentimento" id="f-aceite" required><span>Aceito que a CS Tech use estes dados para falar comigo sobre um sistema próprio, como explica a <a href="../privacidade/#dados">Política de Privacidade</a>.</span></label>
+            <p class="msg-form toda" role="alert" data-msg></p>
+            <button type="submit" class="pill toda">Pedir orçamento</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-perguntas">
+    <div class="wrap dados">
+      <h2 id="t-perguntas">Perguntas</h2>
+      <div class="perguntas">
+        <details open><summary>É grátis mesmo?</summary><p>É. Usar o CS Desk no site não tem mensalidade nem pede cartão. A CS Tech cobra só quando uma empresa contrata um sistema próprio.</p></details>
+        <details><summary>Sou obrigado a contratar depois?</summary><p>Não. Você usa a versão grátis sem compromisso. O sistema próprio é para quem precisa de algo que a versão grátis não faz.</p></details>
+        <details><summary>Dá para usar com a equipe?</summary><p>A versão grátis é para uma pessoa, num aparelho. Com equipe, login e dados em vários aparelhos, peça um orçamento de sistema próprio.</p></details>
+        <details><summary>E se eu trocar de celular ou computador?</summary><p>Antes, baixe uma cópia em Ajustes, Seus dados. No aparelho novo, abra o CS Desk e toque em Usar uma cópia. Sem a cópia, os dados não vêm junto.</p></details>
+        <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O CS Desk abre no navegador do celular ou do computador. No celular, dá para colocar um atalho na tela inicial.</p></details>
+        <details><summary>O CS Desk manda mensagem no WhatsApp sozinho?</summary><p>Não. Ele separa quem precisa receber o lembrete do dia e deixa a mensagem pronta. Você confere e envia.</p></details>
+        <details><summary>Emite nota fiscal ou controla estoque?</summary><p>Não. A versão grátis cuida de clientes, pedidos, prazos e cobranças. Se a sua empresa precisa de mais, peça um orçamento de sistema próprio.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-cta"><p>Organize os pedidos da sua empresa hoje.</p><a class="pill" href="app/" data-entrar="">Usar grátis</a></div>
+    <nav aria-label="Rodapé">
+      <a href="../">Início</a>
+      <a href="termos/">Termos do CS Desk</a>
+      <a href="../privacidade/">Privacidade</a>
+      <button type="button" data-ck hidden>Preferências de cookies</button>
+    </nav>
+    <small>© 2027 CS Tech Desenvolvimento de Software Customizável LTDA · <a href="mailto:contato@cstech.dev.br">contato@cstech.dev.br</a></small>
+  </div>
+</footer>
+</body>
+</html>
