@@ -11,7 +11,7 @@
   var el = function (tag, cls, texto) { var e = d.createElement(tag); if (cls) e.className = cls; if (texto != null) e.textContent = texto; return e; };
   var todos = function (s) { return [].slice.call(d.querySelectorAll(s)); };
 
-  todos('[data-entrar]').forEach(function (a) { a.href = SISTEMA + '#/' + a.getAttribute('data-entrar'); a.addEventListener('click', function () { medir('usar_gratis'); }); });
+  todos('[data-entrar]').forEach(function (a) { a.href = SISTEMA; a.addEventListener('click', function () { medir('usar_gratis'); }); });
 
   // o quadro de exemplo de cada ramo: [etapa, cor, [título, detalhe, situação, % do prazo, tempo]]
   var RAMOS = {
@@ -68,7 +68,7 @@
     quadro.scrollLeft = 0;
     quadro.setAttribute('aria-labelledby', 'aba-' + chave);
     regua.textContent = r.lembretes ? r.lembretes + ' lembretes de cobrança prontos para o WhatsApp' : 'O prazo de cada etapa mostra o chamado que está parado';
-    comRamo.href = SISTEMA + '#/criar?ramo=' + chave;
+    comRamo.href = SISTEMA + '#/comecar?ramo=' + chave;
     abas.forEach(function (b) { var sim = b.getAttribute('data-ramo') === chave; b.setAttribute('aria-selected', String(sim)); b.tabIndex = sim ? 0 : -1; });
   }
   abas.forEach(function (b, i) {

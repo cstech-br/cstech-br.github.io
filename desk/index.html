@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <!-- Desenvolvido por Giovanna Pellegrini Penteado Braga -->
-<html lang="pt-BR" data-sistema="https://desk.cstech.dev.br/app/" data-servidor="https://desk.cstech.dev.br/">
+<html lang="pt-BR" data-sistema="app/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://desk.cstech.dev.br data: blob: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CS Desk | Sistema grátis de pedidos, prazos e cobranças</title>
-<meta name="claude:search" content="Página do CS Desk, sistema gratuito de gestão para pequenas empresas: quadro de pedidos por ramo, prazos por etapa e lembretes de cobrança pelo WhatsApp. Traz o acesso ao sistema, a comparação com um sistema próprio feito sob medida e o formulário para pedir um orçamento.">
 <meta name="description" content="CS Desk, da CS Tech: sistema grátis para organizar clientes, pedidos com prazo e lembretes de cobrança pelo WhatsApp. Abre no navegador, sem instalar nada.">
 <meta name="theme-color" content="#08172E">
 <link rel="canonical" href="https://cstech.dev.br/desk/">
@@ -32,14 +31,14 @@
     <nav class="topo-links" aria-label="Atalhos">
       <a class="lnk some" href="#recursos">O que faz</a>
       <a class="lnk some" href="#proprio">Sistema próprio</a>
-      <a class="lnk borda" href="https://desk.cstech.dev.br/app/#/entrar" data-entrar="entrar">Entrar</a>
+      <a class="lnk borda" href="app/" data-entrar="">Abrir o sistema</a>
     </nav>
   </div>
   <div class="wrap abre" id="conteudo">
     <h1>Pedido, prazo e cobrança no mesmo lugar.</h1>
     <div class="abre-lado">
-      <p class="lead">O CS Desk organiza os clientes, os pedidos e os lembretes de cobrança da sua empresa. É grátis e abre no navegador do celular e do computador.</p>
-      <div class="ctas"><a class="pill" href="https://desk.cstech.dev.br/app/#/criar" data-entrar="criar">Criar conta grátis</a><a class="pill vazada" href="#proprio">Quero um sistema próprio</a></div>
+      <p class="lead">O CS Desk organiza os clientes, os pedidos e os lembretes de cobrança da sua empresa. É grátis, sem cadastro, e abre no navegador do celular ou do computador.</p>
+      <div class="ctas"><a class="pill" href="app/" data-entrar="">Usar grátis</a><a class="pill vazada" href="#proprio">Quero um sistema próprio</a></div>
     </div>
   </div>
   <div class="wrap palco">
@@ -52,7 +51,7 @@
         <button type="button" role="tab" id="aba-triagem" aria-controls="quadro-ramo" aria-selected="false" data-ramo="triagem">Prefeituras e hospitais</button>
       </div>
       <div class="mini-quadro" id="quadro-ramo" role="tabpanel" tabindex="0" aria-labelledby="aba-padaria" data-quadro></div>
-      <figcaption class="mini-pe"><span data-regua></span><a href="https://desk.cstech.dev.br/app/#/criar" data-entrar="criar" data-com-ramo>Começar com este modelo</a></figcaption>
+      <figcaption class="mini-pe"><span data-regua></span><a href="app/" data-entrar="" data-com-ramo>Começar com este modelo</a></figcaption>
     </figure>
     <p class="nota-ex">Exemplo de como o quadro fica em uso. O seu começa vazio, com as etapas do seu ramo.</p>
   </div>
@@ -109,27 +108,27 @@
     <div class="wrap">
       <h2 id="t-comeca">Você começa sozinho, hoje mesmo</h2>
       <ol class="comeco">
-        <li><b>Crie a conta</b><span>Com o nome da empresa, o ramo, o seu e-mail e uma senha.</span></li>
+        <li><b>Abra o sistema</b><span>Informe o seu nome, o nome da empresa e o ramo. Não pede senha nem cartão.</span></li>
         <li><b>Traga os seus clientes</b><span>Cadastre um por um ou importe a planilha que você já tem.</span></li>
         <li><b>Coloque os pedidos no quadro</b><span>As etapas e as mensagens já vêm prontas, e dá para mudar tudo.</span></li>
       </ol>
-      <a class="pill" href="https://desk.cstech.dev.br/app/#/criar" data-entrar="criar">Criar conta grátis</a>
+      <a class="pill" href="app/" data-entrar="">Usar grátis</a>
     </div>
   </section>
 
   <section class="secao" aria-labelledby="t-dados">
     <div class="wrap dados">
       <div>
-        <h2 id="t-dados">Os dados da sua empresa ficam só com ela</h2>
-        <p class="sub">Ser grátis não muda o cuidado. A separação entre as empresas é feita no banco de dados, não só na tela.</p>
+        <h2 id="t-dados">Os dados da sua empresa ficam com você</h2>
+        <p class="sub">A versão grátis não tem servidor: tudo o que você cadastra fica guardado no seu navegador. A CS Tech não recebe e não vê nada.</p>
       </div>
       <ul class="garantias">
-        <li><b>Cada empresa separada</b><span>Uma empresa nunca vê os dados de outra.</span></li>
-        <li><b>Três níveis de acesso</b><span>Administrador, operador e só leitura. O operador não apaga nada.</span></li>
-        <li><b>Histórico de alterações</b><span>Quem mudou a etapa, o valor ou o vencimento, e quando.</span></li>
-        <li><b>Verificação em duas etapas</b><span>Se quiser, a entrada pede também um código do celular.</span></li>
-        <li><b>Seus dados, quando quiser</b><span>Baixe tudo num arquivo. Se um cliente pedir, apague os dados dele, como manda a LGPD.</span></li>
-        <li><b>Senha protegida</b><span>Nem a CS Tech consegue ler a sua senha. Muitas tentativas erradas bloqueiam a entrada por alguns minutos.</span></li>
+        <li><b>Nada sai do seu aparelho</b><span>Clientes, pedidos e valores ficam só no navegador onde você cadastrou.</span></li>
+        <li><b>Baixe uma cópia</b><span>Salve tudo num arquivo e use a cópia em outro navegador ou aparelho.</span></li>
+        <li><b>Guarde a cópia toda semana</b><span>Se limpar os dados do navegador ou perder o aparelho, a CS Tech não consegue recuperar.</span></li>
+        <li><b>Use num aparelho só seu</b><span>Quem usar o mesmo navegador vê os dados. Evite computador compartilhado.</span></li>
+        <li><b>Ajuda a cumprir a LGPD</b><span>Se alguém pedir, apague os dados da pessoa em um toque.</span></li>
+        <li><b>Você envia, você confere</b><span>Nenhuma mensagem sai no seu nome sem você ver.</span></li>
       </ul>
     </div>
   </section>
@@ -145,19 +144,19 @@
           <div>
             <h3>CS Desk grátis</h3>
             <ul>
-              <li>Usado no site, com login e senha</li>
+              <li>Usado no site, sem cadastro</li>
               <li>Modelos prontos por ramo</li>
-              <li>Até 2 pessoas por empresa</li>
+              <li>Uma pessoa, num aparelho</li>
               <li>Você mesmo configura</li>
             </ul>
-            <a class="pill contorno" href="https://desk.cstech.dev.br/app/#/criar" data-entrar="criar">Criar conta grátis</a>
+            <a class="pill contorno" href="app/" data-entrar="">Usar grátis</a>
           </div>
           <div>
             <h3>Sistema próprio</h3>
             <ul>
               <li>Exclusivo, com a marca da sua empresa</li>
               <li>Telas, regras e relatórios do seu jeito</li>
-              <li>Número de pessoas combinado com você</li>
+              <li>Login para a equipe inteira, em qualquer aparelho</li>
               <li>Integração com os sistemas que você já usa</li>
               <li>Desenvolvido e implantado pela CS Tech</li>
             </ul>
@@ -191,9 +190,9 @@
       <div class="perguntas">
         <details open><summary>É grátis mesmo?</summary><p>É. Usar o CS Desk no site não tem mensalidade nem pede cartão. A CS Tech cobra só quando uma empresa contrata um sistema próprio.</p></details>
         <details><summary>Sou obrigado a contratar depois?</summary><p>Não. Você usa a versão grátis sem compromisso. O sistema próprio é para quem precisa de algo que a versão grátis não faz.</p></details>
-        <details><summary>Quantas pessoas podem usar?</summary><p>Na versão grátis, até 2 pessoas por empresa. Num sistema próprio, o número é combinado com você.</p></details>
-        <details><summary>Por que preciso criar uma conta?</summary><p>Para guardar os dados da sua empresa com segurança e abrir o sistema em qualquer aparelho. A CS Tech só entra em contato para falar de sistemas próprios se você autorizar no cadastro.</p></details>
-        <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O CS Desk abre no navegador do celular e do computador. No celular, dá para colocar um atalho na tela inicial.</p></details>
+        <details><summary>Dá para usar com a equipe?</summary><p>A versão grátis é para uma pessoa, num aparelho. Com equipe, login e dados em vários aparelhos, peça um orçamento de sistema próprio.</p></details>
+        <details><summary>E se eu trocar de celular ou computador?</summary><p>Antes, baixe uma cópia em Ajustes, Seus dados. No aparelho novo, abra o CS Desk e toque em Usar uma cópia. Sem a cópia, os dados não vêm junto.</p></details>
+        <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O CS Desk abre no navegador do celular ou do computador. No celular, dá para colocar um atalho na tela inicial.</p></details>
         <details><summary>O CS Desk manda mensagem no WhatsApp sozinho?</summary><p>Não. Ele separa quem precisa receber o lembrete do dia e deixa a mensagem pronta. Você confere e envia.</p></details>
         <details><summary>Emite nota fiscal ou controla estoque?</summary><p>Não. A versão grátis cuida de clientes, pedidos, prazos e cobranças. Se a sua empresa precisa de mais, peça um orçamento de sistema próprio.</p></details>
       </div>
@@ -203,7 +202,7 @@
 
 <footer class="ft">
   <div class="wrap">
-    <div class="ft-cta"><p>Organize os pedidos da sua empresa hoje.</p><a class="pill" href="https://desk.cstech.dev.br/app/#/criar" data-entrar="criar">Criar conta grátis</a></div>
+    <div class="ft-cta"><p>Organize os pedidos da sua empresa hoje.</p><a class="pill" href="app/" data-entrar="">Usar grátis</a></div>
     <nav aria-label="Rodapé">
       <a href="../">Início</a>
       <a href="termos/">Termos do CS Desk</a>
